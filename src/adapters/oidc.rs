@@ -29,6 +29,9 @@ pub struct VerifiedIdentity {
     subject: String,
     issuer: String,
     mfa: bool,
+    issued_at: u64,
+    expires_at: u64,
+    mfa_time: Option<u64>,
 }
 impl VerifiedIdentity {
     pub fn subject(&self) -> &str {
@@ -36,6 +39,15 @@ impl VerifiedIdentity {
     }
     pub fn issuer(&self) -> &str {
         &self.issuer
+    }
+    pub const fn issued_at(&self) -> u64 {
+        self.issued_at
+    }
+    pub const fn expires_at(&self) -> u64 {
+        self.expires_at
+    }
+    pub const fn mfa_time(&self) -> Option<u64> {
+        self.mfa_time
     }
     pub const fn mfa(&self) -> bool {
         self.mfa
@@ -119,6 +131,9 @@ impl PinnedIssuer {
             subject: c.sub,
             issuer: c.iss,
             mfa,
+            issued_at: c.iat,
+            expires_at: c.exp,
+            mfa_time: if mfa { c.auth_time } else { None },
         })
     }
 }

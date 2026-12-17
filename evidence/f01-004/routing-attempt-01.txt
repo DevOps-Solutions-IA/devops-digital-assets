@@ -1,0 +1,36 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.05s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-11b399a74c9cbb13)
+
+running 10 tests
+test domain::routing::tests::depth_risk_depeg_slippage_and_delivery ... ok
+test domain::routing::tests::deterministic_tie_independent_of_arrival ... ok
+test domain::routing::tests::duplicate_offer_fails_closed ... ok
+test domain::routing::tests::dynamic_expected_margin_not_highest_fee ... ok
+test domain::routing::tests::expires_and_stale ... ok
+test domain::routing::tests::invalid_probability_curve ... ok
+test domain::routing::tests::five_synthetic_adapters_choose_lower_cost ... ok
+test domain::routing::tests::no_implicit_cross_network ... ok
+test domain::routing::tests::tampered_signature_is_rejected ... ok
+test domain::routing::tests::wrong_cost_asset_and_overflow ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 46 filtered out; finished in 0.00s
+
+     Running tests/oidc_session_binding.rs (target/debug/deps/oidc_session_binding-cd930ca0c6714993)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/oidc_signature.rs (target/debug/deps/oidc_signature-199e46e50ad9a932)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/postgres_adapter.rs (target/debug/deps/postgres_adapter-733b91184973a848)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

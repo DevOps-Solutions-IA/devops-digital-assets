@@ -1,0 +1,6 @@
+{
+  "version": "9.16.1",
+  "license": "MIT",
+  "repository.url": "git+https://github.com/panva/node-oidc-provider.git",
+  "dist.integrity": "sha512-J8b7JY9OSYoAfruEwazIYeo1Tou5AuFh49c+JYH4Oxcw/UpLhJThirUQAp7slqNFKWSuMDZhao0ogS8qi5B0Bw=="
+}

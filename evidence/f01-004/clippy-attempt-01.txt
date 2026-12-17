@@ -1,0 +1,20 @@
+    Checking digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+error: this function has too many arguments (8/7)
+   --> src/domain/routing.rs:243:1
+    |
+243 | / pub fn select(
+244 | |     sources: &TrustedSyntheticSources,
+245 | |     offers: &[SignedOffer],
+246 | |     principal: Amount,
+...   |
+251 | |     now: u64,
+252 | | ) -> Result<Selection, RouteError> {
+    | |__________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.92.0/index.html#too_many_arguments
+    = note: `-D clippy::too-many-arguments` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::too_many_arguments)]`
+
+error: could not compile `digital-assets-lab` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `digital-assets-lab` (lib test) due to 1 previous error

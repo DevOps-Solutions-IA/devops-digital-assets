@@ -159,16 +159,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "digital-assets-lab"
-version = "0.1.0"
-dependencies = [
- "jsonwebtoken",
- "postgres",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "digest"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -178,6 +168,18 @@ dependencies = [
  "const-oid",
  "crypto-common",
  "ctutils",
+]
+
+[[package]]
+name = "digital-assets-lab"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "base64 0.22.1",
+ "jsonwebtoken",
+ "postgres",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
