@@ -1,0 +1,24 @@
+{
+  "id": "F00-002",
+  "previous": "F00-001",
+  "baseline": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+  "branch": "phase/f00-foundation",
+  "status": "LOCAL_PASS",
+  "real_funds": false,
+  "results": {
+    "rust_unit": {
+      "passed": 15,
+      "failed": 0
+    },
+    "rustfmt": "PASS",
+    "clippy": "PASS",
+    "governance": "PASS"
+  },
+  "manifest": "evidence/f00/manifest.json",
+  "limitations": [
+    "In-memory proof only; no persistence, authentication or provider execution",
+    "main protection not verified as enabled; observed false",
+    "CI and independent review pending",
+    "F01 remains blocked; no legal or provider admission"
+  ]
+}

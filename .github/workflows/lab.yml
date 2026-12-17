@@ -1,0 +1,15 @@
+name: laboratory-governance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: rustup toolchain install 1.92.0 --profile minimal --component clippy --component rustfmt
+      - run: cargo +1.92.0 fmt --check
+      - run: cargo +1.92.0 test --locked --offline
+      - run: cargo +1.92.0 clippy --locked --offline --all-targets -- -D warnings
+      - run: python3 scripts/verify_governance.py
