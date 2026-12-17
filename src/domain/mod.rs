@@ -1,6 +1,8 @@
+pub mod acceptance_model;
 pub mod asset_registry;
 pub mod compliance;
 pub mod fiat;
+pub mod financial_policy;
 pub mod identity;
 pub mod money;
 pub mod quote;

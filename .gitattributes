@@ -16,3 +16,6 @@ evidence/f01-004/rust-regression.txt whitespace=-blank-at-eof,-blank-at-eol
 evidence/f01-005/fiat-attempt-01.txt whitespace=-blank-at-eof,-blank-at-eol
 evidence/f01-005/rust-regression.txt whitespace=-blank-at-eof,-blank-at-eol
 evidence/f01-005/wallet-attempt-01.txt whitespace=-blank-at-eof,-blank-at-eol
+evidence/f01-006/acceptance-model-attempt-01.txt whitespace=-blank-at-eof,-blank-at-eol
+evidence/f01-006/financial-policy-attempt-01.txt whitespace=-blank-at-eof,-blank-at-eol
+evidence/f01-006/rust-regression.txt whitespace=-blank-at-eof,-blank-at-eol

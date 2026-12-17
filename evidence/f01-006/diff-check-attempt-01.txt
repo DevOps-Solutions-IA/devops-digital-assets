@@ -1,0 +1,3 @@
+evidence/f01-006/acceptance-model-attempt-01.txt:47: new blank line at EOF.
+evidence/f01-006/financial-policy-attempt-01.txt:48: new blank line at EOF.
+evidence/f01-006/rust-regression.txt:128: new blank line at EOF.

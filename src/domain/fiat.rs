@@ -48,7 +48,7 @@ fn id(s: &str) -> bool {
         && s.bytes()
             .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
 }
-fn wire(o: &Observation) -> Result<Vec<u8>, FiatError> {
+pub(crate) fn wire(o: &Observation) -> Result<Vec<u8>, FiatError> {
     if ![&o.tenant, &o.reference, &o.event_id].iter().all(|s| id(s))
         || o.sequence == 0
         || o.principal.units() == 0

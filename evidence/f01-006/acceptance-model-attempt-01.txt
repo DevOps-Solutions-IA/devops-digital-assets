@@ -1,0 +1,47 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-11b399a74c9cbb13)
+
+running 4 tests
+test domain::acceptance_model::tests::chronological_holdout_and_determinism ... ok
+test domain::acceptance_model::tests::monotonic_envelope ... ok
+test domain::acceptance_model::tests::leakage_and_unseen ... ok
+test domain::acceptance_model::tests::sparse_and_duplicate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 69 filtered out; finished in 0.00s
+
+     Running tests/oidc_http_flow.rs (target/debug/deps/oidc_http_flow-e390d0068128eb9a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/oidc_session_binding.rs (target/debug/deps/oidc_session_binding-cd930ca0c6714993)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/oidc_signature.rs (target/debug/deps/oidc_signature-199e46e50ad9a932)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/order_approval.rs (target/debug/deps/order_approval-e54ecf4a7b91e67a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/postgres_adapter.rs (target/debug/deps/postgres_adapter-733b91184973a848)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/settlement_flow.rs (target/debug/deps/settlement_flow-0b14ba7c6fa599b9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
