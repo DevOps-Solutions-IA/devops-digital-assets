@@ -1,0 +1,183 @@
+use digital_assets_lab::adapters::lifecycle_store::{
+    Cancellation, Error, LifecycleStore, Role, Status,
+};
+use postgres::{Client, Config, NoTls};
+use serde_json::Value;
+use std::{
+    path::{Path, PathBuf},
+    sync::{Arc, Barrier},
+    thread,
+    time::{SystemTime, UNIX_EPOCH},
+};
+const FIN: &str = "00000000-0000-0000-0000-000000000001";
+const REV: &str = "00000000-0000-0000-0000-000000000008";
+const OP: &str = "00000000-0000-0000-0000-000000000011";
+const AP: &str = "00000000-0000-0000-0000-000000000012";
+const OTHER: &str = "00000000-0000-0000-0000-000000000013";
+const PORT: u16 = 55490;
+fn conn(p: &Path, role: &str) -> Client {
+    let mut c = Config::new();
+    c.host_path(p)
+        .port(PORT)
+        .user(role)
+        .dbname("postgres")
+        .options("-c statement_timeout=5000 -c lock_timeout=3000");
+    c.connect(NoTls).unwrap()
+}
+fn make_order(p: &Path, name: &str) -> i64 {
+    let exp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs() as i64
+        + 180;
+    let mut q = conn(p, "lab_quote_source");
+    let mut o = conn(p, "lab_client_op");
+    let mut a = conn(p, "lab_client_approver");
+    let h:String=q.query_one("SELECT orders.publish_quote($1,'order-case','lab-wallet','USD','100000000','USDT_TRON','1000000000000','2100000','102100000',210,1,$2)",&[&name,&exp]).unwrap().get(0);
+    o.query_one(
+        "SELECT orders.accept_quote($1::text::uuid,$2,$3)",
+        &[&OP, &name, &h],
+    )
+    .unwrap();
+    a.query_one(
+        "SELECT orders.approve_quote($1::text::uuid,$2,$3,$2)",
+        &[&AP, &name, &h],
+    )
+    .unwrap()
+    .get(0)
+}
+#[test]
+#[ignore = "requires complete local migration chain and settlement fixture"]
+fn integrated_lifecycle() {
+    let p = PathBuf::from(std::env::var("DDA_LAB_SOCKET").unwrap());
+    let mut admin = conn(&p, &std::env::var("DDA_LAB_ADMIN").unwrap());
+    let original = admin
+        .query_one(
+            "SELECT order_id,journal_id FROM settlement.reconciliation WHERE tenant_id='a'",
+            &[],
+        )
+        .unwrap();
+    let oid: i64 = original.get(0);
+    let jid: i64 = original.get(1);
+    let mut a = LifecycleStore::connect_local(&p, PORT, Role::ClientApprover).unwrap();
+    let mut f = LifecycleStore::connect_local(&p, PORT, Role::Finance).unwrap();
+    let mut r = LifecycleStore::connect_local(&p, PORT, Role::Reviewer).unwrap();
+    let mut other = LifecycleStore::connect_local(&p, PORT, Role::OtherClientApprover).unwrap();
+    assert_eq!(a.status(AP, oid).unwrap().status, Status::ReviewRequired);
+    assert_eq!(other.status(OTHER, oid), Err(Error::Denied));
+    assert_eq!(
+        a.cancel(AP, oid, Cancellation::ClientRequest),
+        Err(Error::Denied)
+    );
+    assert_eq!(f.compensate(FIN, oid), Err(Error::Denied));
+    let reversed:Value=admin.query_one("SELECT jsonb_agg(jsonb_build_object('account',account_id,'asset',asset,'side',CASE side WHEN 'D' THEN 'C' ELSE 'D' END,'units',units::text) ORDER BY line_no) FROM ledger.posting WHERE tenant_id='a' AND journal_id=$1",&[&jid]).unwrap().get(0);
+    let mut finance = conn(&p, "lab_fin_a");
+    let denial = finance
+        .query_one(
+            "SELECT ledger.post_scoped($1::text::uuid,'manual-reversal',$2,$3)",
+            &[&FIN, &reversed, &jid],
+        )
+        .unwrap_err();
+    assert_eq!(denial.code().unwrap().code(), "42501");
+    let denial = finance
+        .query_one(
+            "SELECT ledger.post_scoped($1::text::uuid,'lab-compensate-reserved',$2,NULL)",
+            &[&FIN, &reversed],
+        )
+        .unwrap_err();
+    assert_eq!(denial.code().unwrap().code(), "42501");
+    assert_eq!(f.review(FIN, oid), Err(Error::Denied));
+    assert!(r.review(REV, oid).unwrap());
+    assert!(!r.review(REV, oid).unwrap());
+    // Two simultaneous calls must return the same compensating journal.
+    let b = Arc::new(Barrier::new(2));
+    let results: Vec<_> = (0..2)
+        .map(|_| {
+            let p = p.clone();
+            let b = b.clone();
+            thread::spawn(move || {
+                let mut s = LifecycleStore::connect_local(&p, PORT, Role::Finance).unwrap();
+                b.wait();
+                s.compensate(FIN, oid).unwrap()
+            })
+        })
+        .collect();
+    let ids: Vec<i64> = results.into_iter().map(|h| h.join().unwrap()).collect();
+    assert_eq!(ids[0], ids[1]);
+    assert_eq!(a.status(AP, oid).unwrap().status, Status::CompensatedLab);
+    assert!(admin.query_one("SELECT count(*)=1 FROM settlement.compensation c JOIN ledger.journal j ON j.tenant_id=c.tenant_id AND j.journal_id=c.journal_id WHERE c.order_id=$1 AND j.reverses_id=$2",&[&oid,&jid]).unwrap().get::<_,bool>(0));
+    assert!(admin.query_one("SELECT NOT EXISTS(SELECT 1 FROM ledger.posting WHERE tenant_id='a' AND journal_id IN($1,$2) GROUP BY asset,account_id HAVING sum(CASE side WHEN 'D' THEN units ELSE -units END)<>0)",&[&jid,&ids[0]]).unwrap().get::<_,bool>(0));
+    println!(
+        "PASS 01: distinct review, direct generic reversal denied, concurrent idempotent compensation, exact balances"
+    );
+    let cancelled = make_order(&p, "lifecycle-cancel");
+    assert_eq!(
+        a.status(AP, cancelled).unwrap().status,
+        Status::AwaitingWalletAndFunding
+    );
+    assert_eq!(
+        a.cancel(AP, cancelled, Cancellation::QuoteExpired),
+        Err(Error::Denied)
+    );
+    assert_eq!(
+        other.cancel(OTHER, cancelled, Cancellation::ClientRequest),
+        Err(Error::Denied)
+    );
+    assert!(
+        a.cancel(AP, cancelled, Cancellation::ClientRequest)
+            .unwrap()
+    );
+    assert!(
+        !a.cancel(AP, cancelled, Cancellation::ClientRequest)
+            .unwrap()
+    );
+    assert_eq!(a.status(AP, cancelled).unwrap().status, Status::Cancelled);
+    let mut bank = conn(&p, "lab_bank_observer");
+    assert_eq!(
+        bank.query_one(
+            "SELECT settlement.bind_funding($1,'cancelled-reference')",
+            &[&cancelled]
+        )
+        .unwrap_err()
+        .code()
+        .unwrap()
+        .code(),
+        "42501"
+    );
+    assert_eq!(r.review(REV, cancelled), Err(Error::Denied));
+    let pending = make_order(&p, "lifecycle-pending");
+    bank.query_one(
+        "SELECT settlement.bind_funding($1,'pending-reference')",
+        &[&pending],
+    )
+    .unwrap();
+    assert_eq!(
+        a.cancel(AP, pending, Cancellation::ClientRequest),
+        Err(Error::Denied)
+    );
+    println!(
+        "PASS 02: cancellation, wrong tenant, premature expiry, pending funding and new funding denied"
+    );
+    // Consume the actual order outbox under two concurrent transactions.
+    let b = Arc::new(Barrier::new(2));
+    let workers: Vec<_> = (0..2)
+        .map(|_| {
+            let p = p.clone();
+            let b = b.clone();
+            thread::spawn(move || {
+                let mut s = LifecycleStore::connect_local(&p, PORT, Role::Finance).unwrap();
+                b.wait();
+                s.consume(FIN, 100).unwrap()
+            })
+        })
+        .collect();
+    let count: i32 = workers.into_iter().map(|w| w.join().unwrap()).sum();
+    assert_eq!(count, 3);
+    assert_eq!(f.consume(FIN, 100), Ok(0));
+    assert_eq!(f.consume(FIN, 0), Err(Error::Invalid));
+    assert!(admin.query_one("SELECT count(*)=3 FROM orders.local_projection p JOIN orders.order_outbox e USING(tenant_id,order_id,event_id)",&[]).unwrap().get::<_,bool>(0));
+    assert_eq!(a.status(AP, pending).unwrap().total_units, "102100000");
+    println!(
+        "PASS 03: concurrent outbox consume, exactly three scoped projections, zero duplicate, typed customer status"
+    );
+}

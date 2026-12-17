@@ -1,0 +1,5 @@
+Verified false positive: evidence/f01-004/manifest.json -> SHA256(scripts/synthetic_id_token.py) at f5bc228a4b79620fe5af6d7907b1fe03843f2ebd
+Verified false positive: memory/journal/00000004.json -> SHA256(evidence/f01-003/openapi-validation.txt) at 6abadfe44c39cd7b1377ac80726810250aa13980
+Verified false positive: evidence/f01-003/manifest.json -> SHA256(evidence/f01-003/openapi-validation.txt) at 0a8f8fada06cd7cc69bec5268e79fc45c06217d2
+Verified false positive: evidence/f01-001/manifest.json -> SHA256(contracts/openapi-v1.json) at 6780a01efc4cedab388125497053ce7cc7010de7
+Four findings individually verified as artifact hashes; no raw credential printed.

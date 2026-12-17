@@ -20,6 +20,10 @@ class GateTests(unittest.TestCase):
     def test_remote_mode(self):
         self.p["execution_mode"]="REMOTE"
         with self.assertRaises(ValueError): validate(self.p,self.plan,self.a)
+    def test_publication_scope(self):
+        self.p["limits"]["remote_writes"]=True
+        self.p["publication"]={"mode":"OWNER_AUTHORIZED_PHASE_BRANCH","repository":"DevOps-Solutions-IA/devops-digital-assets","ref":"refs/heads/main"}
+        with self.assertRaises(ValueError): validate(self.p,self.plan,self.a)
     def test_duplicate_contract(self):
         self.plan["phases"][1]["contracts"][0]["id"]=self.plan["phases"][0]["contracts"][0]["id"]
         with self.assertRaises(ValueError): validate(self.p,self.plan,self.a)

@@ -1,0 +1,143 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.33s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-11b399a74c9cbb13)
+
+running 73 tests
+test adapters::login_attempt::tests::invalid_verifier ... ok
+test adapters::login_attempt::tests::rfc7636_vector ... ok
+test adapters::postgres_ledger::tests::exact_encoding_and_asset_scope ... ok
+test adapters::postgres_ledger::tests::rejects_zero_and_bad_account ... ok
+test domain::acceptance_model::tests::chronological_holdout_and_determinism ... ok
+test domain::acceptance_model::tests::leakage_and_unseen ... ok
+test domain::acceptance_model::tests::monotonic_envelope ... ok
+test domain::acceptance_model::tests::sparse_and_duplicate ... ok
+test domain::asset_registry::tests::distinguishes_networks ... ok
+test domain::asset_registry::tests::fails_closed ... ok
+test domain::compliance::tests::adverse_sanctions ... ok
+test domain::compliance::tests::eligible_only_complete_current ... ok
+test domain::compliance::tests::stale_and_future ... ok
+test domain::compliance::tests::tenant_and_limit ... ok
+test domain::compliance::tests::unknown_beneficiaries ... ok
+test domain::fiat::tests::authentic_replay_conflict ... ok
+test domain::fiat::tests::reference_unique_and_future_rejected ... ok
+test domain::fiat::tests::confirmed_then_reversed ... ok
+test domain::fiat::tests::rejects_skips_and_failed_terminal ... ok
+test domain::financial_policy::tests::principal_never_tax_base ... ok
+test domain::financial_policy::tests::rejects_asset_and_rates ... ok
+test domain::financial_policy::tests::version_boundaries_and_overlap ... ok
+test domain::identity::tests::correct_scope ... ok
+test domain::identity::tests::cross_tenant ... ok
+test domain::identity::tests::dual_control ... ok
+test domain::identity::tests::inactive ... ok
+test domain::identity::tests::privileged_mfa ... ok
+test domain::identity::tests::wrong_role ... ok
+test domain::money::tests::bounds ... ok
+test domain::money::tests::canonical ... ok
+test domain::money::tests::exact_fee ... ok
+test domain::fiat::tests::tampering_and_wrong_tenant ... ok
+test domain::money::tests::networks ... ok
+test domain::money::tests::ratio ... ok
+test domain::financial_policy::tests::loss_no_income_tax ... ok
+test domain::money::tests::scales ... ok
+test domain::quote::tests::exact_million_and_customer_projection ... ok
+test domain::quote::tests::reject_cost_wrong_currency ... ok
+test domain::quote::tests::reject_expired_and_invalid_fee ... ok
+test domain::quote::tests::reject_implicit_conversion_and_overflow ... ok
+test domain::quote::tests::reject_negative_margin ... ok
+test domain::quote::tests::reject_zero_delivery ... ok
+test domain::routing::tests::depth_risk_depeg_slippage_and_delivery ... ok
+test domain::routing::tests::deterministic_tie_independent_of_arrival ... ok
+test domain::routing::tests::duplicate_offer_fails_closed ... ok
+test domain::routing::tests::dynamic_expected_margin_not_highest_fee ... ok
+test domain::routing::tests::invalid_probability_curve ... ok
+test domain::routing::tests::no_implicit_cross_network ... ok
+test domain::routing::tests::tampered_signature_is_rejected ... ok
+test domain::routing::tests::wrong_cost_asset_and_overflow ... ok
+test domain::routing::tests::expires_and_stale ... ok
+test domain::routing::tests::five_synthetic_adapters_choose_lower_cost ... ok
+test tests::asset_scale ... ok
+test tests::balanced_and_idempotent ... ok
+test tests::checked_overflow ... ok
+test domain::money::tests::property_fee_monotonic_and_bounded ... ok
+test tests::dynamic_quote ... ok
+test tests::exact_rounding ... ok
+test tests::conflicting_replay ... ok
+test tests::imbalance_rejected ... ok
+test tests::invalid_policy ... ok
+test tests::no_cross_asset_balance ... ok
+test tests::rate_limit ... ok
+test tests::reject_currency_mix ... ok
+test tests::reject_loss ... ok
+test tests::reject_zero ... ok
+test tests::standard_quote ... ok
+test tests::tenant_scoped_key ... ok
+test adapters::login_attempt::tests::independent_random_values ... ok
+test domain::wallet::tests::revocation_and_expiry ... ok
+test domain::wallet::tests::valid_and_replay ... ok
+test domain::wallet::tests::bound_quote_wallet_network_amount_tenant ... ok
+test domain::wallet::tests::wrong_key ... ok
+
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/lifecycle_integrated.rs (target/debug/deps/lifecycle_integrated-5d1d0ca21b77c7a1)
+
+running 1 test
+test integrated_lifecycle ... ignored, requires complete local migration chain and settlement fixture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/oidc_http_flow.rs (target/debug/deps/oidc_http_flow-e390d0068128eb9a)
+
+running 1 test
+test code_exchange_to_persistent_session ... ignored, requires isolated real OIDC issuer and PostgreSQL
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/oidc_session_binding.rs (target/debug/deps/oidc_session_binding-cd930ca0c6714993)
+
+running 1 test
+test signed_identity_to_persistent_session ... ignored, requires isolated PostgreSQL and ephemeral signed fixture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/oidc_signature.rs (target/debug/deps/oidc_signature-199e46e50ad9a932)
+
+running 1 test
+test actual_asymmetric_signatures ... ignored, requires ephemeral signed fixture generated by scripts/test_oidc_signatures.py
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/order_approval.rs (target/debug/deps/order_approval-e54ecf4a7b91e67a)
+
+running 1 test
+test selected_quote_dual_approval_outbox ... ignored, isolated PostgreSQL fixture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy_registry.rs (target/debug/deps/policy_registry-82b45a4969f0bc17)
+
+running 1 test
+test durable_policy_and_model ... ignored, isolated PostgreSQL policy registry
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/postgres_adapter.rs (target/debug/deps/postgres_adapter-733b91184973a848)
+
+running 1 test
+test restricted_real_connection ... ignored, Requires isolated PostgreSQL fixture; run scripts/test_rust_postgres.sh
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/settlement_flow.rs (target/debug/deps/settlement_flow-0b14ba7c6fa599b9)
+
+running 1 test
+test durable_funding_proof_unknown_final_reorg ... ignored, isolated PostgreSQL synthetic flow
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests digital_assets_lab
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

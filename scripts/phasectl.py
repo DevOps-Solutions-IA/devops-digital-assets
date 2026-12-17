@@ -14,6 +14,10 @@ def validate(project, plan, state, root=ROOT):
         raise ValueError("invalid contracts")
     if project["environment"] != "LAB_ONLY" or project["execution_mode"] != "LOCAL_ONLY" or project["production_authorized"] is not False:
         raise ValueError("laboratory gate")
+    if project.get("limits", {}).get("remote_writes", False):
+        expected = {"mode":"OWNER_AUTHORIZED_PHASE_BRANCH","repository":"DevOps-Solutions-IA/devops-digital-assets","ref":"refs/heads/phase/f01-financial-backend","force":False,"merge_main":False,"deployment":False,"requires_verified_build":True,"requires_sanitized_history":True}
+        if project.get("publication") != expected:
+            raise ValueError("publication scope")
     if state["decision"] != "NO_GO_REAL_FUNDS":
         raise ValueError("real funds forbidden")
     if any(state["phase_states"][p] != "BLOCKED" for p in ("F03", "F04")):

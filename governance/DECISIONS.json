@@ -30,6 +30,12 @@
       "state": "OPEN",
       "decision": "Choose reviewed PostgreSQL Rust adapter and OIDC local issuer",
       "source": "B02/B04 residual"
+    },
+    {
+      "id": "D006",
+      "state": "ACTIVE",
+      "decision": "Owner authorizes sanitized, non-force publication of validated F01 checkpoints to its development branch only; execution remains local, no main merge, production, real funds or F02. D001 remote-write restriction superseded only for this branch publication.",
+      "source": "Owner instruction 2026-12-17 to take the work to GitHub before main integration"
     }
   ]
 }

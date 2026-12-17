@@ -28,10 +28,20 @@
   "authority": "owner",
   "limits": {
     "max_disjoint_workers": 2,
-    "remote_writes": false,
+    "remote_writes": true,
     "real_funds": false,
     "production": false
   },
   "canonical_entry": "AGENTS.md",
-  "master_prompt": "governance/MASTER-PROMPT.md"
+  "master_prompt": "governance/MASTER-PROMPT.md",
+  "publication": {
+    "mode": "OWNER_AUTHORIZED_PHASE_BRANCH",
+    "repository": "DevOps-Solutions-IA/devops-digital-assets",
+    "ref": "refs/heads/phase/f01-financial-backend",
+    "force": false,
+    "merge_main": false,
+    "deployment": false,
+    "requires_verified_build": true,
+    "requires_sanitized_history": true
+  }
 }

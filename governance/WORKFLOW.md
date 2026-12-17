@@ -8,3 +8,6 @@ Local active phase F01. Preserve F00 closure and F01-001. Phases F00 → F01 →
 6. Handoff: resume packet, residuals and blockers. Release agent only after durable state and verified manifest.
 7. Recover: if interrupted, don't reset. Preserve dirty diff/worktree; verify journal, reconstruct projection if appropriate, restore to separate directory and compare.
 No push/PR/remote visibility change/deployment in LOCAL_ONLY. Public permitted but sanitized. Formal remote protection/CI/review deferred, never marked PASS. Owner approval required for phase release; current tool does not automatically close contracts or phases.
+
+## D006 — publicación controlada autorizada por el propietario (2026-12-17)
+LOCAL_ONLY continúa para ejecución y pruebas. La única excepción de escritura remota es publicar mediante fast-forward/no-force el candidato local validado, con código y evidencias sanitizados, en la rama indicada por governance/PROJECT.json publication.ref. Esta excepción prevalece sobre prohibiciones previas de push solo para esa rama y por el integrador. No autoriza merge a main, cambios de visibilidad, despliegue, fondos reales, F02 ni certificación independiente. Verificar memoria, build, pruebas y escaneo de historial antes de publicar, y comparar SHA remoto tras el push.
