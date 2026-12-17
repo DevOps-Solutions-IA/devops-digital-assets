@@ -20,5 +20,6 @@
     "EVIDENCE FIRST"
   ],
   "environment": "LAB_ONLY",
-  "production_authorized": false
+  "production_authorized": false,
+  "execution_mode": "LOCAL_ONLY"
 }

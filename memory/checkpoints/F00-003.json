@@ -1,0 +1,18 @@
+{
+  "id": "F00-003",
+  "previous": "F00-002",
+  "baseline": "16844b438afa7c0aa160458f5e59fc7c0b7e0833",
+  "scope": "local enterprise master prompt, corporate frontend stack and phase controls",
+  "status": "LOCAL_CLOSED",
+  "review": "implementation self-review; not independent",
+  "results": {
+    "governance_tests": 8,
+    "rust_tests": 15,
+    "fmt": "PASS",
+    "clippy": "PASS",
+    "contracts_defined": 37
+  },
+  "real_funds": false,
+  "manifest": "evidence/f00-local/manifest.json",
+  "next": "F01 B01; local only"
+}

@@ -1,0 +1,13 @@
+test_checkpoint (test_phasectl.GateTests.test_checkpoint) ... ok
+test_duplicate_contract (test_phasectl.GateTests.test_duplicate_contract) ... ok
+test_external (test_phasectl.GateTests.test_external) ... ok
+test_money (test_phasectl.GateTests.test_money) ... ok
+test_prod_flag (test_phasectl.GateTests.test_prod_flag) ... ok
+test_remote_mode (test_phasectl.GateTests.test_remote_mode) ... ok
+test_skip (test_phasectl.GateTests.test_skip) ... ok
+test_valid (test_phasectl.GateTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

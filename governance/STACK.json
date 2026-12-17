@@ -1,0 +1,65 @@
+{
+  "source": {
+    "repo": "DevOps-Solutions-IA/DevOpssolutionsIA",
+    "local": "/home/wundah/testtt",
+    "commit": "ca13bcc900f4ccd252186e9bdd0f4fedd932ca33",
+    "css_blob": "7ef14bb0b9a7134f280501b76612b21ba9b6eb41"
+  },
+  "frontend": {
+    "verified_lock": {
+      "react": "19.2.7",
+      "react-dom": "19.2.7",
+      "vite": "8.1.5",
+      "@vitejs/plugin-react": "6.0.3",
+      "tailwindcss": "4.3.3",
+      "@tailwindcss/postcss": "4.3.3",
+      "postcss": "8.5.29",
+      "react-router": "8.4.0",
+      "motion": "14.1.0",
+      "lucide-react": "1.25.0",
+      "vitest": "5.0.3",
+      "@playwright/test": "1.61.1",
+      "oxlint": "1.74.0",
+      "@testing-library/react": "16.3.2",
+      "@testing-library/user-event": "14.6.1",
+      "@testing-library/jest-dom": "7.0.0",
+      "jsdom": "29.1.1"
+    },
+    "extension": {
+      "typescript": "strict; version to be resolved and verified F02 before install",
+      "sdk": "OpenAPI generated; no money math in browser"
+    },
+    "locales": [
+      "en",
+      "es"
+    ],
+    "not_reused": [
+      "Stripe",
+      "Supabase credentials/auth",
+      "nodemailer",
+      "OGL marketing effects unless justified",
+      "site-specific content"
+    ]
+  },
+  "backend": {
+    "verified_environment": {
+      "rust": "1.92.0",
+      "postgresql_client": "18.4",
+      "node": "22.22.2",
+      "python": "3.13.12"
+    },
+    "planned": {
+      "api": "Axum + Tokio + Tower + Serde",
+      "database": "PostgreSQL 18, SQLx or tokio-postgres after ADR and dependency validation",
+      "auth": "OIDC provider adapter; local test issuer isolated; MFA for privileged users",
+      "schema": "OpenAPI 3.1",
+      "money": "checked integer minor units; explicit scale and rational FX; no float",
+      "events": "transactional outbox PostgreSQL; NATS JetStream only if measured need",
+      "cache": "Redis only non-authoritative, if measured need",
+      "observability": "tracing + OpenTelemetry, Prometheus/Grafana optional local",
+      "security": "rustls, secret store adapter, SBOM, cargo audit/deny, dependency review",
+      "deployment": "local isolated first; Docker Compose optional after checks; AWS deferred"
+    },
+    "note": "Planned libraries not installed or certified; Rust cache contains axum 0.7.9, tokio 1.47.1, serde 1.0.228, tracing 0.1.41; no SQLx cache observed."
+  }
+}

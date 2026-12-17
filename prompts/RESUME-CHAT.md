@@ -1,2 +1,2 @@
 # Continuidad
-Recuperar memory/ACTUAL.json y checkpoint; verificar Git, estado de fase y evidencias. Continuar solo contratos abiertos. No cambiar Mini Market ni sitio corporativo. No declarar PASS por simulación externa. Mantener producción bloqueada.
+Leer AGENTS, MASTER-PROMPT, memory/ACTUAL, checkpoint y plan del contrato abierto; verificar raíz y SHA. Usar phasectl status/plan. LOCAL_ONLY, no push, no dinero real, no cambiar proyectos fuente. Continuar deltas, conservar fallos. F03/F04 bloqueadas. Reportar evidencia y límites.

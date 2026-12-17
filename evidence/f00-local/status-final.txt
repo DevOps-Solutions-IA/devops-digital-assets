@@ -1,0 +1,18 @@
+{
+  "mode": "LOCAL_ONLY",
+  "contracts": 37,
+  "active": "F00",
+  "states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "NOT_STARTED",
+    "F02": "BLOCKED",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "decision": "NO_GO_REAL_FUNDS",
+  "checkpoint": "memory/checkpoints/F00-003.json",
+  "blockers": [
+    "Formal remote protection/CI/independent review deferred; remote unchanged",
+    "External legal and provider admissions pending (F03/F04)"
+  ]
+}

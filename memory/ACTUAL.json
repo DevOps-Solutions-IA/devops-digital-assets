@@ -2,18 +2,17 @@
   "schema_version": 1,
   "active_phase": "F00",
   "phase_states": {
-    "F00": "LOCAL_PASS",
-    "F01": "BLOCKED",
+    "F00": "LOCAL_CLOSED",
+    "F01": "NOT_STARTED",
     "F02": "BLOCKED",
     "F03": "BLOCKED",
     "F04": "BLOCKED"
   },
   "decision": "NO_GO_REAL_FUNDS",
-  "last_checkpoint": "memory/checkpoints/F00-002.json",
+  "last_checkpoint": "memory/checkpoints/F00-003.json",
   "blockers": [
-    "main protection observed false; establish compliant protection",
-    "CI and independent review pending",
-    "Legal incorporation and all provider admissions pending"
+    "Formal remote protection/CI/independent review deferred; remote unchanged",
+    "External legal and provider admissions pending (F03/F04)"
   ],
-  "next_action": "Verify private remote, protection, independent review and CI on exact candidate; complete F00 before F01."
+  "next_action": "Open F01 locally on a dedicated phase branch from the verified F00-003 commit; execute B01 first. No push, no real funds."
 }

@@ -1,47 +1,221 @@
 {
-  "F00": [
-    "provenance",
-    "governance",
-    "brand",
-    "private_repo"
-  ],
-  "F01": [
-    "exact_money",
-    "double_entry_ledger",
-    "identity_rbac_tenant",
-    "kyb_aml",
-    "fiat_gateway_simulator",
-    "rfq_adapters_simulators",
-    "dynamic_pricing_and_profit",
-    "order_state_machine_idempotency",
-    "client_authorized_settlement",
-    "reconciliation_reversals",
-    "tax_and_reporting",
-    "postgres_real_isolated",
-    "api_contract",
-    "security_recovery_observability",
-    "independent_acceptance"
-  ],
-  "F02": [
-    "client_portal",
-    "command_center",
-    "institutional_api_sdk",
-    "design_system",
-    "accessibility",
-    "e2e"
-  ],
-  "F03": [
-    "incorporation",
-    "legal_tax_review",
-    "zone_or_ordinary",
-    "cobre_admission",
-    "liquidity_admission",
-    "external_sandbox",
-    "dian_if_applicable"
-  ],
-  "F04": [
-    "controlled_pilot",
-    "independent_certification",
-    "owner_production_go"
+  "schema_version": 2,
+  "local_goal": "F00-F02 complete in Kali; F03-F04 external gates never simulated as real",
+  "phases": [
+    {
+      "id": "F00",
+      "name": "Fundación y gobernanza local",
+      "contracts": [
+        {
+          "id": "G01",
+          "name": "Proveniencia y stack",
+          "acceptance": "SHA y hashes de referencias, versiones verificadas, decisiones y dependencias propuestas"
+        },
+        {
+          "id": "G02",
+          "name": "Master Prompt y plan",
+          "acceptance": "contratos completos, matriz trazable y controles de transición probados"
+        },
+        {
+          "id": "G03",
+          "name": "Laboratorio y continuidad",
+          "acceptance": "repositorio local, pruebas originales, estado, manifiesto, ejecución reproducible y NO-GO real"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "name": "Backend financiero e infraestructura local",
+      "contracts": [
+        {
+          "id": "B01",
+          "name": "Arquitectura y contratos",
+          "acceptance": "ADR, modelo de amenazas, ER, OpenAPI, eventos, unidades y redondeos; contrato negativo"
+        },
+        {
+          "id": "B02",
+          "name": "Identidad y organizaciones",
+          "acceptance": "OIDC/MFA, sesiones, RBAC, separación de tenants y roles con negativos de acceso cruzado"
+        },
+        {
+          "id": "B03",
+          "name": "Dinero y activos",
+          "acceptance": "exactitud USD/COP/USDC/USDT por escala y red, límites, redondeos versionados, propiedades y overflow"
+        },
+        {
+          "id": "B04",
+          "name": "Ledger PostgreSQL",
+          "acceptance": "doble partida por activo, diario append-only, constraints, idempotencia, outbox atómico, compensación y concurrencia"
+        },
+        {
+          "id": "B05",
+          "name": "KYB/KYC y AML",
+          "acceptance": "verificación, beneficiarios, sanciones, origen de fondos, revisión, auditoría y bloqueo por incertidumbre; adaptadores sintéticos"
+        },
+        {
+          "id": "B06",
+          "name": "Wallets y autorización",
+          "acceptance": "propiedad y red verificadas, allowlists, firma exclusiva cliente, revocación, replay y doble autorización según política"
+        },
+        {
+          "id": "B07",
+          "name": "Fiat gateway",
+          "acceptance": "Cobre simulado, webhook autenticado, estados, reconciliación bancaria, principal separado, transferencias fallidas y reversos"
+        },
+        {
+          "id": "B08",
+          "name": "RFQ y liquidez",
+          "acceptance": "adaptadores simulados Hashflow/0x/CoW/1inch/OTC, cotizaciones firmadas simuladas, vigencia, capacidad y costos comparables"
+        },
+        {
+          "id": "B09",
+          "name": "Routing y riesgo",
+          "acceptance": "costo total, profundidad, riesgo contraparte, depeg, slippage, límites, cotización caducada y fallback sin doble ejecución"
+        },
+        {
+          "id": "B10",
+          "name": "Dynamic Pricing",
+          "acceptance": "160 bps estándar configurable, min/max por contrato, costo integral, margen esperado y aceptación; cotización transparente inmutable"
+        },
+        {
+          "id": "B11",
+          "name": "Órdenes y ejecución",
+          "acceptance": "máquina de estados, aprobación, funding/quote expiry, transacciones, idempotencia, outbox, retry y cancelación"
+        },
+        {
+          "id": "B12",
+          "name": "Liquidación no custodial",
+          "acceptance": "simulador y red local sin valor, autorización cliente, finalidad, reorg, gas, trazabilidad y estado incierto"
+        },
+        {
+          "id": "B13",
+          "name": "Conciliación y excepciones",
+          "acceptance": "reconciliación triple banco/proveedor/ledger, diferencias, devolución autorizada, compensación, cierre sin divergencia"
+        },
+        {
+          "id": "B14",
+          "name": "Contabilidad y fiscalidad",
+          "acceptance": "principal ajeno vs ingreso propio, fee, costos, IVA/ICA/GMF/renta con reglas versionadas; no asesoría automática; documentos simulados"
+        },
+        {
+          "id": "B15",
+          "name": "Inteligencia",
+          "acceptance": "predicción de aceptación, simulación reproducible, backtesting fuera de muestra, límites deterministas, no LLM firmante"
+        },
+        {
+          "id": "B16",
+          "name": "API institucional",
+          "acceptance": "OpenAPI y SDK, auth, scopes, rate limits, idempotencia, webhooks, errores localizables, datos mínimos"
+        },
+        {
+          "id": "B17",
+          "name": "Operación y observabilidad",
+          "acceptance": "métricas, trazas, logs estructurados sin PII, health/readiness, alertas, colas fallidas y runbooks"
+        },
+        {
+          "id": "B18",
+          "name": "Seguridad y resiliencia",
+          "acceptance": "secretos, SBOM, análisis dependencias, threat model, restore PostgreSQL real, recuperación, pruebas concurrencia/caos y revisión local separada"
+        },
+        {
+          "id": "B19",
+          "name": "Aceptación backend",
+          "acceptance": "regresión completa, prueba E2E local con PostgreSQL real y simuladores, carga y fallos; sin deuda crítica, evidencia verificable"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Frontend enterprise bilingüe y API SDK",
+      "contracts": [
+        {
+          "id": "U01",
+          "name": "Design system corporativo",
+          "acceptance": "tokens originales, componentes accesibles, jerarquía, responsive, visual regression, light/dark según contrato"
+        },
+        {
+          "id": "U02",
+          "name": "Identidad y navegación",
+          "acceptance": "ES/EN, autenticación, organizaciones, permisos y gestión de sesión; no datos privados en cliente"
+        },
+        {
+          "id": "U03",
+          "name": "Portal cliente",
+          "acceptance": "dashboard, órdenes, cotización, funding, wallets, aceptación, historial, factura y conciliación; datos reales del backend local"
+        },
+        {
+          "id": "U04",
+          "name": "Command Center",
+          "acceptance": "operaciones, liquidez, pricing, margen, compliance, tesorería propia, fiscalidad y auditoría con RBAC"
+        },
+        {
+          "id": "U05",
+          "name": "API y documentación",
+          "acceptance": "SDK, docs ES/EN, gestión de credenciales de prueba, permisos y webhooks"
+        },
+        {
+          "id": "U06",
+          "name": "Calidad visual y accesibilidad",
+          "acceptance": "WCAG 2.2 AA objetivo, teclado, lectores, contraste, mobile/tablet/desktop, visual y E2E locales"
+        },
+        {
+          "id": "U07",
+          "name": "Aceptación integral local",
+          "acceptance": "pruebas de flujos y negativos cliente/admin, sin mocks en camino de aplicación, restauración y manual local"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Habilitación jurídica y proveedores",
+      "contracts": [
+        {
+          "id": "E01",
+          "name": "Constitución y jurídico",
+          "acceptance": "sociedad, revisión independiente, clasificación contractual y obligaciones AML/tributarias"
+        },
+        {
+          "id": "E02",
+          "name": "Régimen fiscal",
+          "acceptance": "admisión Zonamerica o régimen ordinario; sustancia y elegibilidad documentadas"
+        },
+        {
+          "id": "E03",
+          "name": "Cobre",
+          "acceptance": "contrato, titularidad, recepción terceros, payout y sandbox autorizado"
+        },
+        {
+          "id": "E04",
+          "name": "Liquidez y wallets",
+          "acceptance": "acuerdos, cotizaciones ejecutables, controles de custodia, límites y certificación sandbox"
+        },
+        {
+          "id": "E05",
+          "name": "Fiscal externo",
+          "acceptance": "DIAN y proveedores aplicables, habilitación y pruebas oficiales"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Piloto y producción",
+      "contracts": [
+        {
+          "id": "P01",
+          "name": "Infraestructura productiva",
+          "acceptance": "autorización explícita, IaC, secretos, backups, reversión y auditoría externa"
+        },
+        {
+          "id": "P02",
+          "name": "Piloto controlado",
+          "acceptance": "límites, clientes autorizados, dinero real solo con habilitación y aprobación expresa"
+        },
+        {
+          "id": "P03",
+          "name": "GO definitivo",
+          "acceptance": "aceptación independiente, legal, comercial, seguridad, conciliación y propietario"
+        }
+      ]
+    }
   ]
 }
