@@ -1,0 +1,3 @@
+# Entrada obligatoria
+Leer governance/PROJECT.json, MASTER-PROMPT.md, ENGINEERING.md, WORKFLOW.md, PRODUCT.md, phase-contracts.json, memory/ACTUAL.json y checkpoint referenciado. Verificar raíz, rama, SHA, estado y origen antes de modificar. BACKEND FIRST · FORWARD ONLY · NADA SE PIERDE · EVIDENCE FIRST.
+Una rama por fase, worktrees por tarea disjunta, un escritor por alcance. Sin autoaprobación ni bypass de main. No activar fondos reales, credenciales productivas, firmas blockchain reales ni recursos de pago sin autorización expresa y habilitación integral. Las pruebas simuladas no sustituyen aceptación externa. Mantener evidencia de fallos. Reanudar desde checkpoint, no repetir pruebas ajenas al delta.

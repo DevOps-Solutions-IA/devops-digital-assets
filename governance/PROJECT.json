@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project": "devops-digital-assets",
+  "owner_org": "DevOps-Solutions-IA",
+  "repository": "DevOps-Solutions-IA/devops-digital-assets",
+  "local_root": "/home/wundah/devops-digital-assets",
+  "default_branch": "main",
+  "visibility_policy": "private only",
+  "phase_order": [
+    "F00",
+    "F01",
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "policy": [
+    "BACKEND FIRST",
+    "FORWARD ONLY",
+    "NADA SE PIERDE",
+    "EVIDENCE FIRST"
+  ],
+  "environment": "LAB_ONLY",
+  "production_authorized": false
+}

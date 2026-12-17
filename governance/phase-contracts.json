@@ -1,0 +1,47 @@
+{
+  "F00": [
+    "provenance",
+    "governance",
+    "brand",
+    "private_repo"
+  ],
+  "F01": [
+    "exact_money",
+    "double_entry_ledger",
+    "identity_rbac_tenant",
+    "kyb_aml",
+    "fiat_gateway_simulator",
+    "rfq_adapters_simulators",
+    "dynamic_pricing_and_profit",
+    "order_state_machine_idempotency",
+    "client_authorized_settlement",
+    "reconciliation_reversals",
+    "tax_and_reporting",
+    "postgres_real_isolated",
+    "api_contract",
+    "security_recovery_observability",
+    "independent_acceptance"
+  ],
+  "F02": [
+    "client_portal",
+    "command_center",
+    "institutional_api_sdk",
+    "design_system",
+    "accessibility",
+    "e2e"
+  ],
+  "F03": [
+    "incorporation",
+    "legal_tax_review",
+    "zone_or_ordinary",
+    "cobre_admission",
+    "liquidity_admission",
+    "external_sandbox",
+    "dian_if_applicable"
+  ],
+  "F04": [
+    "controlled_pilot",
+    "independent_certification",
+    "owner_production_go"
+  ]
+}

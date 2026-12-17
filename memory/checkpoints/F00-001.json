@@ -1,0 +1,21 @@
+{
+  "id": "F00-001",
+  "scope": "bootstrap",
+  "status": "IN_PROGRESS",
+  "sources": [
+    {
+      "repo": "DevOps-Solutions-IA/minimarket-cloud",
+      "main": "33fa568cbf1eb77faf6d446fb626774ea6918d24",
+      "local_reference": "7a9979b79019cdc8a8cd056827af22957f234fc2",
+      "note": "Source worktree dirty; read-only reference; no changes copied from pending domain work."
+    },
+    {
+      "repo": "DevOps-Solutions-IA/DevOpssolutionsIA",
+      "local_reference": "ca13bcc900f4ccd252186e9bdd0f4fedd932ca33",
+      "path": "src/index.css",
+      "github_blob": "7ef14bb0b9a7134f280501b76612b21ba9b6eb41"
+    }
+  ],
+  "evidence_status": "pending",
+  "real_funds": false
+}

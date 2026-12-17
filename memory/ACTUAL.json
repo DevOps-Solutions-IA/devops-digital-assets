@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "active_phase": "F00",
+  "phase_states": {
+    "F00": "IN_PROGRESS",
+    "F01": "BLOCKED",
+    "F02": "BLOCKED",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "decision": "NO_GO_REAL_FUNDS",
+  "last_checkpoint": "memory/checkpoints/F00-001.json",
+  "blockers": [
+    "Private remote and main protection pending verification",
+    "Independent review pending",
+    "Legal incorporation and all provider admissions pending"
+  ],
+  "next_action": "Verify isolated bootstrap, private repository and main protection; start F01 local candidate without claiming phase closure."
+}

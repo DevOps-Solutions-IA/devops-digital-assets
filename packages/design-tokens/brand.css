@@ -1,0 +1,16 @@
+/* Corporate tokens from DevOpssolutionsIA src/index.css. Product-specific colors require review. */
+:root {
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", system-ui, sans-serif;
+  --color-brand-green: #9fff00;
+  --color-base: #edeef5;
+  --color-text: #1a1a1a;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 480ms;
+  --duration-slower: 800ms;
+}
