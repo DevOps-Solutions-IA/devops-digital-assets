@@ -1,9 +1,10 @@
-# Operación en Kali
+# CLI runbook (provider-neutral)
 cd /home/wundah/devops-digital-assets
-git status --short; git branch --show-current; git rev-parse HEAD
-python3 scripts/phasectl.py status
+python3 scripts/projectctl.py verify
+python3 scripts/projectctl.py resume
 python3 scripts/phasectl.py plan F01
-python3 scripts/verify_governance.py
 python3 -m unittest discover -s tests -v
 cargo fmt --check; cargo test --locked --offline; cargo clippy --locked --offline --all-targets -- -D warnings
-No git push, gh, provider API, cloud ni claves reales en etapa LOCAL_ONLY. La apertura/cierre es una decisión de supervisión con checkpoint y evidencia; phasectl solo informa y valida el próximo paso. Para F01 seleccionar contrato abierto, ADR y prueba negativa; registrar evidencia sin editar archivos previos. Para F02 verificar cierre F01 y seguir prompts/F02.md. Pruebas PostgreSQL solo cluster aislado bajo directorio del proyecto, sin tocar cluster del host. No iniciar servidores persistentes sin necesidad.
+For material progress prepare JSON input using prompts/RECORD-TEMPLATE.json; supply exact previous digest from resume; record only facts. python3 scripts/projectctl.py record --input /path/to/input.json --expect DIGEST. No phase closure through record. For projection drift: first preserve dirty file/diff, verify journal, then recover-projection --expect DIGEST. For backup: clean tree, projectctl backup --destination /path/outside/repo; verify-backup --bundle PATH. No restore over original tree. No push, deployment, provider funds, or edits outside project. Recovery and independent acceptance are distinct.
+
+For delegated tasks, use handoffctl.py with an assignment file and designated worktree. Review and run the tests separately; no agent launch is automated.

@@ -1,0 +1,40 @@
+test_docs (test_architecture.ArchitectureTests.test_docs) ... ok
+test_events (test_architecture.ArchitectureTests.test_events) ... ok
+test_negatives (test_architecture.ArchitectureTests.test_negatives) ... ok
+test_no_trusted_client_fields (test_architecture.ArchitectureTests.test_no_trusted_client_fields) ... ok
+test_valid (test_architecture.ArchitectureTests.test_valid) ... ok
+test_commit (test_handoffctl.ScopeTests.test_commit) ... ok
+test_deletion (test_handoffctl.ScopeTests.test_deletion) ... ok
+test_escape (test_handoffctl.ScopeTests.test_escape) ... ok
+test_forbidden_scope (test_handoffctl.ScopeTests.test_forbidden_scope) ... ok
+test_staged (test_handoffctl.ScopeTests.test_staged) ... ok
+test_symlink (test_handoffctl.ScopeTests.test_symlink) ... ok
+test_valid (test_handoffctl.ScopeTests.test_valid) ... ok
+test_checkpoint (test_phasectl.GateTests.test_checkpoint) ... ok
+test_duplicate_contract (test_phasectl.GateTests.test_duplicate_contract) ... ok
+test_external (test_phasectl.GateTests.test_external) ... ok
+test_money (test_phasectl.GateTests.test_money) ... ok
+test_prod_flag (test_phasectl.GateTests.test_prod_flag) ... ok
+test_remote_mode (test_phasectl.GateTests.test_remote_mode) ... ok
+test_skip (test_phasectl.GateTests.test_skip) ... ok
+test_valid (test_phasectl.GateTests.test_valid) ... ok
+test_chain (test_projectctl.MemoryTests.test_chain) ... ok
+test_committed_prefix_cannot_disappear (test_projectctl.MemoryTests.test_committed_prefix_cannot_disappear) ... ok
+test_contract_false_close (test_projectctl.MemoryTests.test_contract_false_close) ... ok
+test_corruption (test_projectctl.MemoryTests.test_corruption) ... ok
+test_duplicate_json (test_projectctl.MemoryTests.test_duplicate_json) ... ok
+test_event_tamper (test_projectctl.MemoryTests.test_event_tamper) ... ok
+test_external_open (test_projectctl.MemoryTests.test_external_open) ... ok
+test_gap (test_projectctl.MemoryTests.test_gap) ... ok
+test_initial_overwrite (test_projectctl.MemoryTests.test_initial_overwrite) ... ok
+test_invalid_baseline (test_projectctl.MemoryTests.test_invalid_baseline) ... ok
+test_path_escape (test_projectctl.MemoryTests.test_path_escape) ... ok
+test_projection_drift (test_projectctl.MemoryTests.test_projection_drift) ... ok
+test_recovery (test_projectctl.MemoryTests.test_recovery) ... ok
+test_stale_writer (test_projectctl.MemoryTests.test_stale_writer) ... ok
+test_symlink (test_projectctl.MemoryTests.test_symlink) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.553s
+
+OK

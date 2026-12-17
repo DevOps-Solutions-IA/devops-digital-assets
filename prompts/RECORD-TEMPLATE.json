@@ -1,0 +1,10 @@
+{
+  "actor": "integrator identifier (not a signature)",
+  "reason": "observed material change",
+  "kind": "PROGRESS",
+  "baseline": "existing full Git SHA",
+  "state": "replace with full proposed state object from ACTUAL; phase states cannot change using this command",
+  "artifacts": [
+    "relative/path/to/sanitized/evidence"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "risks": [
+    {
+      "id": "R001",
+      "severity": "critical",
+      "status": "OPEN",
+      "risk": "Incorrect monetary posting or duplicate settlement",
+      "controls": [
+        "B03",
+        "B04",
+        "B11",
+        "B12",
+        "B13"
+      ]
+    },
+    {
+      "id": "R002",
+      "severity": "critical",
+      "status": "OPEN",
+      "risk": "Cross-tenant access or forged identity",
+      "controls": [
+        "B02",
+        "B04",
+        "B16"
+      ]
+    },
+    {
+      "id": "R003",
+      "severity": "high",
+      "status": "OPEN",
+      "risk": "Local disk 95% used at audit; avoid large copies",
+      "controls": [
+        "small Git bundles",
+        "no deletion without authorization"
+      ]
+    },
+    {
+      "id": "R004",
+      "severity": "critical",
+      "status": "OPEN",
+      "risk": "Provider/legal eligibility unverified",
+      "controls": [
+        "F03",
+        "F04",
+        "NO_GO_REAL_FUNDS"
+      ]
+    },
+    {
+      "id": "R005",
+      "severity": "high",
+      "status": "OPEN",
+      "risk": "Single host failure and malicious history rewrite",
+      "controls": [
+        "verified Git bundle",
+        "trusted anchor",
+        "future separately authorized off-host copy"
+      ]
+    }
+  ]
+}

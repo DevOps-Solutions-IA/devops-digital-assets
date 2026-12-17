@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "decisions": [
+    {
+      "id": "D001",
+      "state": "ACTIVE",
+      "decision": "LOCAL_ONLY until owner changes scope; public permitted with sanitized evidence",
+      "source": "owner instructions; F01-001"
+    },
+    {
+      "id": "D002",
+      "state": "ACTIVE",
+      "decision": "Rust/PostgreSQL modular monolith, corporate React stack, ES/EN",
+      "source": "F00-003"
+    },
+    {
+      "id": "D003",
+      "state": "ACTIVE",
+      "decision": "Provider-neutral agent protocol; no exclusive agent",
+      "source": "owner governance upgrade"
+    },
+    {
+      "id": "D004",
+      "state": "ACTIVE",
+      "decision": "No custody, real funds NO-GO; external approvals deferred",
+      "source": "Master Prompt"
+    },
+    {
+      "id": "D005",
+      "state": "OPEN",
+      "decision": "Choose reviewed PostgreSQL Rust adapter and OIDC local issuer",
+      "source": "B02/B04 residual"
+    }
+  ]
+}

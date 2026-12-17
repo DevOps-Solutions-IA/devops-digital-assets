@@ -1,0 +1,2 @@
+# Neutral agent task envelope
+Read AGENTS.md, verify/resume, then receive: task_id, contract_id, exact base SHA, allowed paths, forbidden paths, acceptance, commands, provider/model if known, time/resource limits. Do not modify governance/memory or other scopes, commit, push, deploy or start another agent. Stop on quota/permission denial or conflicting writer. Deliver changed paths, diff, exact tests/exits, evidence hashes, failures and residuals. Unknowns remain null. The integrator verifies and records, not worker. Same protocol for every CLI or manual session.

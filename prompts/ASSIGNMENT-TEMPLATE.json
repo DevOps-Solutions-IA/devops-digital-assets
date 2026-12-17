@@ -1,0 +1,13 @@
+{
+  "task_id": "B03-example",
+  "contract_id": "B03",
+  "base_sha": "replace-with-exact-existing-commit",
+  "allowed_paths": [
+    "src/domain/money.rs",
+    "tests"
+  ],
+  "acceptance": "replace with exact residual contract and test criteria",
+  "commands": [
+    "cargo test --locked --offline"
+  ]
+}

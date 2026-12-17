@@ -61,5 +61,43 @@
       "deployment": "local isolated first; Docker Compose optional after checks; AWS deferred"
     },
     "note": "Planned libraries not installed or certified; Rust cache contains axum 0.7.9, tokio 1.47.1, serde 1.0.228, tracing 0.1.41; no SQLx cache observed."
+  },
+  "selection_policy": {
+    "observed_versions_are_not_certifications": true,
+    "mandatory": [
+      "Rust modular domain",
+      "PostgreSQL authoritative",
+      "corporate React/Vite/Tailwind/Motion/Lucide",
+      "TypeScript strict",
+      "ES/EN",
+      "OpenAPI versioning",
+      "lockfiles and reproducible tests"
+    ],
+    "prohibited": [
+      "floating point money",
+      "browser monetary authority",
+      "unreviewed dependencies",
+      "unnecessary microservices",
+      "production credentials",
+      "mock as external acceptance"
+    ],
+    "requires_adr": [
+      "database driver",
+      "identity issuer",
+      "new provider",
+      "broker/cache",
+      "new runtime or framework",
+      "monetary scale changes"
+    ],
+    "dependency_gate": [
+      "purpose",
+      "license",
+      "provenance",
+      "vulnerability review",
+      "compatibility",
+      "lockfile",
+      "tests",
+      "rollback"
+    ]
   }
 }

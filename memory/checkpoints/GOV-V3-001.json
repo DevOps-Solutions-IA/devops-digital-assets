@@ -1,0 +1,14 @@
+{
+  "id": "GOV-V3-001",
+  "previous": "F01-001",
+  "baseline": "6780a01efc4cedab388125497053ce7cc7010de7",
+  "scope": "governance upgrade only; no financial domain changes",
+  "status": "IN_PROGRESS",
+  "real_funds": false,
+  "review": "implementation only",
+  "preserved": [
+    "F00-003",
+    "F01-001"
+  ],
+  "next": "resume F01 residual B01-B04 after governance verification"
+}

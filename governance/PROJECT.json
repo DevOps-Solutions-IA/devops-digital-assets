@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "devops-digital-assets",
   "owner_org": "DevOps-Solutions-IA",
   "repository": "DevOps-Solutions-IA/devops-digital-assets",
@@ -21,5 +21,17 @@
   ],
   "environment": "LAB_ONLY",
   "production_authorized": false,
-  "execution_mode": "LOCAL_ONLY"
+  "execution_mode": "LOCAL_ONLY",
+  "governance_version": 3,
+  "agent_policy": "provider-neutral",
+  "memory_protocol": "journal-v1",
+  "authority": "owner",
+  "limits": {
+    "max_disjoint_workers": 2,
+    "remote_writes": false,
+    "real_funds": false,
+    "production": false
+  },
+  "canonical_entry": "AGENTS.md",
+  "master_prompt": "governance/MASTER-PROMPT.md"
 }

@@ -1,0 +1,2 @@
+# Upgrade audit
+Baseline 6780a01efc4cedab388125497053ce7cc7010de7. F01-001 manifest 29/29 verified before edits. Existing F00-003 manifest anchored at 0826cce860245c4c16a9fe5bef123d58d0bc3c95. Findings: mutable ACTUAL only, no chain or stale write guard, no backup restore, provider-centric short instructions, no semantic risk registry. Disk 95% occupied, 50G available at inspection. No product source changes, no external provider launch or GitHub action. New governance supersedes instructions only; historical evidence remains unmodified. No independent review claim.
