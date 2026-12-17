@@ -1,0 +1,4 @@
+PASS: separate database restore; fiscal and model rows byte-identical
+031187e1800feed1f1bfdfac598a788b2ff202e7ebbd6ebad4603bcf8b6f9d40  /home/wundah/devops-digital-assets/target/pg-policy.W2NJP1/policy-backup.dump
+aa34902a1589f5a16efa310e149d40ba00f0f7e3ab632f107a84ebc329c61664  /home/wundah/devops-digital-assets/target/pg-policy.W2NJP1/postgres.snapshot
+aa34902a1589f5a16efa310e149d40ba00f0f7e3ab632f107a84ebc329c61664  /home/wundah/devops-digital-assets/target/pg-policy.W2NJP1/policy_restore.snapshot

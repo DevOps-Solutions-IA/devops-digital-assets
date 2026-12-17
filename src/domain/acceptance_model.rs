@@ -1,7 +1,9 @@
 //! B15 deterministic, time-split synthetic acceptance calibration.
 use super::routing::{AcceptanceCurve, AcceptancePoint};
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Observation {
     pub id: u64,
     pub epoch: u64,
@@ -23,7 +25,8 @@ pub struct Model {
     points: BTreeMap<u16, u16>,
     training_ids: BTreeSet<u64>,
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Backtest {
     pub observations: usize,
     pub mean_squared_error_bps_squared: u64,

@@ -1,0 +1,18 @@
+{
+  ".gitattributes": "2faf7c87ff2e7debc55d20a53e1397862aa02950595ae69e993e8c630d309c67",
+  "database/migrations/0009_lab_policy_registry.sql": "e4c5a09eacd87595312a76368362abe0f79772d5dc783f54ae2697dc1e623eda",
+  "docs/architecture/ADR-0017.md": "2f685431ec84aa63b7cc26b01835e300771cd452228f4210688c987af56876d2",
+  "evidence/f01-007-policy/assessment.md": "01878ea87e7ed64fc076e6391f0dfb939d05f0902e9cbc79270fc1839c908fb6",
+  "evidence/f01-007-policy/clippy.txt": "7e433312ab71dae84b7d11229f9658f7b8c91635a35c19b7750d1cb0ce085ef4",
+  "evidence/f01-007-policy/diff-check-attempt-01.txt": "c8915774d722c64f92a8b4b3e85dfa655cd7f98c28229ea1ee0b41a5ee6c1ff3",
+  "evidence/f01-007-policy/fiscal-regression.txt": "fcabf06c92368dbc218269a11e013238475c46314fc68e1c04a865f8781417f8",
+  "evidence/f01-007-policy/fmt.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/f01-007-policy/model-regression.txt": "65a78100c195d410029c13cb81816464fa5f00affac0d86ef69a9cd8a0516bef",
+  "evidence/f01-007-policy/policy-attempt-01.txt": "55aa9b1c2d20e8752345989971c74df89a7f2755033d6b8655fd20f3fc5204c2",
+  "evidence/f01-007-policy/restore.txt": "9e22e499fe4412becacede3a538c8ad8a11a92c4261dd310f462a9e10ee1a4af",
+  "scripts/test_policy_registry.sh": "e6eadb73b133468a768f1291cb8ddc676b65070ac2ca62198f7bafd47d2faa70",
+  "src/adapters/mod.rs": "4d370f89828f91a934ca8aa87a1c3da95072bbb89b55fd7aab19f06184c27b65",
+  "src/adapters/policy_store.rs": "8ab95eac6f2d657b91d595b5e37dc45d2292e82762a3173c336ab166f556dbcf",
+  "src/domain/acceptance_model.rs": "4c3abe0ecd25eee8d58aac23042806aa4d2a975e6f26bb07d2f685b5fec16de6",
+  "tests/policy_registry.rs": "157aaec2989962205737935c9c38fc046114a2df2bc1493c67d895a7c4e0471e"
+}
