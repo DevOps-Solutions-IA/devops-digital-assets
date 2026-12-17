@@ -336,3 +336,5 @@ mod tests {
         assert_eq!(l.post(j), Err(Error::Unbalanced));
     }
 }
+
+pub mod adapters;

@@ -1,0 +1,12 @@
+{
+  "packages_checked": 118,
+  "findings": [
+    {
+      "name": "jsonwebtoken",
+      "version": "9.3.1",
+      "vulnerabilities": [
+        "GHSA-h395-gr6q-cpjc"
+      ]
+    }
+  ]
+}

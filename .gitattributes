@@ -5,3 +5,6 @@ evidence/f00-local/rust-test.txt whitespace=-blank-at-eof
 evidence/f01-001/rust-test.txt whitespace=-blank-at-eof
 evidence/f01-001/postgres-attempt-01.txt whitespace=-blank-at-eol
 evidence/f01-002/rust-attempt-01.txt whitespace=-blank-at-eof
+evidence/f01-003/oidc-attempt-01.txt whitespace=-blank-at-eof,-blank-at-eol
+evidence/f01-003/rust-attempt-01.txt whitespace=-blank-at-eof,-blank-at-eol
+evidence/f01-003/rust-final.txt whitespace=-blank-at-eof,-blank-at-eol

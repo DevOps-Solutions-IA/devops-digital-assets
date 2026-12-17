@@ -1,0 +1,124 @@
+//! Verify a signed ID token against a locally admitted, pinned issuer key.
+use jsonwebtoken::{Algorithm, DecodingKey, Validation, decode, decode_header};
+use serde::Deserialize;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum IdentityError {
+    InvalidConfiguration,
+    InvalidToken,
+    InvalidClaims,
+}
+
+#[derive(Deserialize)]
+struct Claims {
+    sub: String,
+    iss: String,
+    aud: String,
+    exp: u64,
+    iat: u64,
+    nonce: String,
+    #[serde(default)]
+    azp: Option<String>,
+    #[serde(default)]
+    auth_time: Option<u64>,
+    #[serde(default)]
+    amr: Vec<String>,
+}
+#[derive(Debug, PartialEq, Eq)]
+pub struct VerifiedIdentity {
+    subject: String,
+    issuer: String,
+    mfa: bool,
+}
+impl VerifiedIdentity {
+    pub fn subject(&self) -> &str {
+        &self.subject
+    }
+    pub fn issuer(&self) -> &str {
+        &self.issuer
+    }
+    pub const fn mfa(&self) -> bool {
+        self.mfa
+    }
+}
+pub struct PinnedIssuer {
+    issuer: String,
+    client_id: String,
+    key_id: String,
+    key: DecodingKey,
+}
+impl PinnedIssuer {
+    /// Configuration comes from an admitted issuer, never from an untrusted token.
+    pub fn new(
+        issuer: &str,
+        client_id: &str,
+        key_id: &str,
+        n: &str,
+        e: &str,
+    ) -> Result<Self, IdentityError> {
+        if issuer.is_empty()
+            || client_id.is_empty()
+            || key_id.is_empty()
+            || n.len() < 342
+            || n.len() > 1024
+            || e.is_empty()
+            || e.len() > 16
+        {
+            return Err(IdentityError::InvalidConfiguration);
+        }
+        let key = DecodingKey::from_rsa_components(n, e)
+            .map_err(|_| IdentityError::InvalidConfiguration)?;
+        Ok(Self {
+            issuer: issuer.into(),
+            client_id: client_id.into(),
+            key_id: key_id.into(),
+            key,
+        })
+    }
+    /// ID token only. Nonce is supplied by the trusted session flow, not by the client.
+    /// Issuer-specific MFA semantics must be admitted before sessions are provisioned.
+    pub fn verify(
+        &self,
+        token: &str,
+        expected_nonce: &str,
+        now: u64,
+    ) -> Result<VerifiedIdentity, IdentityError> {
+        if token.len() > 16384 || expected_nonce.len() < 16 || expected_nonce.len() > 256 {
+            return Err(IdentityError::InvalidToken);
+        }
+        let h = decode_header(token).map_err(|_| IdentityError::InvalidToken)?;
+        if h.alg != Algorithm::RS256 || h.kid.as_deref() != Some(&self.key_id) {
+            return Err(IdentityError::InvalidToken);
+        }
+        let mut v = Validation::new(Algorithm::RS256);
+        v.leeway = 0;
+        v.validate_nbf = true;
+        v.set_issuer(&[&self.issuer]);
+        v.set_audience(&[&self.client_id]);
+        v.set_required_spec_claims(&["exp", "iss", "aud", "sub"]);
+        let c = decode::<Claims>(token, &self.key, &v)
+            .map_err(|_| IdentityError::InvalidToken)?
+            .claims;
+        if c.sub.is_empty()
+            || c.sub.len() > 128
+            || c.iss != self.issuer
+            || c.aud != self.client_id
+            || c.nonce != expected_nonce
+            || c.azp.as_ref().is_some_and(|a| a != &self.client_id)
+            || c.iat > now
+            || c.exp <= now
+            || c.exp.saturating_sub(c.iat) > 900
+            || now.saturating_sub(c.iat) > 900
+        {
+            return Err(IdentityError::InvalidClaims);
+        }
+        let mfa = c.amr.iter().any(|a| a == "mfa")
+            && c.auth_time
+                .is_some_and(|t| t <= c.iat && now.saturating_sub(t) < 900);
+        Ok(VerifiedIdentity {
+            subject: c.sub,
+            issuer: c.iss,
+            mfa,
+        })
+    }
+}

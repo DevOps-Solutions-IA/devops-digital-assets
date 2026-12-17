@@ -1,0 +1,4 @@
+    Updating crates.io index
+     Locking 153 packages to latest Rust 1.92 compatible versions
+      Adding crypto-common v0.1.6 (available: v0.1.7)
+      Adding jsonwebtoken v10.3.0 (available: v10.4.0)
