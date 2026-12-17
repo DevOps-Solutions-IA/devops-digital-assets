@@ -1,0 +1,247 @@
+waiting for server to start.... done
+server started
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+REVOKE
+COMMIT
+INSERT 0 6
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+DO
+CREATE ROLE
+SET
+DO
+RESET
+PASS: untrusted role cannot post
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 7
+SET
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+DO
+RESET
+SET
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+DO
+RESET
+UPDATE 1
+SET
+DO
+RESET
+UPDATE 1
+PASS: inactive membership fail closed
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 4
+SET
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+DO
+RESET
+SET
+DO
+RESET
+INSERT 0 1
+SET
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+DO
+RESET
+PASS: persistent compliance review slice
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 5
+SET
+DO
+RESET
+SET
+t
+RESET
+SET
+DO
+RESET
+SET
+7
+RESET
+SET
+DO
+RESET
+DO
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+SET
+RESET
+SET
+t
+RESET
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.93s
+     Running tests/order_approval.rs (target/debug/deps/order_approval-e54ecf4a7b91e67a)
+
+running 1 test
+PASS: selected RFQ -> immutable quote digest -> distinct scoped acceptance and approval; wrong digest, cross tenant, missing MFA, replay conflict and superseded compliance denied
+test selected_quote_dual_approval_outbox ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+DO
+PASS: one order/outbox, exact amounts, immutable data, not executable
+Isolated synthetic laboratory preserved: /home/wundah/devops-digital-assets/target/pg-order.lhM9tO
+waiting for server to shut down.... done
+server stopped

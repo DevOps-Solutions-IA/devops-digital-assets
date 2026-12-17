@@ -1,0 +1,36 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.20s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-11b399a74c9cbb13)
+
+running 4 tests
+test domain::wallet::tests::revocation_and_expiry ... ok
+test domain::wallet::tests::valid_and_replay ... ok
+test domain::wallet::tests::bound_quote_wallet_network_amount_tenant ... ok
+test domain::wallet::tests::wrong_key ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 61 filtered out; finished in 0.02s
+
+     Running tests/oidc_http_flow.rs (target/debug/deps/oidc_http_flow-e390d0068128eb9a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/oidc_session_binding.rs (target/debug/deps/oidc_session_binding-cd930ca0c6714993)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/oidc_signature.rs (target/debug/deps/oidc_signature-199e46e50ad9a932)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/postgres_adapter.rs (target/debug/deps/postgres_adapter-733b91184973a848)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

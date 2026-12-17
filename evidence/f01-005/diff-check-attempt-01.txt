@@ -1,0 +1,3 @@
+evidence/f01-005/fiat-attempt-01.txt:36: new blank line at EOF.
+evidence/f01-005/rust-regression.txt:114: new blank line at EOF.
+evidence/f01-005/wallet-attempt-01.txt:36: new blank line at EOF.
