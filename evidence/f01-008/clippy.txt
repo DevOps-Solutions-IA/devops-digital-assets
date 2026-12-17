@@ -1,0 +1,2 @@
+    Checking digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s

@@ -1,6 +1,9 @@
+#[path = "common/rfq.rs"]
+mod rfq;
 use digital_assets_lab::adapters::lifecycle_store::{
     Cancellation, Error, LifecycleStore, Role, Status,
 };
+use digital_assets_lab::adapters::quote_store::QuoteStore;
 use postgres::{Client, Config, NoTls};
 use serde_json::Value;
 use std::{
@@ -25,15 +28,21 @@ fn conn(p: &Path, role: &str) -> Client {
     c.connect(NoTls).unwrap()
 }
 fn make_order(p: &Path, name: &str) -> i64 {
-    let exp = SystemTime::now()
+    let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap()
-        .as_secs() as i64
-        + 180;
-    let mut q = conn(p, "lab_quote_source");
+        .as_secs();
+    let mut q = QuoteStore::connect_local(p, PORT).unwrap();
     let mut o = conn(p, "lab_client_op");
     let mut a = conn(p, "lab_client_approver");
-    let h:String=q.query_one("SELECT orders.publish_quote($1,'order-case','lab-wallet','USD','100000000','USDT_TRON','1000000000000','2100000','102100000',210,1,$2)",&[&name,&exp]).unwrap().get(0);
+    let h = q
+        .publish(
+            name,
+            "order-case",
+            "lab-wallet",
+            &rfq::selected_route(now, name),
+        )
+        .unwrap();
     o.query_one(
         "SELECT orders.accept_quote($1::text::uuid,$2,$3)",
         &[&OP, &name, &h],

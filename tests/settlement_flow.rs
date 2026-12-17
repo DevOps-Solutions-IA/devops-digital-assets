@@ -1,8 +1,11 @@
+#[path = "common/rfq.rs"]
+mod rfq;
 use aws_lc_rs::{
     hmac,
     rand::SystemRandom,
     signature::{Ed25519KeyPair, KeyPair},
 };
+use digital_assets_lab::adapters::quote_store::QuoteStore;
 use digital_assets_lab::{
     adapters::settlement_store::{BankStore, WalletStore, proof_message},
     domain::{
@@ -56,7 +59,6 @@ fn durable_funding_proof_unknown_final_reorg() {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_secs();
-    let exp = (now + 240) as i64;
     let mut admin = conn(&p, &std::env::var("DDA_LAB_ADMIN").unwrap());
     let key = Ed25519KeyPair::from_pkcs8(
         Ed25519KeyPair::generate_pkcs8(&SystemRandom::new())
@@ -70,10 +72,17 @@ fn durable_funding_proof_unknown_final_reorg() {
             &[&key.public_key().as_ref()],
         )
         .unwrap();
-    let mut quote = conn(&p, "lab_quote_source");
     let mut op = conn(&p, "lab_client_op");
     let mut ap = conn(&p, "lab_client_approver");
-    let hash:String=quote.query_one("SELECT orders.publish_quote('settle-q','order-case','lab-wallet','USD','100000000','USDT_TRON','1000000000000','2100000','102100000',210,1,$1)",&[&exp]).unwrap().get(0);
+    let mut quote = QuoteStore::connect_local(&p, 55490).unwrap();
+    let hash = quote
+        .publish(
+            "settle-q",
+            "order-case",
+            "lab-wallet",
+            &rfq::selected_route(now, "settle-rfq"),
+        )
+        .unwrap();
     op.query_one(
         "SELECT orders.accept_quote($1::text::uuid,'settle-q',$2)",
         &[&OP, &hash],

@@ -182,6 +182,8 @@ pub struct Selection {
     candidate: Candidate,
     expected_numerator: u128,
     curve_version: u32,
+    offer_sha256: String,
+    probability_bps: u16,
 }
 impl Selection {
     pub fn client_terms(&self) -> ClientTerms {
@@ -195,6 +197,20 @@ impl Selection {
     }
     pub fn expected_margin_minor_units(&self) -> u64 {
         (self.expected_numerator / 10_000) as u64
+    }
+    pub(crate) fn audit_document(&self) -> serde_json::Value {
+        let t = self.client_terms();
+        serde_json::json!({
+            "schema":"DDA_LAB_ROUTE_EVIDENCE_V1","provider":self.provider,"offer_id":self.quote_id,
+            "offer_sha256":self.offer_sha256,"principal_asset":t.principal.asset().code(),
+            "principal_units":t.principal.units().to_string(),"delivery_asset":t.delivery.asset().code(),
+            "delivery_units":t.delivery.units().to_string(),"fee_units":t.remuneration.units().to_string(),
+            "total_units":t.total.units().to_string(),"fee_bps":t.bps,"policy_version":t.policy_version,
+            "expires_at":t.expires_at,"curve_version":self.curve_version,"probability_bps":self.probability_bps,
+            "cost_units":self.candidate.internal_cost().units().to_string(),
+            "margin_units":self.candidate.internal_margin().units().to_string(),
+            "expected_numerator":self.expected_numerator.to_string()
+        })
     }
     pub fn curve_version(&self) -> u32 {
         self.curve_version
@@ -317,6 +333,12 @@ pub fn select(
                 candidate: c,
                 expected_numerator: expected,
                 curve_version: curve.version,
+                offer_sha256: aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &wire(o)?)
+                    .as_ref()
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect(),
+                probability_bps: p.probability_bps,
             };
             let better = best.as_ref().is_none_or(|b| {
                 let x = n.client_terms();

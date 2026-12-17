@@ -1,22 +1,22 @@
-use digital_assets_lab::{
-    adapters::quote_store::QuoteStore,
-    domain::{
-        money::{Amount, Asset},
-        quote::FeePolicy,
-        routing::{
-            AcceptanceCurve, AcceptancePoint, LabProvider, Offer, RiskPolicy, RouteRequest,
-            SyntheticSigner, TrustedSyntheticSources, select,
-        },
-    },
-};
+#[path = "common/rfq.rs"]
+mod rfq;
+use digital_assets_lab::adapters::quote_store::QuoteStore;
 use postgres::{Client, Config, NoTls};
 use std::{
     path::{Path, PathBuf},
     time::{SystemTime, UNIX_EPOCH},
 };
+fn lab_port() -> u16 {
+    std::env::var("DDA_ORDER_LAB_PORT")
+        .map(|p| p.parse().unwrap())
+        .unwrap_or(55489)
+}
 fn connect(p: &Path, role: &str) -> Client {
     let mut c = Config::new();
-    c.host_path(p).port(55489).user(role).dbname("postgres");
+    c.host_path(p)
+        .port(lab_port())
+        .user(role)
+        .dbname("postgres");
     c.connect(NoTls).unwrap()
 }
 const OP: &str = "00000000-0000-0000-0000-000000000011";
@@ -31,70 +31,8 @@ fn selected_quote_dual_approval_outbox() {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_secs();
-    let usd = |n| Amount::new(Asset::Usd, n);
-    let usdt = |n| Amount::new(Asset::UsdtTron, n);
-    let p = LabProvider::Hashflow;
-    let signer = SyntheticSigner::new(p, &[7; 32]).unwrap();
-    let offer = signer
-        .sign(Offer {
-            provider: p,
-            id: "lab-rfq-1".into(),
-            principal: usd(100_000_000),
-            delivery: usdt(1_000_000_000_000),
-            capacity: usd(200_000_000),
-            execution_cost: usd(100_000),
-            network_cost: usd(50_000),
-            other_cost: usd(10_000),
-            observed_at: now,
-            expires_at: now + 240,
-            slippage_bps: 10,
-            deviation_bps: 10,
-            risk_bps: 20,
-        })
-        .unwrap();
-    let mut sources = TrustedSyntheticSources::new();
-    sources.add(p, &[7; 32]).unwrap();
-    let curve = AcceptanceCurve::new(
-        1,
-        vec![
-            AcceptancePoint {
-                fee_bps: 160,
-                probability_bps: 9000,
-            },
-            AcceptancePoint {
-                fee_bps: 210,
-                probability_bps: 8500,
-            },
-        ],
-    )
-    .unwrap();
-    let sel = select(
-        &sources,
-        &[offer],
-        RouteRequest {
-            principal: usd(100_000_000),
-            target: Asset::UsdtTron,
-            risk: RiskPolicy {
-                maximum_age_secs: 20,
-                max_slippage_bps: 20,
-                max_deviation_bps: 20,
-                max_risk_bps: 100,
-                max_cost: usd(200_000),
-                min_delivery: usdt(1_000_000_000_000),
-            },
-            fee: FeePolicy {
-                version: 1,
-                minimum_bps: 100,
-                standard_bps: 160,
-                maximum_bps: 300,
-            },
-            curve: &curve,
-            now,
-        },
-    )
-    .unwrap();
-    assert_eq!(sel.client_terms().bps, 210);
-    let mut store = QuoteStore::connect_local(&path, 55489).unwrap();
+    let sel = rfq::selected_route(now, "lab-rfq-1");
+    let mut store = QuoteStore::connect_local(&path, lab_port()).unwrap();
     let hash = store
         .publish("order-q1", "order-case", "lab-wallet", &sel)
         .unwrap();

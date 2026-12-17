@@ -1,1 +1,48 @@
-{"active_phase":"F01","release_gate":"All applicable tests, optimized build, evidence, separate review and owner authorization before main integration; partial contract states remain explicit","schema_version":1,"sequence":[{"evidence":"evidence/f01-007-lifecycle","name":"Lifecycle Engine","publication_receipt":"evidence/f01-007-publication/receipt.json","review":"implementation self-review only","status":"BUILD_LOCAL_PASS_PUBLISHED","step":1},{"name":"Financial Backend Closure","status":"NEXT","step":2},{"name":"Institutional API","status":"BLOCKED","step":3},{"name":"Observability","status":"BLOCKED","step":4},{"name":"Security & Resilience","status":"BLOCKED","step":5},{"name":"Backend Acceptance","status":"BLOCKED","step":6},{"name":"Enterprise Frontend ES/EN","status":"BLOCKED","step":7}]}
+{
+  "active_phase": "F01",
+  "release_gate": "All applicable tests, optimized build, evidence, separate review and owner authorization before main integration; partial contract states remain explicit",
+  "schema_version": 1,
+  "sequence": [
+    {
+      "evidence": "evidence/f01-007-lifecycle",
+      "name": "Lifecycle Engine",
+      "publication_receipt": "evidence/f01-007-publication/receipt.json",
+      "review": "implementation self-review only",
+      "status": "BUILD_LOCAL_PASS_PUBLISHED",
+      "step": 1
+    },
+    {
+      "name": "Financial Backend Closure",
+      "status": "IN_PROGRESS",
+      "step": 2,
+      "evidence": "evidence/f01-008",
+      "last_build": "PASS",
+      "remaining": "B01-B15 contract acceptance not complete"
+    },
+    {
+      "name": "Institutional API",
+      "status": "BLOCKED",
+      "step": 3
+    },
+    {
+      "name": "Observability",
+      "status": "BLOCKED",
+      "step": 4
+    },
+    {
+      "name": "Security & Resilience",
+      "status": "BLOCKED",
+      "step": 5
+    },
+    {
+      "name": "Backend Acceptance",
+      "status": "BLOCKED",
+      "step": 6
+    },
+    {
+      "name": "Enterprise Frontend ES/EN",
+      "status": "BLOCKED",
+      "step": 7
+    }
+  ]
+}

@@ -41,7 +41,7 @@ impl QuoteStore {
         let total = terms.total.units().to_string();
         self.client
             .query_one(
-                "SELECT orders.publish_quote($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)",
+                "SELECT orders.publish_audited_quote($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)",
                 &[
                     &quote,
                     &case,
@@ -55,6 +55,7 @@ impl QuoteStore {
                     &i32::from(terms.bps),
                     &i64::from(terms.policy_version),
                     &exp,
+                    &selection.audit_document(),
                 ],
             )
             .map_err(|_| StoreError::Database)?
