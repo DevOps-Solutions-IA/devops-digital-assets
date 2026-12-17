@@ -1,0 +1,18 @@
+{
+  "database/migrations/0002_restricted_ledger.sql": "feef86114ce070996abc929c5db8b8f9503c54da79ee30ee4c4189f7de624ce0",
+  "database/tests/restricted_ledger.sql": "a9e8f79f6c278f4af4c873db9ef82b12d29e141b07c105d6027ade13bf5aba76",
+  "docs/architecture/ADR-0003.md": "c5c70f0d16bcf9f80aee15c6bc553a266250f38d872f8eaa3cf4c5ff49fad9b2",
+  "docs/architecture/ADR-0004.md": "a70115805a57227858928e8eec93a76eecf1464db5ca472395c047f9b87fa8ec",
+  "evidence/f01-002/assessment.md": "90ba6b20d6e1aaba42294d39129abb4bb7d3ccc8a325d53b07bb1b2d41b0aa21",
+  "evidence/f01-002/clippy-attempt-01.txt": "d9794eeeb518c0a80abe935243c7d188893583e27ffa10d257b137658094b258",
+  "evidence/f01-002/fmt.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/f01-002/governance.txt": "ec8637fa016927e3750662e8257f6f90da610504946e1c5dd9df854e924aad98",
+  "evidence/f01-002/postgres-attempt-01.txt": "15a8d5e8923af0ef864cab8ac542edcf43a4c2dd04e228dcdde721e96b62c134",
+  "evidence/f01-002/python-test.txt": "951a2e4476157e7398c9604633c64d0dcfee037a4d381553fd67efe99fd8c217",
+  "evidence/f01-002/rust-attempt-01.txt": "ef38d300496cd927cc069e2b4ab281f4f17990064cf5eb1104759128cb60543f",
+  "scripts/test_postgres_residual.sh": "33b98dbb900dc586d0e42768c377e1b6f2f543cabfb7c46ca995e90e75ef27cf",
+  "src/domain/asset_registry.rs": "38c9164a3c1bf0db316998e6882b0b05a8de2f18a1d3791540f582a269bc0b97",
+  "src/domain/compliance.rs": "cab964c84bf3e9dc8db3b296397f40ebb862a441f2dc2cc9f610f5a6de2f2a54",
+  "src/domain/mod.rs": "6450c69f0a6c4f4a5c57a63fcba6f093f47ea45ce3f3db3a4f51506ee8af4c43",
+  "src/domain/quote.rs": "eedb000813ba595a29ba5b2e391d5a5164d85a373ec6b3d6605e65ef0c2d779c"
+}
