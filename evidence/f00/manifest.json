@@ -1,0 +1,11 @@
+{
+  "Cargo.toml": "c828bd715dc14376730b69c6cbd81e468dc804f1b6b0bfc211eedfee04a97e37",
+  "Cargo.lock": "3cf80aff1545cc7028acbe437bc733cf8a49f89dc3d0f93401cd552dec0884a0",
+  "src/lib.rs": "676b1cab1eab17694ab87ca47e824b8bcd68f09bd95a1d579095a93a9fc22b77",
+  "packages/design-tokens/brand.css": "048819c00394705c8f7cb54df724e25f3f10cb0f0dcc8d950d09bb7e99e85009",
+  "evidence/f00/rust-test.txt": "40d1d2735ee4867fc1fb7905e9d249dc3417ee489af06c5f6dde5ec68264d48f",
+  "evidence/f00/rust-fmt.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/f00/rust-clippy.txt": "6bfc37add31cb64dcce2e115a7001fba4c7e3690c76e35572444fc18e23b0735",
+  "evidence/f00/governance.txt": "1282a6c728d7f66827eb0a874872aa117e1d441f5febce2460373835396aaf87",
+  "evidence/f00/diff-check-note.txt": "3c5b317aae1e69f10bb30482c98776026519e64aa1adeeda16933cf16a6d3bd8"
+}

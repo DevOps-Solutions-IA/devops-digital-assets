@@ -1,0 +1,1 @@
+Initial staged diff check reported an extra blank line at EOF in the original cargo test transcript (line 29). Original transcript preserved unchanged; scoped whitespace attribute for this evidence file only. No source-code whitespace exception.

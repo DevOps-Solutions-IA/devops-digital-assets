@@ -1,0 +1,2 @@
+# F00 technical feasibility
+This is a dependency-free, local Rust proof, not F01 completion. It verifies precision, bounded fee quotes, negative-margin refusal and in-memory journal invariants. No networking, signing, custody, transfers, databases, authentication, provider integrations or tax computation. Quote values are illustrative; acceptance lifecycle and permissions require F01. In-memory tenant keys are not an authorization boundary. No real financial operation is authorized.
