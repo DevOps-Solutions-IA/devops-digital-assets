@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "envelope": {
+    "required": [
+      "event_id",
+      "tenant_id",
+      "aggregate_id",
+      "type",
+      "schema_version",
+      "occurred_at",
+      "correlation_id"
+    ],
+    "schema_version": 1
+  },
+  "events": [
+    "journal.posted.v1",
+    "quote.accepted.v1",
+    "funding.observed.v1",
+    "settlement.intent.created.v1",
+    "settlement.observed.v1",
+    "reconciliation.exception.v1"
+  ],
+  "rules": [
+    "persist in same transaction as domain change",
+    "at least once delivery; idempotent consumer",
+    "no credentials or customer PII in envelope",
+    "unknown schema rejected"
+  ]
+}

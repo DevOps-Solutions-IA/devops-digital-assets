@@ -1,18 +1,21 @@
 {
   "schema_version": 1,
-  "active_phase": "F00",
+  "active_phase": "F01",
   "phase_states": {
     "F00": "LOCAL_CLOSED",
-    "F01": "NOT_STARTED",
+    "F01": "IN_PROGRESS",
     "F02": "BLOCKED",
     "F03": "BLOCKED",
     "F04": "BLOCKED"
   },
   "decision": "NO_GO_REAL_FUNDS",
-  "last_checkpoint": "memory/checkpoints/F00-003.json",
+  "last_checkpoint": "memory/checkpoints/F01-001.json",
   "blockers": [
-    "Formal remote protection/CI/independent review deferred; remote unchanged",
-    "External legal and provider admissions pending (F03/F04)"
+    "B01 full OpenAPI validation and review pending",
+    "B02 real local OIDC/MFA/session and persistence pending",
+    "B03 integration and provider registry pending",
+    "B04 restricted application adapter/RLS, delivery and recovery pending",
+    "External certifications deferred; F03/F04 blocked"
   ],
-  "next_action": "Open F01 locally on a dedicated phase branch from the verified F00-003 commit; execute B01 first. No push, no real funds."
+  "next_action": "Complete residual B01-B04 in contract order, then B05-B19; no F02, no push, no real funds."
 }

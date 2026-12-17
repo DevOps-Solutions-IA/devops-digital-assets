@@ -3,7 +3,7 @@ p=load("governance/PROJECT.json")
 a=load("memory/ACTUAL.json")
 plan=load("governance/phase-contracts.json")
 count=validate(p,plan,a)
-assert p["visibility_policy"]=="private only"
+assert p["visibility_policy"] in {"private only", "public permitted by owner; sanitized code and evidence only; no credentials or client data"}
 assert set(load("governance/STACK.json")["frontend"]["locales"])=={"en","es"}
 assert "#9fff00" in (ROOT/"packages/design-tokens/brand.css").read_text()
 assert "#edeef5" in (ROOT/"packages/design-tokens/brand.css").read_text()

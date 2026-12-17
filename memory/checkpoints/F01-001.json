@@ -1,0 +1,23 @@
+{
+  "id": "F01-001",
+  "previous": "F00-003",
+  "baseline": "0826cce860245c4c16a9fe5bef123d58d0bc3c95",
+  "status": "IN_PROGRESS",
+  "contracts": {
+    "B01": "PARTIAL_LOCAL_PASS",
+    "B02": "PARTIAL_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "PARTIAL_LOCAL_PASS"
+  },
+  "results": {
+    "rust": 28,
+    "python": 13,
+    "postgres": "PASS initial SQL slice including eight concurrent replays",
+    "fmt": "PASS",
+    "clippy": "PASS"
+  },
+  "manifest": "evidence/f01-001/manifest.json",
+  "review": "implementation only; no independent certification",
+  "real_funds": false,
+  "next": "Complete B01 formal contract validation and B02 authenticated identity/persistence, integrate B03, harden B04 application adapter and access/restore. Continue B05-B19 only under contract."
+}

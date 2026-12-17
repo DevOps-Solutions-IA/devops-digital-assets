@@ -1,0 +1,1 @@
+PASS: local gates, 37 contracts, ES/EN, brand, checkpoint; no external certification

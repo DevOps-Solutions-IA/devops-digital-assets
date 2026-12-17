@@ -1,0 +1,120 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DEVOPS Digital Assets — local contract",
+    "version": "0.1.0",
+    "description": "Design contract; HTTP implementation pending B16. Laboratory only."
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "operationId": "health",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Local readiness"
+          }
+        }
+      }
+    },
+    "/v1/quotes": {
+      "post": {
+        "operationId": "requestQuote",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Quote created"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Policy rejected"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset",
+          "minor_units"
+        ],
+        "properties": {
+          "asset": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "COP",
+              "USDC_ETHEREUM",
+              "USDT_ETHEREUM",
+              "USDT_TRON"
+            ]
+          },
+          "minor_units": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$",
+            "description": "Unsigned integer, max 18446744073709551615; range validated server-side"
+          }
+        }
+      },
+      "QuoteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "principal",
+          "target_asset"
+        ],
+        "properties": {
+          "principal": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "target_asset": {
+            "type": "string",
+            "enum": [
+              "USDC_ETHEREUM",
+              "USDT_ETHEREUM",
+              "USDT_TRON",
+              "USD",
+              "COP"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@
   "repository": "DevOps-Solutions-IA/devops-digital-assets",
   "local_root": "/home/wundah/devops-digital-assets",
   "default_branch": "main",
-  "visibility_policy": "private only",
+  "visibility_policy": "public permitted by owner; sanitized code and evidence only; no credentials or client data",
   "phase_order": [
     "F00",
     "F01",

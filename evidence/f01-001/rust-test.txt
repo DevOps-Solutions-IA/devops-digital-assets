@@ -1,0 +1,42 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-159807f4a06d4cbc)
+
+running 28 tests
+test domain::identity::tests::correct_scope ... ok
+test domain::identity::tests::cross_tenant ... ok
+test domain::identity::tests::dual_control ... ok
+test domain::identity::tests::inactive ... ok
+test domain::identity::tests::privileged_mfa ... ok
+test domain::identity::tests::wrong_role ... ok
+test domain::money::tests::bounds ... ok
+test domain::money::tests::canonical ... ok
+test domain::money::tests::exact_fee ... ok
+test domain::money::tests::networks ... ok
+test domain::money::tests::ratio ... ok
+test domain::money::tests::scales ... ok
+test tests::asset_scale ... ok
+test tests::checked_overflow ... ok
+test tests::balanced_and_idempotent ... ok
+test tests::conflicting_replay ... ok
+test tests::dynamic_quote ... ok
+test tests::exact_rounding ... ok
+test tests::imbalance_rejected ... ok
+test tests::invalid_policy ... ok
+test tests::no_cross_asset_balance ... ok
+test tests::rate_limit ... ok
+test tests::reject_currency_mix ... ok
+test tests::reject_loss ... ok
+test tests::reject_zero ... ok
+test tests::standard_quote ... ok
+test tests::tenant_scoped_key ... ok
+test domain::money::tests::property_fee_monotonic_and_bounded ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests digital_assets_lab
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

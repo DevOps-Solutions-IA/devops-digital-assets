@@ -1,6 +1,8 @@
 //! F00 laboratory proof only; not an execution or custody service.
 #![forbid(unsafe_code)]
 
+pub mod domain;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Asset {
     Usd,
