@@ -1,0 +1,22 @@
+integration-05 101 bash scripts/test_financial_closure.sh
+integration-06 0 bash scripts/test_financial_closure.sh
+oidc-03 0 bash scripts/test_oidc_http.sh
+signatures 0 python3 scripts/test_oidc_signatures.py
+format 0 cargo fmt --check
+clippy 0 cargo clippy --locked --offline --all-targets -- -D warnings
+regression 0 cargo test --locked --offline
+governance 0 python3 -m unittest discover -s tests
+schema 0 target/admission-f01-003/validator-venv/bin/openapi-spec-validator contracts/openapi-v1.json
+release 0 cargo build --locked --offline --release
+integration-07 0 bash scripts/test_financial_closure.sh
+format2 0 cargo fmt --check
+clippy2 0 cargo clippy --locked --offline --all-targets -- -D warnings
+integration-08 0 bash scripts/test_financial_closure.sh
+format3 0 cargo fmt --check
+clippy3 0 cargo clippy --locked --offline --all-targets -- -D warnings
+binding 0 bash scripts/test_oidc_binding.sh
+policy 0 bash scripts/test_policy_registry.sh
+adapter 0 bash scripts/test_rust_postgres.sh
+final-rust 0 cargo test --locked --offline
+final-governance 0 python3 -m unittest discover -s tests
+final-build 0 cargo build --locked --offline --release

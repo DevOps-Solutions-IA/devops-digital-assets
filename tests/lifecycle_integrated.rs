@@ -119,6 +119,36 @@ fn integrated_lifecycle() {
     println!(
         "PASS 01: distinct review, direct generic reversal denied, concurrent idempotent compensation, exact balances"
     );
+    let barrier = Arc::new(Barrier::new(2));
+    let workers: Vec<_> = (0..2)
+        .map(|_| {
+            let path = p.clone();
+            let wait = barrier.clone();
+            thread::spawn(move || {
+                let mut db = conn(&path, "lab_fin_a");
+                wait.wait();
+                db.query_one(
+                    "SELECT ledger.consume_verified($1::text::uuid,100)",
+                    &[&FIN],
+                )
+                .unwrap()
+                .get::<_, i32>(0)
+            })
+        })
+        .collect();
+    let processed: i32 = workers.into_iter().map(|x| x.join().unwrap()).sum();
+    assert_eq!(processed, 5);
+    assert_eq!(
+        finance
+            .query_one(
+                "SELECT ledger.consume_verified($1::text::uuid,100)",
+                &[&FIN]
+            )
+            .unwrap()
+            .get::<_, i32>(0),
+        0
+    );
+    println!("PASS concurrent ledger projection with historical receipt and zero duplicate");
     let cancelled = make_order(&p, "lifecycle-cancel");
     assert_eq!(
         a.status(AP, cancelled).unwrap().status,
@@ -185,8 +215,108 @@ fn integrated_lifecycle() {
     assert_eq!(f.consume(FIN, 100), Ok(0));
     assert_eq!(f.consume(FIN, 0), Err(Error::Invalid));
     assert!(admin.query_one("SELECT count(*)=3 FROM orders.local_projection p JOIN orders.order_outbox e USING(tenant_id,order_id,event_id)",&[]).unwrap().get::<_,bool>(0));
+    check_return(&p, pending);
+    assert_eq!(a.status(AP, pending).unwrap().status, Status::ReturnedLab);
     assert_eq!(a.status(AP, pending).unwrap().total_units, "102100000");
     println!(
         "PASS 03: concurrent outbox consume, exactly three scoped projections, zero duplicate, typed customer status"
+    );
+}
+
+fn check_return(path: &Path, order: i64) {
+    use aws_lc_rs::hmac;
+    use digital_assets_lab::{
+        adapters::settlement_store::BankStore,
+        domain::{
+            fiat::{BankState, Observation},
+            money::{Amount, Asset},
+        },
+    };
+    fn tag(o: &Observation) -> Vec<u8> {
+        let state = match o.status {
+            BankState::Pending => "Pending",
+            BankState::Confirmed => "Confirmed",
+            BankState::Failed => "Failed",
+            BankState::Reversed => "Reversed",
+        };
+        let wire = format!(
+            "{{\"schema\":\"DDA_SYNTHETIC_COBRE_V1\",\"tenant\":\"{}\",\"reference\":\"{}\",\"event\":\"{}\",\"sequence\":{},\"asset\":\"USD\",\"minor_units\":\"{}\",\"observed_at\":{},\"status\":\"{}\"}}",
+            o.tenant,
+            o.reference,
+            o.event_id,
+            o.sequence,
+            o.principal.units(),
+            o.observed_at,
+            state
+        );
+        hmac::sign(
+            &hmac::Key::new(hmac::HMAC_SHA256, &[7; 32]),
+            wire.as_bytes(),
+        )
+        .as_ref()
+        .to_vec()
+    }
+    let mut bank = BankStore::connect_local(path, PORT, &[7; 32]).unwrap();
+    let mut feed = conn(path, "lab_bank_statement");
+    let mut reviewer = conn(path, "lab_review_a");
+    let mut finance = conn(path, "lab_fin_a");
+    let transition = "SELECT settlement.return_lab($1::text::uuid,$2,$3)";
+    let line = "SELECT settlement.attest_line('pending-reference','USD','100000000','FIAT',$1)";
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs();
+    for (sequence, status) in [
+        (1, BankState::Pending),
+        (2, BankState::Confirmed),
+        (3, BankState::Reversed),
+    ] {
+        let o = Observation {
+            tenant: "a".into(),
+            reference: "pending-reference".into(),
+            event_id: format!("return-{sequence}"),
+            sequence,
+            principal: Amount::new(Asset::Usd, 100000000),
+            observed_at: now,
+            status,
+        };
+        bank.record(&o, &tag(&o)).unwrap();
+        if sequence == 2 {
+            feed.query_one(line, &[&"CONFIRMED"]).unwrap();
+            assert!(
+                finance
+                    .query_one(transition, &[&FIN, &order, &"AUTHORIZED"])
+                    .is_err()
+            );
+            reviewer
+                .query_one(transition, &[&REV, &order, &"REVIEW"])
+                .unwrap();
+            finance
+                .query_one(transition, &[&FIN, &order, &"AUTHORIZED"])
+                .unwrap();
+            assert!(
+                finance
+                    .query_one(transition, &[&FIN, &order, &"RETURNED_LAB"])
+                    .is_err()
+            );
+        }
+    }
+    assert!(
+        finance
+            .query_one(transition, &[&FIN, &order, &"RETURNED_LAB"])
+            .is_err()
+    );
+    feed.query_one(line, &[&"REVERSED"]).unwrap();
+    for fresh in [true, false] {
+        assert_eq!(
+            finance
+                .query_one(transition, &[&FIN, &order, &"RETURNED_LAB"])
+                .unwrap()
+                .get::<_, bool>(0),
+            fresh
+        );
+    }
+    println!(
+        "PASS dual authorized laboratory return requires matching reversal statement and rejects premature closure"
     );
 }

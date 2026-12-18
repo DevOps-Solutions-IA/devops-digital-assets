@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "DEVOPS Digital Assets — local contract",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Design contract; HTTP implementation pending B16. Laboratory only."
   },
   "paths": {
@@ -37,7 +37,14 @@
         },
         "responses": {
           "201": {
-            "description": "Quote created"
+            "description": "Quote created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientQuote"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid input"
@@ -101,17 +108,78 @@
         ],
         "properties": {
           "principal": {
-            "$ref": "#/components/schemas/Money"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "asset": {
+                    "enum": [
+                      "USD",
+                      "COP"
+                    ]
+                  },
+                  "minor_units": {
+                    "pattern": "^[1-9][0-9]{0,19}$"
+                  }
+                }
+              }
+            ]
           },
           "target_asset": {
             "type": "string",
             "enum": [
               "USDC_ETHEREUM",
               "USDT_ETHEREUM",
-              "USDT_TRON",
-              "USD",
-              "COP"
+              "USDT_TRON"
             ]
+          }
+        }
+      },
+      "ClientQuote": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "principal",
+          "delivery",
+          "fee",
+          "total",
+          "terms_hash",
+          "expires_at",
+          "wallet_ref",
+          "fee_bps"
+        ],
+        "properties": {
+          "principal": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "fee": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "total": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "terms_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expires_at": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "wallet_ref": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          },
+          "fee_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
           }
         }
       }

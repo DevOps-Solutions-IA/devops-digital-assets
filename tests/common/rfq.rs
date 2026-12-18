@@ -7,6 +7,23 @@ use digital_assets_lab::domain::{
     },
 };
 pub fn selected_route(now: u64, offer_id: &str) -> Selection {
+    let curve = AcceptanceCurve::new(
+        1,
+        vec![
+            AcceptancePoint {
+                fee_bps: 160,
+                probability_bps: 9000,
+            },
+            AcceptancePoint {
+                fee_bps: 210,
+                probability_bps: 8500,
+            },
+        ],
+    )
+    .unwrap();
+    with_curve(now, offer_id, &curve)
+}
+pub fn with_curve(now: u64, offer_id: &str, curve: &AcceptanceCurve) -> Selection {
     let usd = |n| Amount::new(Asset::Usd, n);
     let usdt = |n| Amount::new(Asset::UsdtTron, n);
     let p = LabProvider::Hashflow;
@@ -30,20 +47,6 @@ pub fn selected_route(now: u64, offer_id: &str) -> Selection {
         .unwrap();
     let mut sources = TrustedSyntheticSources::new();
     sources.add(p, &[7; 32]).unwrap();
-    let curve = AcceptanceCurve::new(
-        1,
-        vec![
-            AcceptancePoint {
-                fee_bps: 160,
-                probability_bps: 9000,
-            },
-            AcceptancePoint {
-                fee_bps: 210,
-                probability_bps: 8500,
-            },
-        ],
-    )
-    .unwrap();
     let sel = select(
         &sources,
         &[offer],
@@ -64,7 +67,7 @@ pub fn selected_route(now: u64, offer_id: &str) -> Selection {
                 standard_bps: 160,
                 maximum_bps: 300,
             },
-            curve: &curve,
+            curve,
             now,
         },
     )

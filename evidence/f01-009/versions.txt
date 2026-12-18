@@ -1,0 +1,7 @@
+rustc 1.92.0 (ded5c06cf 2025-12-08)
+cargo 1.92.0 (344c4567c 2025-10-21)
+v22.22.2
+Python 3.13.12
+psql (PostgreSQL) 18.4 (Debian 18.4-1)
+841525b2eafce9c1e7a91a61223294e74b37878aeaba0710c8cda97731216c29  Cargo.lock
+d6851bfb9a44473b7c85e02cb15c1ca6f732767b42dcf1740d4fa4644254cfd6  target/admission-f01-005/package-lock.json

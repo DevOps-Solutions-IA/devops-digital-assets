@@ -54,6 +54,7 @@ impl Cancellation {
 pub enum Status {
     Cancelled,
     CompensatedLab,
+    ReturnedLab,
     ReviewRequired,
     ReconciledLab,
     SimulationPending,

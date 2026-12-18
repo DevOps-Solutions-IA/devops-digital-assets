@@ -75,12 +75,52 @@ fn durable_funding_proof_unknown_final_reorg() {
     let mut op = conn(&p, "lab_client_op");
     let mut ap = conn(&p, "lab_client_approver");
     let mut quote = QuoteStore::connect_local(&p, 55490).unwrap();
+    use digital_assets_lab::{
+        adapters::policy_store::{ModelInput, PolicyStore},
+        domain::acceptance_model::Observation as ModelObservation,
+    };
+    let mut policies = PolicyStore::connect_local(&p, 55490, "lab_fin_a").unwrap();
+    let input = ModelInput {
+        version: 1,
+        cutoff: 30,
+        rates: vec![160, 210],
+        minimum_samples: 2,
+        training: (1..=26)
+            .map(|id| ModelObservation {
+                id,
+                epoch: id,
+                fee_bps: if id <= 8 { 160 } else { 210 },
+                accepted: id <= 24,
+            })
+            .collect(),
+        holdout: vec![
+            ModelObservation {
+                id: 27,
+                epoch: 31,
+                fee_bps: 160,
+                accepted: true,
+            },
+            ModelObservation {
+                id: 28,
+                epoch: 32,
+                fee_bps: 210,
+                accepted: false,
+            },
+        ],
+    };
+    assert!(policies.save_model(FIN, input).unwrap());
+    drop(policies);
+    let mut policies = PolicyStore::connect_local(&p, 55490, "lab_fin_a").unwrap();
+    let (model, metrics) = policies.load_model(FIN, 1).unwrap();
+    assert_eq!(metrics.observations, 2);
+    let curve = model.curve().unwrap();
+    println!("PASS stored model refit and holdout feed RFQ");
     let hash = quote
         .publish(
             "settle-q",
             "order-case",
             "lab-wallet",
-            &rfq::selected_route(now, "settle-rfq"),
+            &rfq::with_curve(now, "settle-rfq", &curve),
         )
         .unwrap();
     op.query_one(
@@ -173,11 +213,99 @@ fn durable_funding_proof_unknown_final_reorg() {
             .is_err()
     );
     assert!(fin.query_one(reconcile, &[&FIN, &order]).is_err());
-    sim.query_one(
-        observe,
-        &[&"prov-2", &2i64, &"FINAL", &"USDT_TRON", &"1000000000000"],
+    let finalize = "SELECT settlement.finalize_lab('attempt-a','prov-2',2,'USDT_TRON','1000000000000','lab-wallet',repeat('a',64),10,$1,$2)";
+    for (tip, gas) in [(11i64, 100i64), (12, 0)] {
+        assert_eq!(
+            sim.query_one(finalize, &[&tip, &gas])
+                .unwrap_err()
+                .code()
+                .unwrap()
+                .code(),
+            "23514"
+        );
+    }
+    for fresh in [true, false] {
+        assert_eq!(
+            sim.query_one(finalize, &[&12i64, &100i64])
+                .unwrap()
+                .get::<_, bool>(0),
+            fresh
+        );
+    }
+    assert!(sim.query_one(finalize, &[&12i64, &101i64]).is_err());
+    let mut statement = conn(&p, "lab_bank_statement");
+    let mut provider = conn(&p, "lab_provider_statement");
+    let bank_line = "SELECT settlement.attest_line('bank-a','USD','100000000','FIAT',$1)";
+    let provider_line =
+        "SELECT settlement.attest_line('attempt-a','USDT_TRON','1000000000000','lab-wallet',$1)";
+    assert!(
+        statement
+            .query_one("SELECT count(*) FROM settlement.bank_event", &[])
+            .is_err()
+    );
+    assert!(fin.query_one(bank_line, &[&"CONFIRMED"]).is_err());
+    assert!(statement.query_one(provider_line, &[&"FINAL"]).is_err());
+    for fresh in [true, false] {
+        assert_eq!(
+            statement
+                .query_one(bank_line, &[&"CONFIRMED"])
+                .unwrap()
+                .get::<_, bool>(0),
+            fresh
+        );
+    }
+    assert_eq!(
+        fin.query_one(reconcile, &[&FIN, &order])
+            .unwrap_err()
+            .code()
+            .unwrap()
+            .code(),
+        "23514"
+    );
+    {
+        let mut mismatch = provider.transaction().unwrap();
+        mismatch
+            .query_one(
+                "SELECT settlement.attest_line('attempt-a','USDT_TRON','1','lab-wallet','FINAL')",
+                &[],
+            )
+            .unwrap();
+        mismatch.rollback().unwrap();
+    }
+    provider.query_one(provider_line, &[&"FINAL"]).unwrap();
+    assert!(
+        provider
+            .query_one(
+                "SELECT settlement.attest_line('attempt-a','USDT_TRON','1','lab-wallet','FINAL')",
+                &[]
+            )
+            .is_err()
+    );
+    println!(
+        "PASS separate bank and provider statement roles, missing feed denied, replay and conflict checked"
+    );
+    // Missing policy must roll back journal, reconciliation and outbox together.
+    let missing = fin.query_one(reconcile, &[&FIN, &order]).unwrap_err();
+    assert_eq!(missing.code().unwrap().code(), "P0002");
+    assert!(admin.query_one("SELECT NOT EXISTS(SELECT 1 FROM ledger.journal WHERE idempotency_key LIKE 'lab-reconcile-%')", &[]).unwrap().get::<_,bool>(0));
+    fin.query_one(
+        "SELECT financial_policy.add_tax($1::text::uuid,1,0,4102444800,1900,100,40,3500)",
+        &[&FIN],
     )
     .unwrap();
+    let mut auditor = conn(&p, "lab_audit_a");
+    let audit =
+        "SELECT orders.read_route_evidence('00000000-0000-0000-0000-000000000003','settle-q')";
+    let stored: serde_json::Value = auditor.query_one(audit, &[]).unwrap().get(0);
+    assert_eq!(stored["terms_hash"], hash);
+    use digital_assets_lab::domain::routing::{LabProvider, Selection, TrustedSyntheticSources};
+    let mut trust = TrustedSyntheticSources::new();
+    trust.add(LabProvider::Hashflow, &[7; 32]).unwrap();
+    assert_eq!(
+        Selection::replay_document(&trust, &stored["document"]).unwrap(),
+        rfq::selected_route(now, "settle-rfq")
+    );
+    println!("PASS stored RFQ replay and rollback on missing fiscal policy");
     let jid: i64 = fin.query_one(reconcile, &[&FIN, &order]).unwrap().get(0);
     assert_eq!(
         fin.query_one(reconcile, &[&FIN, &order])
@@ -213,6 +341,8 @@ fn durable_funding_proof_unknown_final_reorg() {
     )
     .unwrap();
     assert!(fin.query_one(reconcile, &[&FIN, &order]).is_err());
+    provider.query_one(provider_line, &[&"REORG"]).unwrap();
+    statement.query_one(bank_line, &[&"REVERSED"]).unwrap();
     o.sequence = 3;
     o.event_id = "bank-3".into();
     o.status = BankState::Reversed;

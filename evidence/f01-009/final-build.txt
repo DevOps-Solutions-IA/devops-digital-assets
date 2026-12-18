@@ -1,0 +1,2 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `release` profile [optimized] target(s) in 1.51s

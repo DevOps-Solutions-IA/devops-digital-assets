@@ -1,4 +1,6 @@
 """Actual HTTP code exchange against an isolated OIDC library; synthetic login only."""
+import os,base64
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 import sys,json,urllib.parse as u,requests
 BASE='http://127.0.0.1:55486'
 CALLBACK='http://127.0.0.1:55487/callback'
@@ -20,9 +22,22 @@ def authorization(state,nonce,challenge):
                     return q['code'][0]
                 response=request(s,'GET',url)
             elif response.status_code==200 and '/interaction/' in response.url:
-                # Development-only fixture: no real credentials and no real MFA.
-                form={'prompt':'login','login':'synthetic-subject'} if 'name="login"' in response.text else {'prompt':'consent'}
-                response=request(s,'POST',response.url,data=form)
+                info=response.json()
+                form={'challenge':info['challenge']}
+                if info['prompt']=='login':
+                    form['password']=os.environ['DDA_PASSWORD']
+                    if os.environ.get('DDA_MFA')=='1':
+                        key=Ed25519PrivateKey.from_private_bytes(bytes.fromhex(os.environ['DDA_SECOND']))
+                        form['proof']=base64.b64encode(key.sign(('DDA_LAB_LOGIN_V1:'+info['challenge']).encode())).decode()
+                if info['prompt']=='login':
+                    invalid={**form,'proof':'invalid'}
+                    assert request(s,'POST',response.url,data=invalid,headers={'Origin':BASE}).status_code==403
+                    assert request(s,'POST',response.url,data=form,headers={'Origin':BASE}).status_code==403
+                    info=request(s,'GET',response.url).json()
+                    form['challenge']=info['challenge']
+                    if 'proof' in form:
+                        form['proof']=base64.b64encode(key.sign(('DDA_LAB_LOGIN_V1:'+info['challenge']).encode())).decode()
+                response=request(s,'POST',response.url,data=form,headers={'Origin':BASE})
             else: raise RuntimeError('unexpected authorization response '+str(response.status_code))
         raise RuntimeError('authorization redirect limit')
 def exchange(s,code,verifier):
@@ -36,6 +51,8 @@ def main():
         assert 'S256' in discovery['code_challenge_methods_supported']
         keys=request(s,'GET',BASE+'/jwks').json()['keys']
         key=next(k for k in keys if k['kid']=='dda-ephemeral' and k['kty']=='RSA')
+        with open(os.environ['DDA_PIN']) as pin:
+            assert json.load(pin)=={k:key[k] for k in ('kid','n','e')}
         wrong=authorization(state,nonce,challenge)
         r=exchange(s,wrong,'x'*43)
         assert r.status_code==400 and r.json()['error']=='invalid_grant'

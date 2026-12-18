@@ -1,0 +1,539 @@
+waiting for server to start.... done
+server started
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+REVOKE
+COMMIT
+INSERT 0 6
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+DO
+CREATE ROLE
+SET
+DO
+RESET
+PASS: untrusted role cannot post
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 7
+SET
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+DO
+RESET
+SET
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+DO
+RESET
+UPDATE 1
+SET
+DO
+RESET
+UPDATE 1
+PASS: inactive membership fail closed
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 4
+SET
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+DO
+RESET
+SET
+DO
+RESET
+INSERT 0 1
+SET
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+DO
+RESET
+PASS: persistent compliance review slice
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 5
+SET
+DO
+RESET
+SET
+t
+RESET
+SET
+DO
+RESET
+SET
+7
+RESET
+SET
+DO
+RESET
+DO
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+SET
+RESET
+SET
+t
+RESET
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 3
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+DO
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+INSERT 0 5
+CREATE TRIGGER
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+COMMIT
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.09s
+     Running tests/settlement_flow.rs (target/debug/deps/settlement_flow-0b14ba7c6fa599b9)
+
+running 1 test
+PASS stored model refit and holdout feed RFQ
+PASS separate bank and provider statement roles, missing feed denied, replay and conflict checked
+PASS stored RFQ replay and rollback on missing fiscal policy
+PASS: durable signature and HMAC; reconnect replay; funding/quote gate; uncertain no retry; final receipt, atomic ledger/outbox, reorg/reversal exceptions; zero real execution
+test durable_funding_proof_unknown_final_reorg ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running tests/lifecycle_integrated.rs (target/debug/deps/lifecycle_integrated-5d1d0ca21b77c7a1)
+
+running 1 test
+PASS 01: distinct review, direct generic reversal denied, concurrent idempotent compensation, exact balances
+PASS concurrent ledger projection with historical receipt and zero duplicate
+PASS 02: cancellation, wrong tenant, premature expiry, pending funding and new funding denied
+PASS dual authorized laboratory return requires matching reversal statement and rejects premature closure
+PASS 03: concurrent outbox consume, exactly three scoped projections, zero duplicate, typed customer status
+test integrated_lifecycle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running tests/order_approval.rs (target/debug/deps/order_approval-e54ecf4a7b91e67a)
+
+running 1 test
+PASS: selected RFQ -> immutable quote digest -> distinct scoped acceptance and approval; wrong digest, cross tenant, missing MFA, replay conflict and superseded compliance denied
+test selected_quote_dual_approval_outbox ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+SET
+RESET
+1
+SET
+DO
+RESET
+DO
+SET
+DO
+RESET
+SET
+DO
+RESET
+DO
+PASS: immutable RFQ provenance and separate-role original journal reconciliation; compensated status preserved; private costs denied to customer
+DO
+1
+SET
+DO
+RESET
+SET
+DO
+RESET
+BEGIN
+UPDATE 1
+UPDATE 1
+SET
+DO
+RESET
+ROLLBACK
+PASS fiscal invoice and linked credit, exact taxes, restricted postings, registry, ledger receipts, monotonic revocation
+Complete synthetic migration chain and lifecycle preserved: /home/wundah/devops-digital-assets/target/pg-financial-closure.OzpkbG
+waiting for server to shut down.... done
+server stopped

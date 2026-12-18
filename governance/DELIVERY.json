@@ -15,9 +15,9 @@
       "name": "Financial Backend Closure",
       "status": "IN_PROGRESS",
       "step": 2,
-      "evidence": "evidence/f01-008",
+      "evidence": "evidence/f01-009",
       "last_build": "PASS",
-      "remaining": "B01-B15 contract acceptance not complete"
+      "remaining": "Local chain proof, discrepancy corrections, issuer key rollover and separate acceptance pending"
     },
     {
       "name": "Institutional API",

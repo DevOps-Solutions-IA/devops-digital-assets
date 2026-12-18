@@ -1,0 +1,10 @@
+# F01-009 • Financial Backend Closure • step 02 only
+Baseline 0c78c001cd27af14c40e6ff205b74b5a24706ecd. Integrator self-check. No separate reviewer or certification. D006 phase branch only. F02 and step 03 blocked. No funds or production.
+- B01 OpenAPI 3.1 validation and disclosure tests, event catalog, ADR-0019. Isolated validator only.
+- B02 oidc-03, signatures, binding and financial_controls cover HTTP PKCE, invalid challenge, one-use proof, signed claims, persisted scoped sessions and reactivation denial.
+- B03–B05 integration-08 covers typed exact amounts, registry FKs, protected ledger, concurrent consumer, compensation, reviewed compliance and supersession. Adapter test uses historical 0003 boundary. Current chain tested separately.
+- B06–B10 integrated synthetic Ed25519, bank HMAC, separate statements, persisted selection replay and policy checks. 11 routing tests including altered evidence and five synthetic providers. Full replay applies to new decisions. No backfilled inputs.
+- B11–B13 integration-08 covers unknown, duplicate, underconfirmed, gas, reorg, cancellation, returns, statement conflict, dual compensation and scoped audit. Single-sided discrepancies remain blocked for review. Simulator attestations are not a running chain.
+- B14–B15 invoice, credit, missing-policy rollback, versioned costs, model reload, holdout and routing. Only synthetic model and illustrative taxes.
+- 74 unit and 37 Python tests. All eight ignored Rust tests executed through explicit runners. Release is a Rust library. Cargo.lock unchanged, 102 registry packages, 40 local issuer packages.
+Retained failures include incorrect root projectctl invocation (exit 127, corrected with scripts/projectctl.py), missing default Cargo cache (101, project cache reused), duplicate publication regression (101, restored strict rejection), missing issuer AMR (101, explicitly included signed claims), model and bank type-name collision (101, import alias). See exits.log and original attempts. No clean-up. Remaining work includes local network proof, conflict resolution with corrected independent observations, key rollover and separate acceptance.

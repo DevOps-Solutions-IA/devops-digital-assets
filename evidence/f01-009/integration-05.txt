@@ -1,0 +1,688 @@
+waiting for server to start.... done
+server started
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+REVOKE
+COMMIT
+INSERT 0 6
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+DO
+CREATE ROLE
+SET
+DO
+RESET
+PASS: untrusted role cannot post
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 7
+SET
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+DO
+RESET
+SET
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+DO
+RESET
+UPDATE 1
+SET
+DO
+RESET
+UPDATE 1
+PASS: inactive membership fail closed
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 4
+SET
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+DO
+RESET
+SET
+DO
+RESET
+INSERT 0 1
+SET
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+DO
+RESET
+PASS: persistent compliance review slice
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 5
+SET
+DO
+RESET
+SET
+t
+RESET
+SET
+DO
+RESET
+SET
+7
+RESET
+SET
+DO
+RESET
+DO
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+SET
+RESET
+SET
+t
+RESET
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 3
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+DO
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+INSERT 0 5
+CREATE TRIGGER
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+COMMIT
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+error[E0560]: struct `digital_assets_lab::domain::acceptance_model::Observation` has no field named `tenant`
+   --> tests/settlement_flow.rs:165:9
+    |
+165 |         tenant: "a".into(),
+    |         ^^^^^^ `digital_assets_lab::domain::acceptance_model::Observation` does not have this field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0560]: struct `digital_assets_lab::domain::acceptance_model::Observation` has no field named `reference`
+   --> tests/settlement_flow.rs:166:9
+    |
+166 |         reference: "bank-a".into(),
+    |         ^^^^^^^^^ `digital_assets_lab::domain::acceptance_model::Observation` does not have this field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0560]: struct `digital_assets_lab::domain::acceptance_model::Observation` has no field named `event_id`
+   --> tests/settlement_flow.rs:167:9
+    |
+167 |         event_id: "bank-1".into(),
+    |         ^^^^^^^^ `digital_assets_lab::domain::acceptance_model::Observation` does not have this field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0560]: struct `digital_assets_lab::domain::acceptance_model::Observation` has no field named `sequence`
+   --> tests/settlement_flow.rs:168:9
+    |
+168 |         sequence: 1,
+    |         ^^^^^^^^ `digital_assets_lab::domain::acceptance_model::Observation` does not have this field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0560]: struct `digital_assets_lab::domain::acceptance_model::Observation` has no field named `principal`
+   --> tests/settlement_flow.rs:169:9
+    |
+169 |         principal: Amount::new(Asset::Usd, 100_000_000),
+    |         ^^^^^^^^^ `digital_assets_lab::domain::acceptance_model::Observation` does not have this field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0560]: struct `digital_assets_lab::domain::acceptance_model::Observation` has no field named `observed_at`
+   --> tests/settlement_flow.rs:170:9
+    |
+170 |         observed_at: now,
+    |         ^^^^^^^^^^^ `digital_assets_lab::domain::acceptance_model::Observation` does not have this field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0560]: struct `digital_assets_lab::domain::acceptance_model::Observation` has no field named `status`
+   --> tests/settlement_flow.rs:171:9
+    |
+171 |         status: BankState::Pending,
+    |         ^^^^^^ `digital_assets_lab::domain::acceptance_model::Observation` does not have this field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:173:25
+    |
+173 |     assert!(bank.record(&o, &[0; 32]).is_err());
+    |                  ------ ^^ expected `Observation`, found a different `Observation`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: method defined here
+   --> /home/wundah/devops-digital-assets/src/adapters/settlement_store.rs:118:12
+    |
+118 |     pub fn record(&mut self, o: &Observation, tag: &[u8]) -> Result<bool, Error> {
+    |            ^^^^^^
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:174:34
+    |
+174 |     assert!(bank.record(&o, &tag(&o)).unwrap());
+    |                              --- ^^ expected `Observation`, found a different `Observation`
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: function defined here
+   --> tests/settlement_flow.rs:30:4
+    |
+ 30 | fn tag(o: &Observation) -> Vec<u8> {
+    |    ^^^ ---------------
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:174:25
+    |
+174 |     assert!(bank.record(&o, &tag(&o)).unwrap());
+    |                  ------ ^^ expected `Observation`, found a different `Observation`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: method defined here
+   --> /home/wundah/devops-digital-assets/src/adapters/settlement_store.rs:118:12
+    |
+118 |     pub fn record(&mut self, o: &Observation, tag: &[u8]) -> Result<bool, Error> {
+    |            ^^^^^^
+
+error[E0609]: no field `sequence` on type `digital_assets_lab::domain::acceptance_model::Observation`
+   --> tests/settlement_flow.rs:179:7
+    |
+179 |     o.sequence = 2;
+    |       ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0609]: no field `event_id` on type `digital_assets_lab::domain::acceptance_model::Observation`
+   --> tests/settlement_flow.rs:180:7
+    |
+180 |     o.event_id = "bank-2".into();
+    |       ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0609]: no field `status` on type `digital_assets_lab::domain::acceptance_model::Observation`
+   --> tests/settlement_flow.rs:181:7
+    |
+181 |     o.status = BankState::Confirmed;
+    |       ^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:182:34
+    |
+182 |     assert!(bank.record(&o, &tag(&o)).unwrap());
+    |                              --- ^^ expected `Observation`, found a different `Observation`
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: function defined here
+   --> tests/settlement_flow.rs:30:4
+    |
+ 30 | fn tag(o: &Observation) -> Vec<u8> {
+    |    ^^^ ---------------
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:182:25
+    |
+182 |     assert!(bank.record(&o, &tag(&o)).unwrap());
+    |                  ------ ^^ expected `Observation`, found a different `Observation`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: method defined here
+   --> /home/wundah/devops-digital-assets/src/adapters/settlement_store.rs:118:12
+    |
+118 |     pub fn record(&mut self, o: &Observation, tag: &[u8]) -> Result<bool, Error> {
+    |            ^^^^^^
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:185:35
+    |
+185 |     assert!(!bank.record(&o, &tag(&o)).unwrap());
+    |                               --- ^^ expected `Observation`, found a different `Observation`
+    |                               |
+    |                               arguments to this function are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: function defined here
+   --> tests/settlement_flow.rs:30:4
+    |
+ 30 | fn tag(o: &Observation) -> Vec<u8> {
+    |    ^^^ ---------------
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:185:26
+    |
+185 |     assert!(!bank.record(&o, &tag(&o)).unwrap());
+    |                   ------ ^^ expected `Observation`, found a different `Observation`
+    |                   |
+    |                   arguments to this method are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: method defined here
+   --> /home/wundah/devops-digital-assets/src/adapters/settlement_store.rs:118:12
+    |
+118 |     pub fn record(&mut self, o: &Observation, tag: &[u8]) -> Result<bool, Error> {
+    |            ^^^^^^
+
+error[E0609]: no field `sequence` on type `digital_assets_lab::domain::acceptance_model::Observation`
+   --> tests/settlement_flow.rs:293:7
+    |
+293 |     o.sequence = 3;
+    |       ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0609]: no field `event_id` on type `digital_assets_lab::domain::acceptance_model::Observation`
+   --> tests/settlement_flow.rs:294:7
+    |
+294 |     o.event_id = "bank-3".into();
+    |       ^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0609]: no field `status` on type `digital_assets_lab::domain::acceptance_model::Observation`
+   --> tests/settlement_flow.rs:295:7
+    |
+295 |     o.status = BankState::Reversed;
+    |       ^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `epoch`, `fee_bps`, `accepted`
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:296:26
+    |
+296 |     bank.record(&o, &tag(&o)).unwrap();
+    |                      --- ^^ expected `Observation`, found a different `Observation`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: function defined here
+   --> tests/settlement_flow.rs:30:4
+    |
+ 30 | fn tag(o: &Observation) -> Vec<u8> {
+    |    ^^^ ---------------
+
+error[E0308]: mismatched types
+   --> tests/settlement_flow.rs:296:17
+    |
+296 |     bank.record(&o, &tag(&o)).unwrap();
+    |          ------ ^^ expected `Observation`, found a different `Observation`
+    |          |
+    |          arguments to this method are incorrect
+    |
+    = note: expected reference `&digital_assets_lab::domain::fiat::Observation`
+               found reference `&digital_assets_lab::domain::acceptance_model::Observation`
+note: method defined here
+   --> /home/wundah/devops-digital-assets/src/adapters/settlement_store.rs:118:12
+    |
+118 |     pub fn record(&mut self, o: &Observation, tag: &[u8]) -> Result<bool, Error> {
+    |            ^^^^^^
+
+Some errors have detailed explanations: E0308, E0560, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `digital-assets-lab` (test "settlement_flow") due to 22 previous errors
+waiting for server to shut down.... done
+server stopped

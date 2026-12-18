@@ -23,3 +23,4 @@ evidence/f01-007-policy/fiscal-regression.txt whitespace=-blank-at-eof
 evidence/f01-007-policy/model-regression.txt whitespace=-blank-at-eof
 evidence/f01-007-lifecycle/rust-regression.txt whitespace=-blank-at-eof,-blank-at-eol
 evidence/f01-008/rust-regression.txt whitespace=-blank-at-eof,-blank-at-eol
+evidence/f01-009/*.txt whitespace=-blank-at-eof,-blank-at-eol

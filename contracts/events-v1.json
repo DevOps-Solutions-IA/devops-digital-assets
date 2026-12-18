@@ -18,7 +18,8 @@
     "funding.observed.v1",
     "settlement.intent.created.v1",
     "settlement.observed.v1",
-    "reconciliation.exception.v1"
+    "reconciliation.exception.v1",
+    "order.client_approved.v1"
   ],
   "rules": [
     "persist in same transaction as domain change",

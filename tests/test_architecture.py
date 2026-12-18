@@ -23,6 +23,13 @@ class ArchitectureTests(unittest.TestCase):
   self.assertEqual(len(e['events']),len(set(e['events'])))
   self.assertIn('tenant_id',e['envelope']['required'])
   self.assertTrue(all(x.endswith('.v1') for x in e['events']))
+ def test_financial_disclosure(self):
+  schemas=self.api['components']['schemas']
+  quote=schemas['ClientQuote']
+  self.assertFalse(quote['additionalProperties'])
+  self.assertEqual(set(quote['required']),{'principal','delivery','fee','total','terms_hash','expires_at','wallet_ref','fee_bps'})
+  self.assertEqual(set(quote['properties']),set(quote['required']))
+  self.assertEqual(set(schemas['QuoteRequest']['properties']['target_asset']['enum']),{'USDT_TRON','USDT_ETHEREUM','USDC_ETHEREUM'})
  def test_docs(self):
   for x in ['ADR-0001.md','ER.md','THREATS.md','MONEY.md']: self.assertGreater((ROOT/'docs/architecture'/x).stat().st_size,100)
 if __name__=='__main__': unittest.main()

@@ -5,10 +5,13 @@ use super::{
     quote::{Candidate, ClientTerms, Conversion, FeePolicy},
 };
 use aws_lc_rs::hmac;
-use serde::Serialize;
-use std::collections::{BTreeMap, BTreeSet};
+use serde::{Deserialize, Serialize};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::Arc,
+};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum LabProvider {
     Hashflow,
     ZeroX,
@@ -16,7 +19,8 @@ pub enum LabProvider {
     OneInch,
     Otc,
 }
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Offer {
     pub provider: LabProvider,
     pub id: String,
@@ -75,6 +79,8 @@ fn wire(o: &Offer) -> Result<Vec<u8>, RouteError> {
     })
     .map_err(|_| RouteError::InvalidOffer)
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SignedOffer {
     offer: Offer,
     tag: Vec<u8>,
@@ -140,7 +146,8 @@ impl Default for TrustedSyntheticSources {
         Self::new()
     }
 }
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RiskPolicy {
     pub maximum_age_secs: u64,
     pub max_slippage_bps: u16,
@@ -149,7 +156,8 @@ pub struct RiskPolicy {
     pub max_cost: Amount,
     pub min_delivery: Amount,
 }
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct AcceptancePoint {
     pub fee_bps: u16,
     pub probability_bps: u16,
@@ -175,6 +183,20 @@ impl AcceptanceCurve {
         Ok(Self { version, points })
     }
 }
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ReplayInput {
+    principal: Amount,
+    target: Asset,
+    risk: RiskPolicy,
+    fee: FeePolicy,
+    curve_version: u32,
+    points: Vec<AcceptancePoint>,
+    now: u64,
+    offers: Vec<SignedOffer>,
+    authenticated: Vec<bool>,
+    risk_eligible: Vec<bool>,
+}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Selection {
     provider: LabProvider,
@@ -184,6 +206,7 @@ pub struct Selection {
     curve_version: u32,
     offer_sha256: String,
     probability_bps: u16,
+    replay: Arc<ReplayInput>,
 }
 impl Selection {
     pub fn client_terms(&self) -> ClientTerms {
@@ -209,8 +232,43 @@ impl Selection {
             "expires_at":t.expires_at,"curve_version":self.curve_version,"probability_bps":self.probability_bps,
             "cost_units":self.candidate.internal_cost().units().to_string(),
             "margin_units":self.candidate.internal_margin().units().to_string(),
-            "expected_numerator":self.expected_numerator.to_string()
+            "expected_numerator":self.expected_numerator.to_string(),
+            "replay": &*self.replay
         })
+    }
+    /// Reauthenticate every recorded input and rerun the versioned selection against
+    /// the supplied laboratory trust context; never trust a persisted winner.
+    pub fn replay_document(
+        sources: &TrustedSyntheticSources,
+        document: &serde_json::Value,
+    ) -> Result<Self, RouteError> {
+        if document.get("schema").and_then(|v| v.as_str()) != Some("DDA_LAB_ROUTE_EVIDENCE_V1") {
+            return Err(RouteError::InvalidOffer);
+        }
+        let input: ReplayInput = serde_json::from_value(
+            document
+                .get("replay")
+                .ok_or(RouteError::InvalidOffer)?
+                .clone(),
+        )
+        .map_err(|_| RouteError::InvalidOffer)?;
+        let curve = AcceptanceCurve::new(input.curve_version, input.points.clone())?;
+        let result = select(
+            sources,
+            &input.offers,
+            RouteRequest {
+                principal: input.principal,
+                target: input.target,
+                risk: input.risk,
+                fee: input.fee,
+                curve: &curve,
+                now: input.now,
+            },
+        )?;
+        if &result.audit_document() != document {
+            return Err(RouteError::InvalidOffer);
+        }
+        Ok(result)
     }
     pub fn curve_version(&self) -> u32 {
         self.curve_version
@@ -292,9 +350,43 @@ pub fn select(
         || fee.maximum_bps > 10_000
         || !curve.points.iter().any(|p| p.fee_bps == fee.standard_bps)
         || offers.len() > 100
+        || offers
+            .iter()
+            .any(|s| s.offer.id.len() > 128 || s.tag.len() != 32)
     {
         return Err(RouteError::InvalidPolicy);
     }
+    // Canonical order makes evidence stable even if provider responses arrive differently.
+    let mut ordered = offers
+        .iter()
+        .map(|s| serde_json::to_string(s).map(|key| (key, s.clone())))
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|_| RouteError::InvalidOffer)?;
+    ordered.sort_by(|a, b| a.0.cmp(&b.0));
+    let inputs: Vec<_> = ordered.into_iter().map(|(_, s)| s).collect();
+    let authenticated = inputs.iter().map(|s| sources.verify(s).is_ok()).collect();
+    let risk_eligible = inputs
+        .iter()
+        .map(|s| {
+            sources
+                .verify(s)
+                .ok()
+                .and_then(|o| qualifies(o, principal, target, risk, now))
+                .is_some()
+        })
+        .collect();
+    let replay = Arc::new(ReplayInput {
+        principal,
+        target,
+        risk,
+        fee,
+        curve_version: curve.version,
+        points: curve.points.clone(),
+        now,
+        offers: inputs,
+        authenticated,
+        risk_eligible,
+    });
     let mut seen = BTreeSet::new();
     let mut best: Option<Selection> = None;
     for signed in offers {
@@ -339,6 +431,7 @@ pub fn select(
                     .map(|b| format!("{b:02x}"))
                     .collect(),
                 probability_bps: p.probability_bps,
+                replay: replay.clone(),
             };
             let better = best.as_ref().is_none_or(|b| {
                 let x = n.client_terms();
@@ -580,6 +673,38 @@ mod tests {
         )
         .unwrap();
         assert_eq!(a, b);
+    }
+    #[test]
+    fn complete_replay_and_tamper_detection() {
+        let mut stale = offer(LabProvider::Cow, "stale");
+        stale.expires_at = 19;
+        let mut lower = offer(LabProvider::OneInch, "lower");
+        lower.execution_cost = usd(50_000);
+        let offers = [
+            sign(stale),
+            sign(lower),
+            sign(offer(LabProvider::Otc, "other")),
+        ];
+        let winner = run(&offers, risk(), 20).unwrap();
+        let doc = winner.audit_document();
+        assert_eq!(doc["replay"]["offers"].as_array().unwrap().len(), 3);
+        assert_eq!(
+            Selection::replay_document(&sources(), &doc).unwrap(),
+            winner
+        );
+        for (field, value) in [
+            ("fee_bps", serde_json::json!(100)),
+            ("expected_numerator", serde_json::json!("0")),
+            ("offer_sha256", serde_json::json!("forged")),
+        ] {
+            let mut altered = doc.clone();
+            altered[field] = value;
+            assert!(Selection::replay_document(&sources(), &altered).is_err());
+        }
+        let mut altered = doc.clone();
+        altered["replay"]["offers"][0]["offer"]["network_cost"]["units"] = serde_json::json!(1);
+        assert!(Selection::replay_document(&sources(), &altered).is_err());
+        assert!(Selection::replay_document(&TrustedSyntheticSources::new(), &doc).is_err());
     }
     #[test]
     fn no_implicit_cross_network() {

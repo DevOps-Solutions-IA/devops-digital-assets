@@ -10,34 +10,43 @@ use std::{path::PathBuf, process::Command};
 fn code_exchange_to_persistent_session() {
     let path = PathBuf::from(std::env::var("DDA_LAB_SOCKET").unwrap());
     let mut broker = SessionBroker::connect_local(&path, "lab_oidc_broker", 55488).unwrap();
-    let a = LoginAttempt::new().unwrap();
-    let issuer = "http://127.0.0.1:55486";
-    broker.begin(&a, "a", issuer).unwrap();
-    let out = Command::new("python3")
-        .args([
-            "scripts/local_oidc_exchange.py",
-            a.state(),
-            a.nonce(),
-            a.verifier(),
-            &a.challenge().unwrap(),
-        ])
-        .output()
-        .unwrap();
-    assert!(
-        out.status.success(),
-        "HTTP exchange failed (details suppressed)"
-    );
-    let f: Value = serde_json::from_slice(&out.stdout).unwrap();
-    let s = |k: &str| f[k].as_str().unwrap();
-    let pinned = PinnedIssuer::new(issuer, "dda-local-client", s("kid"), s("n"), s("e")).unwrap();
-    let session = broker.finish(&a, s("state"), s("token"), &pinned).unwrap();
-    assert_eq!(
-        broker.finish(&a, s("state"), s("token"), &pinned),
-        Err(LoginError::Denied)
-    );
-    let mut finance = ScopedLedger::connect_local(&path, "lab_fin_a", "postgres", 55488).unwrap();
-    assert!(finance.pending(&session, 10).is_err()); // synthetic login is not MFA.
+    for elevated in [false, true] {
+        let a = LoginAttempt::new().unwrap();
+        let issuer = "http://127.0.0.1:55486";
+        broker.begin(&a, "a", issuer).unwrap();
+        let out = Command::new("python3")
+            .env("DDA_MFA", if elevated { "1" } else { "0" })
+            .args([
+                "scripts/local_oidc_exchange.py",
+                a.state(),
+                a.nonce(),
+                a.verifier(),
+                &a.challenge().unwrap(),
+            ])
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "HTTP exchange failed (details suppressed)"
+        );
+        let f: Value = serde_json::from_slice(&out.stdout).unwrap();
+        let s = |k: &str| f[k].as_str().unwrap();
+        let pinned =
+            PinnedIssuer::new(issuer, "dda-local-client", s("kid"), s("n"), s("e")).unwrap();
+        let session = broker.finish(&a, s("state"), s("token"), &pinned).unwrap();
+        assert_eq!(
+            broker.finish(&a, s("state"), s("token"), &pinned),
+            Err(LoginError::Denied)
+        );
+        let mut finance =
+            ScopedLedger::connect_local(&path, "lab_fin_a", "postgres", 55488).unwrap();
+        if elevated {
+            assert!(finance.pending(&session, 10).is_ok());
+        } else {
+            assert!(finance.pending(&session, 10).is_err());
+        }
+    }
     println!(
-        "PASS: real local discovery, JWKS, authorization code, PKCE wrong verifier and replay denied, signed token bound to PostgreSQL; no MFA elevation"
+        "PASS: real local discovery, JWKS, authorization code, PKCE wrong verifier and replay denied, signed token bound to PostgreSQL; password alone denied, possession challenge plus password admitted"
     );
 }

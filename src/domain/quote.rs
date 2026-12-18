@@ -1,7 +1,9 @@
 //! Exact candidate quotation; no execution or customer acceptance here.
 use super::money::{Amount, Asset, MoneyError};
+use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FeePolicy {
     pub version: u32,
     pub minimum_bps: u16,

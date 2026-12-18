@@ -1,0 +1,19 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.38s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-11b399a74c9cbb13)
+
+running 11 tests
+test domain::routing::tests::duplicate_offer_fails_closed ... ok
+test domain::routing::tests::depth_risk_depeg_slippage_and_delivery ... ok
+test domain::routing::tests::deterministic_tie_independent_of_arrival ... ok
+test domain::routing::tests::expires_and_stale ... ok
+test domain::routing::tests::invalid_probability_curve ... ok
+test domain::routing::tests::dynamic_expected_margin_not_highest_fee ... ok
+test domain::routing::tests::no_implicit_cross_network ... ok
+test domain::routing::tests::wrong_cost_asset_and_overflow ... ok
+test domain::routing::tests::tampered_signature_is_rejected ... ok
+test domain::routing::tests::five_synthetic_adapters_choose_lower_cost ... ok
+test domain::routing::tests::complete_replay_and_tamper_detection ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.00s
+
