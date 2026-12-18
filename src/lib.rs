@@ -338,3 +338,5 @@ mod tests {
 }
 
 pub mod adapters;
+
+pub mod institutional_api;

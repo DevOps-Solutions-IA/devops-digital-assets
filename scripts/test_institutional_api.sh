@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+test "$PWD" = /home/wundah/devops-digital-assets
+PG=/usr/lib/postgresql/18/bin
+LAB=$(mktemp -d "$PWD/target/pg-institutional-api.XXXXXX")
+chmod 700 "$LAB"; mkdir "$LAB/socket"
+cleanup(){ for pid in "${API_PID:-}" "${ISSUER_PID:-}"; do if test -n "$pid"; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi; done; if test -f "$LAB/data/postmaster.pid"; then "$PG/pg_ctl" -D "$LAB/data" -m fast -w stop; fi; }
+trap cleanup EXIT
+"$PG/initdb" -D "$LAB/data" --auth-local=peer --auth-host=reject --no-locale --encoding=UTF8 > "$LAB/initdb.log" 2>&1
+u=$(id -un); [[ "$u" =~ ^[a-zA-Z0-9_-]+$ ]]
+printf 'local all all peer map=dda_lab\nhost all all 0.0.0.0/0 reject\nhost all all ::0/0 reject\n' > "$LAB/data/pg_hba.conf"
+for role in "$u" lab_oidc_broker lab_api_resolver lab_bank_statement lab_provider_statement lab_fin_a lab_fin_b lab_source_a lab_quote_source lab_client_op lab_client_approver lab_client_other lab_review_a lab_wallet_verifier lab_bank_observer lab_settler lab_audit_a; do printf 'dda_lab %s %s\n' "$u" "$role"; done > "$LAB/data/pg_ident.conf"
+"$PG/pg_ctl" -D "$LAB/data" -l "$LAB/postgres.log" -o "-k $LAB/socket -h '' -p 55493" -w start
+export PGHOST="$LAB/socket" PGPORT=55493 PGDATABASE=postgres DDA_LAB_SOCKET="$LAB/socket" DDA_LAB_ADMIN="$u"
+for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/migrations/0002_restricted_ledger.sql database/tests/restricted_ledger.sql database/migrations/0003_compliance_review.sql database/tests/compliance_review.sql database/migrations/0004_oidc_session_binding.sql database/migrations/0005_compliance_intent.sql database/tests/compliance_intent.sql database/migrations/0006_order_approval.sql database/tests/order_approval_fixture.sql database/migrations/0007_lab_funding_settlement.sql database/tests/settlement_fixture.sql database/migrations/0008_lab_lifecycle.sql database/migrations/0009_lab_policy_registry.sql database/migrations/0010_financial_audit.sql database/migrations/0011_financial_replay_documents.sql database/migrations/0012_local_controls.sql database/migrations/0013_statements.sql database/tests/statement_fixture.sql database/migrations/0014_statement_review.sql database/migrations/0015_refresh_authority.sql database/migrations/0016_login_wait.sql database/migrations/0017_adverse_statement.sql database/migrations/0018_institutional_api.sql database/tests/institutional_fixture.sql; do "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f "$f"; done
+
+export DDA_API_SOCKET="$LAB/socket" DDA_API_PGPORT=55493 DDA_API_PORT=55492
+export DDA_API_RFQ_KEY=$(openssl rand 32 | base64 -w0 | tr '+/' '-_' | tr -d '=')
+export DDA_API_BANK_KEY=$(openssl rand 32 | base64 -w0 | tr '+/' '-_' | tr -d '=')
+export DDA_API_EVENT_KEY=$(openssl rand 32 | base64 -w0 | tr '+/' '-_' | tr -d '=')
+export DDA_PIN="$LAB/pin.json"
+export DDA_PASSWORD=$(openssl rand -hex 32)
+export DDA_SECOND=$(openssl rand -hex 32)
+export DDA_SECOND_PUBLIC=$(python3 -c 'import os,base64;from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey;from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat;print(base64.b64encode(Ed25519PrivateKey.from_private_bytes(bytes.fromhex(os.environ["DDA_SECOND"])).public_key().public_bytes(Encoding.DER,PublicFormat.SubjectPublicKeyInfo)).decode())')
+export DDA_PASSWORD_HASH=$(printf %s "$DDA_PASSWORD" | sha256sum | cut -d' ' -f1)
+env -u DDA_PASSWORD -u DDA_SECOND -u DDA_API_RFQ_KEY -u DDA_API_BANK_KEY -u DDA_API_EVENT_KEY node labs/oidc/issuer.mjs > "$LAB/issuer.log" 2>&1 & ISSUER_PID=$!
+env -u DDA_PASSWORD -u DDA_SECOND python3 scripts/institutional_http.py > "$LAB/api.log" 2>&1 & API_PID=$!
+for i in $(seq 1 40); do
+ if curl --noproxy '*' --silent --fail --max-time 1 http://127.0.0.1:55486/.well-known/openid-configuration >/dev/null && curl --noproxy '*' --silent --fail --max-time 5 http://127.0.0.1:55492/v1/health >/dev/null; then break; fi
+ kill -0 "$ISSUER_PID" "$API_PID"; sleep .1
+done
+cargo test --locked --offline --test institutional_api -- --ignored --nocapture
+echo "Preserved complete isolated B16 laboratory: $LAB"

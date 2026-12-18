@@ -1,0 +1,14 @@
+    Checking digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+error[E0624]: method `audit_document` is private
+   --> src/bin/institutional_api.rs:281:494
+    |
+281 | ...try_from(term.expires_at).map_err(|_|INVALID)?,&sel.audit_document()]).map_err(db)?.try_get(0).map_err(db)?;
+    |                                                        ^^^^^^^^^^^^^^ private method
+    |
+   ::: /home/wundah/devops-digital-assets/src/domain/routing.rs:224:5
+    |
+224 |     pub(crate) fn audit_document(&self) -> serde_json::Value {
+    |     -------------------------------------------------------- private method defined here
+
+For more information about this error, try `rustc --explain E0624`.
+error: could not compile `digital-assets-lab` (bin "institutional_api") due to 1 previous error

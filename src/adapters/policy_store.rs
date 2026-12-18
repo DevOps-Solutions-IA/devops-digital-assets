@@ -45,6 +45,18 @@ impl ModelInput {
         Ok((m, metrics))
     }
 }
+/// Refit and verify a versioned persisted model before internal RFQ use.
+pub(crate) fn verified_model(doc: Value) -> Result<(Model, Backtest), Error> {
+    let s: Snapshot = serde_json::from_value(doc).map_err(|_| Error::Invalid)?;
+    if s.schema != "DDA_SYNTHETIC_MODEL_V1" || s.version != s.input.version {
+        return Err(Error::Invalid);
+    }
+    let (model, metrics) = s.input.evaluate()?;
+    if metrics != s.metrics {
+        return Err(Error::Invalid);
+    }
+    Ok((model, metrics))
+}
 pub struct PolicyStore {
     client: Client,
 }

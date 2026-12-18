@@ -1,0 +1,23 @@
+check-first 101
+check-second 0
+build-first 0
+integration-first 0
+authority-race-before 101
+build-second 101
+build-third 0
+authority-race-after 0
+build-model 0
+openapi-validation 0
+integration-final 0
+fmt 0 cargo fmt --check
+clippy 0 cargo clippy --locked --offline --all-targets -- -D warnings
+rust 0 cargo test --locked --offline
+governance 1 python3 -m unittest discover -s tests
+final-release 0 cargo build --locked --offline --release
+final-e2e 0 bash scripts/test_institutional_api.sh
+final-fmt 0 cargo fmt --check
+final-clippy 0 cargo clippy --locked --offline --all-targets -- -D warnings
+final-rust 0 cargo test --locked --offline
+final-governance 0 python3 -m unittest discover -s tests
+financial-regression 0 bash scripts/test_financial_closure.sh
+generation 0 python3 scripts/generate_institutional_contract.py

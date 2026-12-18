@@ -1,0 +1,532 @@
+//! Local-only institutional application worker. Transport supplies bounded JSON over stdin.
+use crate::{
+    adapters::{
+        policy_store::verified_model,
+        settlement_store::{BankStore, Error as BankError, verify_bank_observation},
+    },
+    domain::{
+        fiat::{BankState, Observation},
+        money::{Amount, Asset},
+        quote::FeePolicy,
+        routing::{
+            AcceptanceCurve, LabProvider, Offer, RiskPolicy, RouteRequest, Selection,
+            SyntheticSigner, TrustedSyntheticSources, select,
+        },
+    },
+};
+use aws_lc_rs::hmac;
+use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
+use postgres::{Client, Config, NoTls};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::{
+    env,
+    io::{self, Read},
+    path::{Path, PathBuf},
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+#[derive(Clone, Copy, Debug)]
+struct Fault(u16, &'static str);
+type Result<T> = std::result::Result<T, Fault>;
+const INVALID: Fault = Fault(400, "INVALID_INPUT");
+const AUTH: Fault = Fault(401, "UNAUTHENTICATED");
+const DENIED: Fault = Fault(403, "FORBIDDEN");
+const POLICY: Fault = Fault(422, "POLICY_REJECTED");
+const UNAVAILABLE: Fault = Fault(503, "UNAVAILABLE");
+fn db(e: postgres::Error) -> Fault {
+    match e.code().map(|c| c.code()) {
+        Some("28000") => AUTH,
+        Some("42501") => DENIED,
+        Some("23505") => Fault(409, "CONFLICT"),
+        Some("P4290") => Fault(429, "RATE_LIMIT"),
+        Some("23514" | "23503" | "22023" | "22P02") => POLICY,
+        _ => UNAVAILABLE,
+    }
+}
+fn now() -> Result<u64> {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|v| v.as_secs())
+        .map_err(|_| UNAVAILABLE)
+}
+fn id(s: &str) -> bool {
+    !s.is_empty()
+        && s.len() <= 128
+        && s.bytes()
+            .all(|v| v.is_ascii_alphanumeric() || b"_-".contains(&v))
+}
+fn uuid(s: &str) -> bool {
+    s.len() == 36
+        && s.bytes().enumerate().all(|(i, b)| {
+            if [8, 13, 18, 23].contains(&i) {
+                b == b'-'
+            } else {
+                b.is_ascii_digit() || b"abcdef".contains(&b)
+            }
+        })
+}
+fn hash(s: &str) -> bool {
+    s.len() == 64
+        && s.bytes()
+            .all(|v| v.is_ascii_digit() || b"abcdef".contains(&v))
+}
+fn token(s: &Option<String>) -> Result<&str> {
+    s.as_deref().filter(|v| uuid(v)).ok_or(AUTH)
+}
+fn body<T: for<'de> Deserialize<'de>>(v: Value) -> Result<T> {
+    serde_json::from_value(v).map_err(|_| INVALID)
+}
+fn key(name: &str) -> Result<Vec<u8>> {
+    let k = env::var(name).map_err(|_| UNAVAILABLE)?;
+    let bytes = URL_SAFE_NO_PAD.decode(k).map_err(|_| UNAVAILABLE)?;
+    if bytes.len() != 32 {
+        return Err(UNAVAILABLE);
+    }
+    Ok(bytes)
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    operation: String,
+    token: Option<String>,
+    idempotency_key: Option<String>,
+    resource: Option<String>,
+    body: Value,
+}
+#[derive(Serialize)]
+struct Response {
+    status: u16,
+    body: Value,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WireMoney {
+    asset: Asset,
+    minor_units: String,
+}
+impl WireMoney {
+    fn amount(&self) -> Result<Amount> {
+        Amount::parse(self.asset, &self.minor_units).map_err(|_| INVALID)
+    }
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct QuoteInput {
+    principal: WireMoney,
+    target_asset: Asset,
+    case_ref: String,
+    wallet_ref: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Terms {
+    terms_hash: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Cancel {
+    reason: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Cursor {
+    after_id: String,
+    limit: i32,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BankInput {
+    tenant: String,
+    reference: String,
+    event_id: String,
+    sequence: u64,
+    principal: WireMoney,
+    observed_at: u64,
+    status: String,
+    signature: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Authority {
+    login: String,
+    role: String,
+    source: Option<String>,
+    tenant: String,
+}
+struct App {
+    socket: PathBuf,
+    port: u16,
+}
+impl App {
+    fn from_env() -> Result<Self> {
+        let socket = PathBuf::from(env::var("DDA_API_SOCKET").map_err(|_| UNAVAILABLE)?);
+        let root = Path::new("/home/wundah/devops-digital-assets/target")
+            .canonicalize()
+            .map_err(|_| UNAVAILABLE)?;
+        let socket = socket.canonicalize().map_err(|_| UNAVAILABLE)?;
+        if !socket.starts_with(root)
+            || socket.file_name().and_then(|n| n.to_str()) != Some("socket")
+        {
+            return Err(UNAVAILABLE);
+        }
+        let port = env::var("DDA_API_PGPORT")
+            .map_err(|_| UNAVAILABLE)?
+            .parse()
+            .map_err(|_| UNAVAILABLE)?;
+        if port == 0 {
+            return Err(UNAVAILABLE);
+        }
+        Ok(Self { socket, port })
+    }
+    fn connect(&self, login: &str) -> Result<Client> {
+        if !id(login) || !login.starts_with("lab_") {
+            return Err(UNAVAILABLE);
+        }
+        let mut c = Config::new();
+        c.host_path(&self.socket)
+            .port(self.port)
+            .user(login)
+            .dbname("postgres")
+            .connect_timeout(Duration::from_secs(3))
+            .options("-c statement_timeout=5000 -c lock_timeout=3000");
+        c.connect(NoTls).map_err(db)
+    }
+    fn authority(&self, s: &str) -> Result<Authority> {
+        let v: Value = self
+            .connect("lab_api_resolver")?
+            .query_one("SELECT institutional.authorize($1::text::uuid)", &[&s])
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?;
+        serde_json::from_value(v).map_err(|_| UNAVAILABLE)
+    }
+    fn handle(&self, r: Request) -> Result<Response> {
+        let ok = |status, body| Ok(Response { status, body });
+        if r.operation == "health" {
+            self.connect("lab_api_resolver")?
+                .simple_query("SELECT 1")
+                .map_err(db)?;
+            return ok(
+                200,
+                json!({"status":"ready","mode":"LAB_ONLY","real_funds":false}),
+            );
+        }
+        if r.operation == "bankWebhook" {
+            let w: BankInput = body(r.body)?;
+            let sig = URL_SAFE_NO_PAD.decode(w.signature).map_err(|_| AUTH)?;
+            let status = match w.status.as_str() {
+                "PENDING" => BankState::Pending,
+                "CONFIRMED" => BankState::Confirmed,
+                "FAILED" => BankState::Failed,
+                "REVERSED" => BankState::Reversed,
+                _ => return Err(INVALID),
+            };
+            let o = Observation {
+                tenant: w.tenant,
+                reference: w.reference,
+                event_id: w.event_id,
+                sequence: w.sequence,
+                principal: w.principal.amount()?,
+                observed_at: w.observed_at,
+                status,
+            };
+            let bank_key = key("DDA_API_BANK_KEY")?;
+            verify_bank_observation(&bank_key, &o, &sig).map_err(|e| match e {
+                BankError::Signature => AUTH,
+                _ => INVALID,
+            })?;
+            let recorded = BankStore::connect_local(&self.socket, self.port, &bank_key)
+                .map_err(|_| UNAVAILABLE)?
+                .record(&o, &sig)
+                .map_err(|e| match e {
+                    BankError::Invalid => POLICY,
+                    BankError::Signature => AUTH,
+                    BankError::Database => UNAVAILABLE,
+                    BankError::Denied => DENIED,
+                    BankError::Conflict => Fault(409, "CONFLICT"),
+                    BankError::Constraint => POLICY,
+                })?;
+            return ok(200, json!({"recorded":recorded,"mode":"LAB_ONLY"}));
+        }
+        let s = token(&r.token)?;
+        let auth = self.authority(s)?;
+        let role = auth.role.as_str();
+        let allowed = match r.operation.as_str() {
+            "requestQuote" | "acceptQuote" => role == "CLIENT_OPERATOR",
+            "getQuote" => matches!(role, "CLIENT_OPERATOR" | "CLIENT_APPROVER"),
+            "approveQuote" | "getOrder" | "cancelOrder" | "orderEvents" => {
+                role == "CLIENT_APPROVER"
+            }
+            _ => return Err(Fault(404, "NOT_FOUND")),
+        };
+        if !allowed {
+            return Err(DENIED);
+        }
+        let resource = || r.resource.as_deref().filter(|v| id(v)).ok_or(INVALID);
+        let idem = || {
+            r.idempotency_key
+                .as_deref()
+                .filter(|v| id(v))
+                .ok_or(INVALID)
+        };
+        let order = || {
+            let v = resource()?;
+            let n = v.parse::<i64>().map_err(|_| INVALID)?;
+            if n <= 0 || n.to_string() != v {
+                return Err(INVALID);
+            }
+            Ok(n)
+        };
+        match r.operation.as_str() {
+            "requestQuote" => {
+                let i: QuoteInput = body(r.body)?;
+                if !id(&i.case_ref) || !id(&i.wallet_ref) {
+                    return Err(INVALID);
+                }
+                let principal = i.principal.amount()?;
+                let src = auth.source.ok_or(DENIED)?;
+                let mut source = self.connect(&src)?;
+                let replay: Option<Value> = source
+                    .query_one(
+                        "SELECT institutional.replay_quote($1::text::uuid,$2,$3,$4,$5,$6,$7)",
+                        &[
+                            &s,
+                            &idem()?,
+                            &i.case_ref,
+                            &i.wallet_ref,
+                            &principal.asset().code(),
+                            &principal.units().to_string(),
+                            &i.target_asset.code(),
+                        ],
+                    )
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                if let Some(prior) = replay {
+                    return ok(201, prior);
+                }
+
+                let doc: Value = source
+                    .query_one("SELECT institutional.quote_model($1::text::uuid)", &[&s])
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                let (model, _) = verified_model(doc).map_err(|_| POLICY)?;
+                let curve = model.curve().map_err(|_| POLICY)?;
+                let sel = simulate(principal, i.target_asset, &curve)?;
+                let term = sel.client_terms();
+                let data:Value=source.query_one("SELECT institutional.issue_quote($1::text::uuid,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)",&[&s,&idem()?,&i.case_ref,&i.wallet_ref,&principal.asset().code(),&principal.units().to_string(),&i.target_asset.code(),&term.delivery.units().to_string(),&term.remuneration.units().to_string(),&term.total.units().to_string(),&i32::from(term.bps),&i64::from(term.policy_version),&i64::try_from(term.expires_at).map_err(|_|INVALID)?,&sel.audit_document()]).map_err(db)?.try_get(0).map_err(db)?;
+                ok(201, data)
+            }
+            "getQuote" => {
+                let data: Value = self
+                    .connect(&auth.login)?
+                    .query_one(
+                        "SELECT institutional.read_quote($1::text::uuid,$2,$3)",
+                        &[&s, &resource()?, &role],
+                    )
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                ok(200, data)
+            }
+            "acceptQuote" | "approveQuote" => {
+                let t: Terms = body(r.body)?;
+                if !hash(&t.terms_hash) {
+                    return Err(INVALID);
+                }
+                let mut c = self.connect(&auth.login)?;
+                if r.operation == "acceptQuote" {
+                    let fresh: bool = c
+                        .query_one(
+                            "SELECT orders.accept_quote($1::text::uuid,$2,$3)",
+                            &[&s, &resource()?, &t.terms_hash],
+                        )
+                        .map_err(db)?
+                        .try_get(0)
+                        .map_err(db)?;
+                    ok(200, json!({"accepted":true,"new":fresh}))
+                } else {
+                    let oid: i64 = c
+                        .query_one(
+                            "SELECT orders.approve_quote($1::text::uuid,$2,$3,$4)",
+                            &[&s, &resource()?, &t.terms_hash, &idem()?],
+                        )
+                        .map_err(db)?
+                        .try_get(0)
+                        .map_err(db)?;
+                    ok(201, json!({"order_id":oid.to_string()}))
+                }
+            }
+            "getOrder" => {
+                let data: Value = self
+                    .connect(&auth.login)?
+                    .query_one(
+                        "SELECT orders.client_status($1::text::uuid,$2)",
+                        &[&s, &order()?],
+                    )
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                ok(200, data)
+            }
+            "cancelOrder" => {
+                let i: Cancel = body(r.body)?;
+                if !matches!(i.reason.as_str(), "CLIENT_REQUEST" | "QUOTE_EXPIRED") {
+                    return Err(INVALID);
+                }
+                let fresh: bool = self
+                    .connect(&auth.login)?
+                    .query_one(
+                        "SELECT settlement.cancel_lab($1::text::uuid,$2,$3)",
+                        &[&s, &order()?, &i.reason],
+                    )
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                ok(200, json!({"cancelled":true,"new":fresh}))
+            }
+            "orderEvents" => {
+                let i: Cursor = body(r.body)?;
+                let after = i.after_id.parse::<i64>().map_err(|_| INVALID)?;
+                if after < 0 || after.to_string() != i.after_id || !(1..=100).contains(&i.limit) {
+                    return Err(INVALID);
+                }
+                let data: Value = self
+                    .connect(&auth.login)?
+                    .query_one(
+                        "SELECT institutional.order_events($1::text::uuid,$2,$3)",
+                        &[&s, &after, &i.limit],
+                    )
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                let derived = hmac::sign(
+                    &hmac::Key::new(hmac::HMAC_SHA256, &key("DDA_API_EVENT_KEY")?),
+                    auth.tenant.as_bytes(),
+                );
+                let tenant_key = hmac::Key::new(hmac::HMAC_SHA256, derived.as_ref());
+                let signed: Vec<Value> = data
+                    .as_array()
+                    .ok_or(UNAVAILABLE)?
+                    .iter()
+                    .map(|event| {
+                        let payload = event.to_string();
+                        let tag = hmac::sign(&tenant_key, payload.as_bytes());
+                        json!({"payload":payload,"signature":URL_SAFE_NO_PAD.encode(tag.as_ref())})
+                    })
+                    .collect();
+                ok(200, json!({"events":signed,"mode":"LAB_ONLY"}))
+            }
+            _ => Err(Fault(404, "NOT_FOUND")),
+        }
+    }
+}
+fn simulate(principal: Amount, target: Asset, curve: &AcceptanceCurve) -> Result<Selection> {
+    if !matches!(principal.asset(), Asset::Usd | Asset::Cop)
+        || !matches!(
+            target,
+            Asset::UsdcEthereum | Asset::UsdtEthereum | Asset::UsdtTron
+        )
+        || principal.units() == 0
+    {
+        return Err(INVALID);
+    }
+    let (n, d) = if principal.asset() == Asset::Usd {
+        (10000, 1)
+    } else {
+        (5, 2)
+    };
+    let delivery = principal.convert(target, n, d).map_err(|_| POLICY)?;
+    if delivery.units() == 0 {
+        return Err(POLICY);
+    }
+    let now = now()?;
+    let mut sources = TrustedSyntheticSources::new();
+    let mut offers = Vec::new();
+    let master = hmac::Key::new(hmac::HMAC_SHA256, &key("DDA_API_RFQ_KEY")?);
+    for (index, provider) in [
+        LabProvider::Hashflow,
+        LabProvider::ZeroX,
+        LabProvider::Cow,
+        LabProvider::OneInch,
+        LabProvider::Otc,
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let label = format!("lab-provider-{index}");
+        let tag = hmac::sign(&master, label.as_bytes());
+        sources
+            .add(provider, tag.as_ref())
+            .map_err(|_| UNAVAILABLE)?;
+        let signer = SyntheticSigner::new(provider, tag.as_ref()).map_err(|_| UNAVAILABLE)?;
+        let cost = principal.fee(16 + index as u16).map_err(|_| POLICY)?;
+        offers.push(
+            signer
+                .sign(Offer {
+                    provider,
+                    id: label,
+                    principal,
+                    delivery,
+                    capacity: principal,
+                    execution_cost: cost,
+                    network_cost: Amount::new(principal.asset(), 0),
+                    other_cost: Amount::new(principal.asset(), 0),
+                    observed_at: now,
+                    expires_at: now + 180,
+                    slippage_bps: 10,
+                    deviation_bps: 10,
+                    risk_bps: 20,
+                })
+                .map_err(|_| POLICY)?,
+        );
+    }
+    select(
+        &sources,
+        &offers,
+        RouteRequest {
+            principal,
+            target,
+            risk: RiskPolicy {
+                maximum_age_secs: 20,
+                max_slippage_bps: 20,
+                max_deviation_bps: 20,
+                max_risk_bps: 100,
+                max_cost: principal.fee(30).map_err(|_| POLICY)?,
+                min_delivery: delivery,
+            },
+            fee: FeePolicy {
+                version: 1,
+                minimum_bps: 100,
+                standard_bps: 160,
+                maximum_bps: 300,
+            },
+            curve,
+            now,
+        },
+    )
+    .map_err(|_| POLICY)
+}
+pub fn run() {
+    let result = (|| {
+        let mut input = Vec::new();
+        io::stdin()
+            .take(32769)
+            .read_to_end(&mut input)
+            .map_err(|_| INVALID)?;
+        if input.len() > 32768 {
+            return Err(INVALID);
+        }
+        let request: Request = serde_json::from_slice(&input).map_err(|_| INVALID)?;
+        App::from_env()?.handle(request)
+    })();
+    let reply = result.unwrap_or_else(|Fault(status, code)| Response {
+        status,
+        body: json!({"code":code}),
+    });
+    if let Ok(s) = serde_json::to_string(&reply) {
+        println!("{s}")
+    }
+}

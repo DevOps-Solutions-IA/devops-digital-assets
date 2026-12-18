@@ -30,3 +30,6 @@ evidence/f01-010/rust.txt whitespace=-blank-at-eof
 evidence/f01-011/rust.txt whitespace=-blank-at-eof
 
 evidence/f01-011/REVISION.md whitespace=-blank-at-eol
+
+evidence/f01-012/rust.txt whitespace=-blank-at-eof
+evidence/f01-012/final-rust.txt whitespace=-blank-at-eof

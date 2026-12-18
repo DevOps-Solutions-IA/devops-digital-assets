@@ -13,6 +13,9 @@ use std::{path::Path, time::Duration};
 pub enum Error {
     Invalid,
     Signature,
+    Denied,
+    Conflict,
+    Constraint,
     Database,
 }
 fn connect(socket: &Path, port: u16, role: &str) -> Result<Client, Error> {
@@ -91,6 +94,26 @@ impl WalletStore {
             .map_err(|_| Error::Database)
     }
 }
+fn bank_db(e: postgres::Error) -> Error {
+    match e.code().map(|c| c.code()) {
+        Some("42501") => Error::Denied,
+        Some("23505") => Error::Conflict,
+        Some("23514" | "23503" | "22023" | "22P02") => Error::Constraint,
+        _ => Error::Database,
+    }
+}
+/// Verify the authenticated canonical observation before opening a database connection.
+pub fn verify_bank_observation(secret: &[u8], o: &Observation, tag: &[u8]) -> Result<(), Error> {
+    if secret.len() < 32 {
+        return Err(Error::Invalid);
+    }
+    hmac::verify(
+        &hmac::Key::new(hmac::HMAC_SHA256, secret),
+        &wire(o).map_err(|_| Error::Invalid)?,
+        tag,
+    )
+    .map_err(|_| Error::Signature)
+}
 pub struct BankStore {
     client: Client,
     key: hmac::Key,
@@ -121,9 +144,9 @@ impl BankStore {
         let tenant: String = self
             .client
             .query_one("SELECT settlement.bank_tenant($1)", &[&o.reference])
-            .map_err(|_| Error::Database)?
+            .map_err(bank_db)?
             .try_get(0)
-            .map_err(|_| Error::Database)?;
+            .map_err(bank_db)?;
         if tenant != o.tenant {
             return Err(Error::Invalid);
         }
@@ -149,7 +172,7 @@ impl BankStore {
                     &tag,
                 ],
             )
-            .map_err(|_| Error::Database)?
+            .map_err(bank_db)?
             .try_get(0)
             .map_err(|_| Error::Database)
     }

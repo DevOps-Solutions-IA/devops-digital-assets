@@ -1,0 +1,14 @@
+# F01-012 — Institutional API B16
+Base F01-011-PUBLISHED: 1fb00cd352e0be6ceaf720ec21c2164b1faa9a88. Contratos B01–B15 previamente DOMAIN_LOCAL_PASS; se conservan sus pruebas y memoria. B16 en alcance local, B17–19/F02 no iniciados. Master V3/D006.
+## Contenido
+0018 crea cuota durable, resolución de sesión/roles, acceso a cotización y evento mínimos, emisión transaccional con modelo B15 verificado, replay independiente del modelo actual. Trabajador Rust Release, transporte HTTP estándar loopback, 9 operaciones, OpenAPI 3.1 versión 0.3.0 y SDK Python generado. Ver ADR-0021 e INSTITUTIONAL-API.md. Firmas HMAC bank inbound y feed outbox por tenant. No callback externo, TLS público ni producción.
+## Hallazgos y correcciones
+- check-first exit101: audit_document era crate-private. Trabajador dentro del módulo Rust, ejecutable delgado, sin publicar evidencia de margen/costos al cliente.
+- authority-race-before exit101: publicación creó una cotización tanto con fuente revocada como revisor revocado durante espera real en PG. SHARE y revalidación tras locks/escrituras: HTTP403, cero altas en cada caso (authority-race-after, final-e2e).
+- build-second exit101: símbolo bank_key no definido en primera edición, corregido y recompilado. HMAC verificado antes de conectar, error SQL tipado sin mensajes internos: conflicto firmado 409 y transición inválida 422 probados.
+- governance exit1: contrato anterior exigía exactamente ocho campos de quote; versión 0.3.0 agrega quote_id público indispensable. Test preserva exigencia de conjunto exacto y agrega control de nueve operaciones/scopes; final-governance 38/38.
+- Revisor detectó disponibilidad de replay ante modelo nuevo inválido. Separación de replay histórico y refit, rechazo de nueva RFQ si el modelo no se verifica; escenario probado en final-e2e.
+## Verificación real
+final-e2e exit0: 18 migraciones, OIDC real local por Chromium/MFA, sesión PG, HTTP y SDK, concurrencia idempotente, roles/scopes, dinero textual, modelo versionado, RFQ, aprobación, cancelación, webhook firmado, conflictos, aislamiento, feed firmado con cursor/replay, cuota durable entre sesiones, framing malformado y revocación. Validación formal OpenAPI y de respuestas de las nueve operaciones más error localizado. final-rust 74/74, governance 38/38, fmt/Clippy, Release y regresión financiera afectada 17 migraciones: PASS. Lockfiles no cambiados (102 dependencias Rust + 40 OIDC). Build SHA en release.sha256. Los logs preservan fallos y repeticiones justificadas.
+## Límites
+No producción. Transporte estándar Python de laboratorio y aplicación Rust; futura admisión Axum/TLS/deploy, métricas, resiliencia, carga y aceptación integral pertenecen a B17–B19 y F03/F04. El feed firmado no se presenta como webhook externo entregado. Proveedores/modelos sintéticos, emisor de laboratorio. No certificación humana, jurídica, financiera o externa. La revisión técnica separada se registrará sobre commit exacto.

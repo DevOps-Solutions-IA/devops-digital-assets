@@ -1,0 +1,15 @@
+..F..................................
+======================================================================
+FAIL: test_financial_disclosure (test_architecture.ArchitectureTests.test_financial_disclosure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wundah/devops-digital-assets/tests/test_architecture.py", line 30, in test_financial_disclosure
+    self.assertEqual(set(quote['required']),{'principal','delivery','fee','total','terms_hash','expires_at','wallet_ref','fee_bps'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'quote_id'
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.559s
+
+FAILED (failures=1)

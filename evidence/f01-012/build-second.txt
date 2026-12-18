@@ -1,0 +1,18 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+error[E0425]: cannot find value `bank_key` in this scope
+   --> src/institutional_api.rs:231:79
+    |
+231 |             let recorded = BankStore::connect_local(&self.socket, self.port, &bank_key)
+    |                                                                               ^^^^^^^^ not found in this scope
+
+warning: unused import: `verify_bank_observation`
+ --> src/institutional_api.rs:3:65
+  |
+3 |     adapters::settlement_store::{BankStore, Error as BankError, verify_bank_observation},
+  |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0425`.
+warning: `digital-assets-lab` (lib) generated 1 warning
+error: could not compile `digital-assets-lab` (lib) due to 1 previous error; 1 warning emitted
