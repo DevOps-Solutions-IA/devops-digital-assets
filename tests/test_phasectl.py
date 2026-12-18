@@ -15,6 +15,7 @@ class GateTests(unittest.TestCase):
         self.a["phase_states"]["F03"]="IN_PROGRESS"
         with self.assertRaises(ValueError): validate(self.p,self.plan,self.a)
     def test_skip(self):
+        self.a["phase_states"]["F01"]="IN_PROGRESS"
         self.a["phase_states"]["F02"]="IN_PROGRESS"
         with self.assertRaises(ValueError): validate(self.p,self.plan,self.a)
     def test_remote_mode(self):

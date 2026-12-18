@@ -11,3 +11,5 @@ No push/PR/remote visibility change/deployment in LOCAL_ONLY. Public permitted b
 
 ## D006 — publicación controlada autorizada por el propietario (2026-12-17)
 LOCAL_ONLY continúa para ejecución y pruebas. La única excepción de escritura remota es publicar mediante fast-forward/no-force el candidato local validado, con código y evidencias sanitizados, en la rama indicada por governance/PROJECT.json publication.ref. Esta excepción prevalece sobre prohibiciones previas de push solo para esa rama y por el integrador. No autoriza merge a main, cambios de visibilidad, despliegue, fondos reales, F02 ni certificación independiente. Verificar memoria, build, pruebas y escaneo de historial antes de publicar, y comparar SHA remoto tras el push.
+
+D008 authorizes only the dedicated F01 local closure mechanism and separate technical review. Ordinary record still rejects phase mutation. F02 remains BLOCKED even after F01 LOCAL_CLOSED until its separate authorization and dedicated admission. No deployment, main merge or external certification.

@@ -1,0 +1,17 @@
+{
+  "answer": "Sí, autorizo cierre global local F01 y revisión separada",
+  "authority": "owner explicit response recorded by integrator; not a cryptographic signature",
+  "authorization_baseline": "1abcdcd90c0309001eb6ee54803f2ab69c614051",
+  "authorized_utc": "2026-12-18T22:15:52.317948+00:00",
+  "decision": "D008",
+  "external_certification": false,
+  "f02": false,
+  "main": false,
+  "production": false,
+  "publication_d006": true,
+  "question": "Los 19 contratos del backend ya están cerrados. V3 exige una autorización adicional para crear/revisar el mecanismo de cierre global y registrar F01 LOCAL_CLOSED. ¿Autorizas ese cierre exclusivamente local, con revisión técnica separada en solo lectura y publicación D006, manteniendo F02, main y fondos reales bloqueados?",
+  "real_funds": false,
+  "schema": 1,
+  "scope": "F01_LOCAL_CLOSED_ONLY",
+  "separate_read_only_review": true
+}

@@ -41,6 +41,12 @@
       "id": "D007",
       "source": "evidence/f01-016/owner-ratification.json",
       "state": "ACTIVE"
+    },
+    {
+      "decision": "Owner authorizes reviewed F01 local closure only through dedicated gate and D006 publication; main, F02, production and real funds remain blocked.",
+      "id": "D008",
+      "source": "evidence/f01-017/owner-authorization.json",
+      "state": "ACTIVE"
     }
   ],
   "schema": 1
