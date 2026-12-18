@@ -1,0 +1,52 @@
+{
+  "baseline": "1fa2ec45c7ff1f837be281473e38a8f9960630d3",
+  "candidate_sha": "be2f914dd0e2a245c572e09f7b257aafa5294a3d",
+  "contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "NOT_STARTED",
+    "B19": "NOT_STARTED"
+  },
+  "id": "F01-013",
+  "manifest": "evidence/f01-013/manifest.json",
+  "next": "After verified D006 publication of step 04, next authorized continuation is step 05 B18 Security & Resilience. Preserve B01–B17 domain-local acceptance. No F02, main or real funds.",
+  "previous": "F01-012-PUBLISHED",
+  "real_funds": false,
+  "results": {
+    "db_connection_spans": 80,
+    "failed_attempts_preserved": 2,
+    "final_e2e": "PASS",
+    "final_pending_ledger": 0,
+    "final_pending_orders": 0,
+    "http_operations": 10,
+    "http_spans_final": 66,
+    "migrations": 19,
+    "oidc_dependencies": 40,
+    "openapi": "PASS",
+    "python": 38,
+    "release_sha256": {
+      "target/release/institutional_api": "db7dc5e548ebb6ddebdc26801d08293b6d338f11740d3adefee0f0aee04d94c3",
+      "target/release/libdigital_assets_lab.rlib": "a9086f7541ebf44a2f0c8368778692b6e70aa8bcec81580d00f53bc35ed38ece"
+    },
+    "rust_dependencies": 102,
+    "rust_unit": 74
+  },
+  "review": "/root/revision_b17 — separate AI read-only; DOMAIN_LOCAL_PASS, no external certification",
+  "status": "BUILD_LOCAL_PASS_REVIEWED",
+  "step": 4
+}

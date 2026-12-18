@@ -34,9 +34,13 @@
       "step": 3
     },
     {
+      "candidate_sha": "be2f914dd0e2a245c572e09f7b257aafa5294a3d",
+      "evidence": "evidence/f01-013",
+      "last_build": "PASS",
       "name": "Observability",
-      "remaining": "Begin B17 only on continuation; preserve step 03 evidence.",
-      "status": "READY_NEXT_NOT_STARTED",
+      "remaining": "No blocking B17 local residual identified; step 04 reviewed at domain scope, D006 publication pending. F01 global gate and main remain blocked.",
+      "review": "DOMAIN_LOCAL_PASS_B17_SEPARATE_AI_READ_ONLY",
+      "status": "BUILD_LOCAL_PASS_REVIEWED",
       "step": 4
     },
     {

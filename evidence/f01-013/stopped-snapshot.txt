@@ -1,0 +1,2 @@
+PASS actual stopped gateway heartbeat stale and database inaccessible; not green
+['GATEWAY_HEARTBEAT_STALE', 'GATEWAY_SATURATION_OBSERVED', 'HTTP_5XX_OBSERVED', 'DATABASE_OBSERVABILITY_UNAVAILABLE']
