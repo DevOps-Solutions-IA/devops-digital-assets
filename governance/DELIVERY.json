@@ -56,9 +56,13 @@
       "step": 5
     },
     {
+      "candidate_sha": "d882ce16e52c3d04bd7ea0a695d125035f7de6aa",
+      "evidence": "evidence/f01-015",
+      "last_build": "PASS",
       "name": "Backend Acceptance",
-      "remaining": "Begin B19 only on continuation; preserve B01–B18 evidence; full acceptance gate, measured and ratified SLO/RPO/RTO, no F02 until owner-authorized closure.",
-      "status": "READY_NEXT_NOT_STARTED",
+      "remaining": "Full technical acceptance passed; explicit owner ratification of SLO/RPO/RTO pending. B19 PARTIAL_LOCAL_PASS, awaiting global F01 gate and owner release. No main/F02/funds.",
+      "review": "MEASURED_LOCAL_PASS_ONLY_SEPARATE_AI_READ_ONLY",
+      "status": "BUILD_LOCAL_PASS_REVIEWED_RATIFICATION_PENDING",
       "step": 6
     },
     {
