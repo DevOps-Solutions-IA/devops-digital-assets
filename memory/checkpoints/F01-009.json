@@ -1,0 +1,40 @@
+{
+  "baseline": "0c78c001cd27af14c40e6ff205b74b5a24706ecd",
+  "candidate_sha": "73c6cea1c0c65cc0c526e1cf9ee20d02e14e483c",
+  "contracts": {
+    "B01": "PARTIAL_LOCAL_PASS",
+    "B02": "PARTIAL_LOCAL_PASS",
+    "B03": "PARTIAL_LOCAL_PASS",
+    "B04": "PARTIAL_LOCAL_PASS",
+    "B05": "PARTIAL_LOCAL_PASS",
+    "B06": "PARTIAL_LOCAL_PASS",
+    "B07": "PARTIAL_LOCAL_PASS",
+    "B08": "PARTIAL_LOCAL_PASS",
+    "B09": "PARTIAL_LOCAL_PASS",
+    "B10": "PARTIAL_LOCAL_PASS",
+    "B11": "PARTIAL_LOCAL_PASS",
+    "B12": "PARTIAL_LOCAL_PASS",
+    "B13": "PARTIAL_LOCAL_PASS",
+    "B14": "PARTIAL_LOCAL_PASS",
+    "B15": "PARTIAL_LOCAL_PASS",
+    "B16": "NOT_STARTED",
+    "B17": "NOT_STARTED",
+    "B18": "NOT_STARTED",
+    "B19": "NOT_STARTED"
+  },
+  "id": "F01-009",
+  "manifest": "evidence/f01-009/manifest.json",
+  "next": "Step 02 only. Verify synthetic local network finality beyond attestation, resolve corrected independent statements and single-leg exceptions, test issuer rollover, obtain separate acceptance. Keep step 03 blocked.",
+  "previous": "F01-008",
+  "real_funds": false,
+  "results": {
+    "explicit_rust_integrations": 8,
+    "migrations": 13,
+    "python": 37,
+    "release_sha256": "4e0c67955e6665170686f2f7df2f67a41f16d0990e2e1e6af80a142781e8943a",
+    "rust_unit": 74
+  },
+  "review": "SELF_ONLY",
+  "status": "IN_PROGRESS",
+  "step": 2
+}
