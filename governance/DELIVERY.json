@@ -38,14 +38,16 @@
       "evidence": "evidence/f01-013",
       "last_build": "PASS",
       "name": "Observability",
-      "remaining": "No blocking B17 local residual identified; step 04 reviewed at domain scope, D006 publication pending. F01 global gate and main remain blocked.",
+      "publication_receipt": "evidence/f01-013-publication/receipt.json",
+      "remaining": "No blocking B17 local residual identified; step 04 closed at domain scope and D006 publication verified. F01 global gate and main remain blocked.",
       "review": "DOMAIN_LOCAL_PASS_B17_SEPARATE_AI_READ_ONLY",
-      "status": "BUILD_LOCAL_PASS_REVIEWED",
+      "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED",
       "step": 4
     },
     {
       "name": "Security & Resilience",
-      "status": "BLOCKED",
+      "remaining": "Begin B18 only on continuation; preserve B01–B17 evidence and review.",
+      "status": "READY_NEXT_NOT_STARTED",
       "step": 5
     },
     {
