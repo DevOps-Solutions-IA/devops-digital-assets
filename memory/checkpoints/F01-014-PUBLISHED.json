@@ -1,0 +1,72 @@
+{
+  "baseline": "4e5aea0755d6a70395d472f2b00597490c49b62c",
+  "candidate_sha": "8ad8148748cad435e442e9945b0b0c783bbc77d4",
+  "contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "NOT_STARTED"
+  },
+  "id": "F01-014-PUBLISHED",
+  "manifest": "evidence/f01-014/manifest.json",
+  "next": "Step 05 B18 Security & Resilience complete at DOMAIN_LOCAL_PASS; D006 publication verified. Next authorized continuation: step 06 B19 Backend Acceptance. No main integration, F02 or real funds.",
+  "previous": "F01-014",
+  "publication_receipt": "evidence/f01-014-publication/receipt.json",
+  "published_checkpoint_commit": "615f3c34d81644cbe874ebd6dfa979353113e922",
+  "real_funds": false,
+  "results": {
+    "crash_recovery": "PASS",
+    "final_e2e": "PASS",
+    "git_bundle_restore": "PASS",
+    "historical_restore_rows": 191,
+    "historical_restore_tables": 49,
+    "http_operations": 10,
+    "isolated_python_tools": 29,
+    "migrations": 19,
+    "observed_recovery": {
+      "backup_manifest_sha256": "c33c63d40ea2f8da2633f6780c46cc8197010a6b67b57193b7d0a63f07759099",
+      "backup_seconds": 0.422,
+      "crash_restart_seconds": 0.409,
+      "mode": "LAB_ONLY",
+      "observed_rpo_committed_rows_lost": 0,
+      "real_funds": false,
+      "restore_verified_seconds": 0.622,
+      "rpo_scope": "quiescent source physical backup and isolated committed transaction; not an ongoing backup SLA",
+      "snapshot": {
+        "database_bytes": 279293,
+        "database_sha256": "f04a5f1f19f3ea51a417385d48a7688c5f940b905717090671f5804248409b9b",
+        "roles_sha256": "78b6a9753dddac737060f06e3b18ef4aec6af959598ec069be237fa8264a85f0"
+      }
+    },
+    "oidc_dependencies": 40,
+    "openapi": "PASS",
+    "osv_returned_findings": 0,
+    "physical_restore": "PASS",
+    "python": 38,
+    "release_sha256": {
+      "target/release/institutional_api": "de69a23d1f9045b4888deeca3d194cffe7bea358b5cca37ee0cb2507dfd932e5",
+      "target/release/libdigital_assets_lab.rlib": "e2042297e06fdfbef5088701b1ea6ac6c3469d0aed621a89240465c0e6fda3b3"
+    },
+    "rust_dependencies": 102,
+    "rust_unit": 74,
+    "sbom_components": 171
+  },
+  "review": "/root/revision_b18 — separate AI read-only; DOMAIN_LOCAL_PASS, no external certification",
+  "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED",
+  "step": 5
+}

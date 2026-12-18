@@ -49,14 +49,16 @@
       "evidence": "evidence/f01-014",
       "last_build": "PASS",
       "name": "Security & Resilience",
-      "remaining": "No blocking B18 local residual identified; step 05 reviewed at domain scope, D006 publication pending. F01 global gate and main remain blocked.",
+      "publication_receipt": "evidence/f01-014-publication/receipt.json",
+      "remaining": "No blocking B18 local residual identified; step 05 closed at domain scope and D006 publication verified. F01 global gate and main remain blocked.",
       "review": "DOMAIN_LOCAL_PASS_B18_SEPARATE_AI_READ_ONLY",
-      "status": "BUILD_LOCAL_PASS_REVIEWED",
+      "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED",
       "step": 5
     },
     {
       "name": "Backend Acceptance",
-      "status": "BLOCKED",
+      "remaining": "Begin B19 only on continuation; preserve B01–B18 evidence; full acceptance gate, measured and ratified SLO/RPO/RTO, no F02 until owner-authorized closure.",
+      "status": "READY_NEXT_NOT_STARTED",
       "step": 6
     },
     {
