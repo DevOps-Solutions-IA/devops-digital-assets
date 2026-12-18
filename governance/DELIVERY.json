@@ -2,13 +2,15 @@
   "active_phase": "F01",
   "f01_global_gate": {
     "authorization": "evidence/f01-017/owner-authorization.json",
+    "closed_backup_restore": "evidence/f01-017-publication/closed-backup-restore.json",
     "contract_count": 19,
     "evidence": "evidence/f01-017/gate.json",
     "governance_tests": 47,
     "next_phase": "F02_BLOCKED_SEPARATE_ADMISSION",
     "phase_release": "LOCAL_CLOSURE_ONLY",
+    "publication_receipt": "evidence/f01-017-publication/receipt.json",
     "review": "evidence/f01-017/review.json",
-    "status": "LOCAL_CLOSED_D008"
+    "status": "LOCAL_CLOSED_PUBLISHED_D008"
   },
   "release_gate": "All applicable tests, optimized build, evidence, separate review and owner authorization before main integration; partial contract states remain explicit",
   "schema_version": 1,
