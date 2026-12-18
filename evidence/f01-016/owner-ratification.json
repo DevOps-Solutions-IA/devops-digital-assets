@@ -1,0 +1,37 @@
+{
+  "authority": "owner explicit instruction in current conversation, recorded by integrator; not a cryptographic signature",
+  "baseline": "346669e374aef9059349d034356d8a3e853a50d4",
+  "contract_result": "DOMAIN_LOCAL_PASS",
+  "decision_id": "D007",
+  "external_certification": false,
+  "f02_authorized": false,
+  "limits": "Prior separate technical review preserved. Prior regression and release hashes reverified, no live reruns; two isolated E2Es, short bounded load, recovery local only, no production SLA or off-host DR.",
+  "main_merge_authorized": false,
+  "measurement_evidence": "evidence/f01-015/measurement-verification.txt",
+  "observed": {
+    "committed_records_lost": 0,
+    "crash_restart_seconds": 0.409,
+    "expected_responses": 384,
+    "p95_authenticated_ms_max": 14.66,
+    "p95_liveness_ms": 7.398,
+    "p95_readiness_ms": 15.133,
+    "requests": 384,
+    "verified_restore_seconds": 0.745
+  },
+  "owner_instruction": "Ratifico los objetivos SLO, RPO y RTO del laboratorio B19 de DEVOPS DIGITAL ASSETS. Autorizo registrar su cierre técnico local conforme a V3, sin integrar main, abrir F02 ni activar fondos reales.",
+  "phase_release_authorized": false,
+  "production_authorized": false,
+  "real_funds_authorized": false,
+  "recorded_utc": "2026-12-18T22:11:02.057071+00:00",
+  "review_evidence": "evidence/f01-015/REVISION.md",
+  "reviewed_candidate": "d882ce16e52c3d04bd7ea0a695d125035f7de6aa",
+  "scope": "B19 laboratory technical contract only",
+  "thresholds": {
+    "committed_records_lost_max": 0,
+    "crash_restart_seconds_max": 5,
+    "expected_responses_percent": 100,
+    "p95_liveness_ms_max": 250,
+    "p95_readiness_and_authenticated_ms_max": 1000,
+    "verified_restore_seconds_max": 10
+  }
+}

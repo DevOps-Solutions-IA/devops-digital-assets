@@ -1,41 +1,47 @@
 {
-  "schema": 1,
   "decisions": [
     {
-      "id": "D001",
-      "state": "ACTIVE",
       "decision": "LOCAL_ONLY until owner changes scope; public permitted with sanitized evidence",
-      "source": "owner instructions; F01-001"
+      "id": "D001",
+      "source": "owner instructions; F01-001",
+      "state": "ACTIVE"
     },
     {
-      "id": "D002",
-      "state": "ACTIVE",
       "decision": "Rust/PostgreSQL modular monolith, corporate React stack, ES/EN",
-      "source": "F00-003"
+      "id": "D002",
+      "source": "F00-003",
+      "state": "ACTIVE"
     },
     {
-      "id": "D003",
-      "state": "ACTIVE",
       "decision": "Provider-neutral agent protocol; no exclusive agent",
-      "source": "owner governance upgrade"
+      "id": "D003",
+      "source": "owner governance upgrade",
+      "state": "ACTIVE"
     },
     {
-      "id": "D004",
-      "state": "ACTIVE",
       "decision": "No custody, real funds NO-GO; external approvals deferred",
-      "source": "Master Prompt"
+      "id": "D004",
+      "source": "Master Prompt",
+      "state": "ACTIVE"
     },
     {
-      "id": "D005",
-      "state": "OPEN",
       "decision": "Choose reviewed PostgreSQL Rust adapter and OIDC local issuer",
-      "source": "B02/B04 residual"
+      "id": "D005",
+      "source": "B02/B04 residual",
+      "state": "OPEN"
     },
     {
-      "id": "D006",
-      "state": "ACTIVE",
       "decision": "Owner authorizes sanitized, non-force publication of validated F01 checkpoints to its development branch only; execution remains local, no main merge, production, real funds or F02. D001 remote-write restriction superseded only for this branch publication.",
-      "source": "Owner instruction 2026-12-17 to take the work to GitHub before main integration"
+      "id": "D006",
+      "source": "Owner instruction 2026-12-17 to take the work to GitHub before main integration",
+      "state": "ACTIVE"
+    },
+    {
+      "decision": "Owner ratifies B19 local-only SLO/RPO/RTO and authorizes technical contract closure; no F01 global phase release, main merge, F02, production, real funds or external certification.",
+      "id": "D007",
+      "source": "evidence/f01-016/owner-ratification.json",
+      "state": "ACTIVE"
     }
-  ]
+  ],
+  "schema": 1
 }
