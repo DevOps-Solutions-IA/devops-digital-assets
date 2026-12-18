@@ -143,6 +143,10 @@ assert op.requestQuote(req,"quote-key")==a
 denied(422,lambda:op.requestQuote(req,"new-invalid-model"))
 assert sql("SELECT count(*) FROM institutional.quote_request WHERE idem='new-invalid-model'")=="0"
 print("PASS immutable replay survives invalid later model; new RFQ fails closed")
+# B19 run only while the real OIDC-authenticated operator's session is still valid.
+if os.environ.get("DDA_B19_ACCEPTANCE")=="1":
+    from test_backend_load import exercise
+    exercise(Client, ApiError, verify_event, op, ap, other, a, oid, k, {**webhook,"signature":tag}, sql)
 # Durable rate limit: set controlled fixture to 29 in the current minute then observe limit.
 if int(time.time())%60>=57:time.sleep(4)
 sql("UPDATE institutional.quota SET used=29,minute_epoch=floor(extract(epoch FROM clock_timestamp())/60)::bigint WHERE tenant_id='a' AND subject='op'")

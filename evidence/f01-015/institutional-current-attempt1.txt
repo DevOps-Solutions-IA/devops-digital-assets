@@ -1,0 +1,652 @@
+waiting for server to start.... done
+server started
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+REVOKE
+COMMIT
+INSERT 0 6
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+DO
+CREATE ROLE
+SET
+DO
+RESET
+PASS: untrusted role cannot post
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 7
+SET
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+DO
+RESET
+SET
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+DO
+RESET
+UPDATE 1
+SET
+DO
+RESET
+UPDATE 1
+PASS: inactive membership fail closed
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 4
+SET
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+DO
+RESET
+SET
+DO
+RESET
+INSERT 0 1
+SET
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+DO
+RESET
+PASS: persistent compliance review slice
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 5
+SET
+DO
+RESET
+SET
+t
+RESET
+SET
+DO
+RESET
+SET
+7
+RESET
+SET
+DO
+RESET
+DO
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+SET
+RESET
+SET
+t
+RESET
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 3
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+DO
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+INSERT 0 5
+CREATE TRIGGER
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+COMMIT
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE VIEW
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+CREATE FUNCTION
+COMMIT
+BEGIN
+GRANT
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+SET
+DO
+RESET
+PASS resolver role cannot read raw sessions, quota or orders
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+GRANT
+ALTER TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+CREATE ROLE
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/institutional_api.rs (target/debug/deps/institutional_api-e964f3751ee116df)
+
+running 1 test
+PASS versioned B15 model persisted for HTTP RFQ
+PASS HTTP response schema validation for all ten operations and localized error
+PASS RFQ uses persisted verified B15 model and complete route replay
+PASS real local OIDC MFA -> HTTP quote / concurrent idempotency / distinct approval / status / cross-tenant
+PASS signed scoped outbox event replay, verified client SDK, tamper and cross-tenant denial
+PASS actual authenticated bank webhook, tamper/replay and pending-funding cancellation denied
+PASS duplicate framing, chunked request, foreign host and oversized body rejected
+race-source wait observed, HTTP 403 quote rows 0
+race-reviewer wait observed, HTTP 403 quote rows 0
+PASS source/reviewer authorization during observed publication waits
+PASS immutable replay survives invalid later model; new RFQ fails closed
+B19_LOAD {"budget_ms": 250, "concurrency": 4, "count": 200, "elapsed_seconds": 0.974, "expected": 200, "max_ms": 42.585, "name": "liveness", "p50_ms": 16.779, "p95_ms": 28.895, "requests_per_second": 205.23, "samples": [{"duration_ms": 13.574, "outcome": "EXPECTED", "sequence": 0}, {"duration_ms": 11.587, "outcome": "EXPECTED", "sequence": 1}, {"duration_ms": 11.033, "outcome": "EXPECTED", "sequence": 2}, {"duration_ms": 25.638, "outcome": "EXPECTED", "sequence": 3}, {"duration_ms": 16.807, "outcome": "EXPECTED", "sequence": 4}, {"duration_ms": 27.698, "outcome": "EXPECTED", "sequence": 5}, {"duration_ms": 28.035, "outcome": "EXPECTED", "sequence": 6}, {"duration_ms": 26.21, "outcome": "EXPECTED", "sequence": 7}, {"duration_ms": 26.065, "outcome": "EXPECTED", "sequence": 8}, {"duration_ms": 16.938, "outcome": "EXPECTED", "sequence": 9}, {"duration_ms": 16.074, "outcome": "EXPECTED", "sequence": 10}, {"duration_ms": 20.544, "outcome": "EXPECTED", "sequence": 11}, {"duration_ms": 30.012, "outcome": "EXPECTED", "sequence": 12}, {"duration_ms": 29.548, "outcome": "EXPECTED", "sequence": 13}, {"duration_ms": 42.585, "outcome": "EXPECTED", "sequence": 14}, {"duration_ms": 27.97, "outcome": "EXPECTED", "sequence": 15}, {"duration_ms": 29.444, "outcome": "EXPECTED", "sequence": 16}, {"duration_ms": 32.236, "outcome": "EXPECTED", "sequence": 17}, {"duration_ms": 16.743, "outcome": "EXPECTED", "sequence": 18}, {"duration_ms": 28.261, "outcome": "EXPECTED", "sequence": 19}, {"duration_ms": 16.11, "outcome": "EXPECTED", "sequence": 20}, {"duration_ms": 14.644, "outcome": "EXPECTED", "sequence": 21}, {"duration_ms": 14.778, "outcome": "EXPECTED", "sequence": 22}, {"duration_ms": 5.001, "outcome": "EXPECTED", "sequence": 23}, {"duration_ms": 17.869, "outcome": "EXPECTED", "sequence": 24}, {"duration_ms": 27.266, "outcome": "EXPECTED", "sequence": 25}, {"duration_ms": 26.296, "outcome": "EXPECTED", "sequence": 26}, {"duration_ms": 26.504, "outcome": "EXPECTED", "sequence": 27}, {"duration_ms": 14.484, "outcome": "EXPECTED", "sequence": 28}, {"duration_ms": 5.332, "outcome": "EXPECTED", "sequence": 29}, {"duration_ms": 15.732, "outcome": "EXPECTED", "sequence": 30}, {"duration_ms": 15.572, "outcome": "EXPECTED", "sequence": 31}, {"duration_ms": 15.538, "outcome": "EXPECTED", "sequence": 32}, {"duration_ms": 25.966, "outcome": "EXPECTED", "sequence": 33}, {"duration_ms": 16.056, "outcome": "EXPECTED", "sequence": 34}, {"duration_ms": 15.62, "outcome": "EXPECTED", "sequence": 35}, {"duration_ms": 26.542, "outcome": "EXPECTED", "sequence": 36}, {"duration_ms": 17.187, "outcome": "EXPECTED", "sequence": 37}, {"duration_ms": 16.432, "outcome": "EXPECTED", "sequence": 38}, {"duration_ms": 16.847, "outcome": "EXPECTED", "sequence": 39}, {"duration_ms": 15.228, "outcome": "EXPECTED", "sequence": 40}, {"duration_ms": 13.829, "outcome": "EXPECTED", "sequence": 41}, {"duration_ms": 16.436, "outcome": "EXPECTED", "sequence": 42}, {"duration_ms": 16.06, "outcome": "EXPECTED", "sequence": 43}, {"duration_ms": 15.937, "outcome": "EXPECTED", "sequence": 44}, {"duration_ms": 15.792, "outcome": "EXPECTED", "sequence": 45}, {"duration_ms": 14.734, "outcome": "EXPECTED", "sequence": 46}, {"duration_ms": 14.644, "outcome": "EXPECTED", "sequence": 47}, {"duration_ms": 16.059, "outcome": "EXPECTED", "sequence": 48}, {"duration_ms": 15.871, "outcome": "EXPECTED", "sequence": 49}, {"duration_ms": 27.414, "outcome": "EXPECTED", "sequence": 50}, {"duration_ms": 26.398, "outcome": "EXPECTED", "sequence": 51}, {"duration_ms": 16.833, "outcome": "EXPECTED", "sequence": 52}, {"duration_ms": 16.647, "outcome": "EXPECTED", "sequence": 53}, {"duration_ms": 13.765, "outcome": "EXPECTED", "sequence": 54}, {"duration_ms": 14.967, "outcome": "EXPECTED", "sequence": 55}, {"duration_ms": 15.0, "outcome": "EXPECTED", "sequence": 56}, {"duration_ms": 14.752, "outcome": "EXPECTED", "sequence": 57}, {"duration_ms": 30.709, "outcome": "EXPECTED", "sequence": 58}, {"duration_ms": 30.937, "outcome": "EXPECTED", "sequence": 59}, {"duration_ms": 29.956, "outcome": "EXPECTED", "sequence": 60}, {"duration_ms": 31.059, "outcome": "EXPECTED", "sequence": 61}, {"duration_ms": 15.476, "outcome": "EXPECTED", "sequence": 62}, {"duration_ms": 16.941, "outcome": "EXPECTED", "sequence": 63}, {"duration_ms": 15.971, "outcome": "EXPECTED", "sequence": 64}, {"duration_ms": 26.155, "outcome": "EXPECTED", "sequence": 65}, {"duration_ms": 16.48, "outcome": "EXPECTED", "sequence": 66}, {"duration_ms": 14.97, "outcome": "EXPECTED", "sequence": 67}, {"duration_ms": 26.833, "outcome": "EXPECTED", "sequence": 68}, {"duration_ms": 16.015, "outcome": "EXPECTED", "sequence": 69}, {"duration_ms": 16.393, "outcome": "EXPECTED", "sequence": 70}, {"duration_ms": 27.791, "outcome": "EXPECTED", "sequence": 71}, {"duration_ms": 18.585, "outcome": "EXPECTED", "sequence": 72}, {"duration_ms": 17.542, "outcome": "EXPECTED", "sequence": 73}, {"duration_ms": 26.736, "outcome": "EXPECTED", "sequence": 74}, {"duration_ms": 14.873, "outcome": "EXPECTED", "sequence": 75}, {"duration_ms": 12.708, "outcome": "EXPECTED", "sequence": 76}, {"duration_ms": 14.441, "outcome": "EXPECTED", "sequence": 77}, {"duration_ms": 15.714, "outcome": "EXPECTED", "sequence": 78}, {"duration_ms": 15.859, "outcome": "EXPECTED", "sequence": 79}, {"duration_ms": 16.927, "outcome": "EXPECTED", "sequence": 80}, {"duration_ms": 16.824, "outcome": "EXPECTED", "sequence": 81}, {"duration_ms": 18.049, "outcome": "EXPECTED", "sequence": 82}, {"duration_ms": 16.974, "outcome": "EXPECTED", "sequence": 83}, {"duration_ms": 26.293, "outcome": "EXPECTED", "sequence": 84}, {"duration_ms": 25.524, "outcome": "EXPECTED", "sequence": 85}, {"duration_ms": 13.914, "outcome": "EXPECTED", "sequence": 86}, {"duration_ms": 15.489, "outcome": "EXPECTED", "sequence": 87}, {"duration_ms": 5.245, "outcome": "EXPECTED", "sequence": 88}, {"duration_ms": 13.997, "outcome": "EXPECTED", "sequence": 89}, {"duration_ms": 14.184, "outcome": "EXPECTED", "sequence": 90}, {"duration_ms": 14.236, "outcome": "EXPECTED", "sequence": 91}, {"duration_ms": 15.049, "outcome": "EXPECTED", "sequence": 92}, {"duration_ms": 15.108, "outcome": "EXPECTED", "sequence": 93}, {"duration_ms": 15.057, "outcome": "EXPECTED", "sequence": 94}, {"duration_ms": 15.037, "outcome": "EXPECTED", "sequence": 95}, {"duration_ms": 24.388, "outcome": "EXPECTED", "sequence": 96}, {"duration_ms": 16.712, "outcome": "EXPECTED", "sequence": 97}, {"duration_ms": 16.604, "outcome": "EXPECTED", "sequence": 98}, {"duration_ms": 26.552, "outcome": "EXPECTED", "sequence": 99}, {"duration_ms": 16.955, "outcome": "EXPECTED", "sequence": 100}, {"duration_ms": 16.094, "outcome": "EXPECTED", "sequence": 101}, {"duration_ms": 15.827, "outcome": "EXPECTED", "sequence": 102}, {"duration_ms": 14.667, "outcome": "EXPECTED", "sequence": 103}, {"duration_ms": 16.159, "outcome": "EXPECTED", "sequence": 104}, {"duration_ms": 16.885, "outcome": "EXPECTED", "sequence": 105}, {"duration_ms": 25.8, "outcome": "EXPECTED", "sequence": 106}, {"duration_ms": 17.704, "outcome": "EXPECTED", "sequence": 107}, {"duration_ms": 16.368, "outcome": "EXPECTED", "sequence": 108}, {"duration_ms": 27.754, "outcome": "EXPECTED", "sequence": 109}, {"duration_ms": 17.945, "outcome": "EXPECTED", "sequence": 110}, {"duration_ms": 16.955, "outcome": "EXPECTED", "sequence": 111}, {"duration_ms": 26.335, "outcome": "EXPECTED", "sequence": 112}, {"duration_ms": 14.669, "outcome": "EXPECTED", "sequence": 113}, {"duration_ms": 15.73, "outcome": "EXPECTED", "sequence": 114}, {"duration_ms": 25.825, "outcome": "EXPECTED", "sequence": 115}, {"duration_ms": 17.482, "outcome": "EXPECTED", "sequence": 116}, {"duration_ms": 17.312, "outcome": "EXPECTED", "sequence": 117}, {"duration_ms": 16.839, "outcome": "EXPECTED", "sequence": 118}, {"duration_ms": 17.724, "outcome": "EXPECTED", "sequence": 119}, {"duration_ms": 15.467, "outcome": "EXPECTED", "sequence": 120}, {"duration_ms": 16.699, "outcome": "EXPECTED", "sequence": 121}, {"duration_ms": 27.239, "outcome": "EXPECTED", "sequence": 122}, {"duration_ms": 16.412, "outcome": "EXPECTED", "sequence": 123}, {"duration_ms": 26.878, "outcome": "EXPECTED", "sequence": 124}, {"duration_ms": 26.431, "outcome": "EXPECTED", "sequence": 125}, {"duration_ms": 16.617, "outcome": "EXPECTED", "sequence": 126}, {"duration_ms": 26.433, "outcome": "EXPECTED", "sequence": 127}, {"duration_ms": 17.027, "outcome": "EXPECTED", "sequence": 128}, {"duration_ms": 27.808, "outcome": "EXPECTED", "sequence": 129}, {"duration_ms": 27.435, "outcome": "EXPECTED", "sequence": 130}, {"duration_ms": 18.723, "outcome": "EXPECTED", "sequence": 131}, {"duration_ms": 28.261, "outcome": "EXPECTED", "sequence": 132}, {"duration_ms": 16.569, "outcome": "EXPECTED", "sequence": 133}, {"duration_ms": 18.388, "outcome": "EXPECTED", "sequence": 134}, {"duration_ms": 16.618, "outcome": "EXPECTED", "sequence": 135}, {"duration_ms": 17.164, "outcome": "EXPECTED", "sequence": 136}, {"duration_ms": 17.46, "outcome": "EXPECTED", "sequence": 137}, {"duration_ms": 25.676, "outcome": "EXPECTED", "sequence": 138}, {"duration_ms": 26.268, "outcome": "EXPECTED", "sequence": 139}, {"duration_ms": 16.795, "outcome": "EXPECTED", "sequence": 140}, {"duration_ms": 26.168, "outcome": "EXPECTED", "sequence": 141}, {"duration_ms": 17.311, "outcome": "EXPECTED", "sequence": 142}, {"duration_ms": 28.667, "outcome": "EXPECTED", "sequence": 143}, {"duration_ms": 26.789, "outcome": "EXPECTED", "sequence": 144}, {"duration_ms": 17.841, "outcome": "EXPECTED", "sequence": 145}, {"duration_ms": 28.139, "outcome": "EXPECTED", "sequence": 146}, {"duration_ms": 17.57, "outcome": "EXPECTED", "sequence": 147}, {"duration_ms": 17.187, "outcome": "EXPECTED", "sequence": 148}, {"duration_ms": 17.892, "outcome": "EXPECTED", "sequence": 149}, {"duration_ms": 5.747, "outcome": "EXPECTED", "sequence": 150}, {"duration_ms": 15.233, "outcome": "EXPECTED", "sequence": 151}, {"duration_ms": 16.161, "outcome": "EXPECTED", "sequence": 152}, {"duration_ms": 24.942, "outcome": "EXPECTED", "sequence": 153}, {"duration_ms": 25.908, "outcome": "EXPECTED", "sequence": 154}, {"duration_ms": 16.305, "outcome": "EXPECTED", "sequence": 155}, {"duration_ms": 26.902, "outcome": "EXPECTED", "sequence": 156}, {"duration_ms": 19.374, "outcome": "EXPECTED", "sequence": 157}, {"duration_ms": 28.452, "outcome": "EXPECTED", "sequence": 158}, {"duration_ms": 26.815, "outcome": "EXPECTED", "sequence": 159}, {"duration_ms": 16.899, "outcome": "EXPECTED", "sequence": 160}, {"duration_ms": 15.519, "outcome": "EXPECTED", "sequence": 161}, {"duration_ms": 5.653, "outcome": "EXPECTED", "sequence": 162}, {"duration_ms": 16.602, "outcome": "EXPECTED", "sequence": 163}, {"duration_ms": 16.503, "outcome": "EXPECTED", "sequence": 164}, {"duration_ms": 25.257, "outcome": "EXPECTED", "sequence": 165}, {"duration_ms": 25.83, "outcome": "EXPECTED", "sequence": 166}, {"duration_ms": 15.778, "outcome": "EXPECTED", "sequence": 167}, {"duration_ms": 15.879, "outcome": "EXPECTED", "sequence": 168}, {"duration_ms": 15.897, "outcome": "EXPECTED", "sequence": 169}, {"duration_ms": 15.766, "outcome": "EXPECTED", "sequence": 170}, {"duration_ms": 16.551, "outcome": "EXPECTED", "sequence": 171}, {"duration_ms": 16.597, "outcome": "EXPECTED", "sequence": 172}, {"duration_ms": 15.24, "outcome": "EXPECTED", "sequence": 173}, {"duration_ms": 15.371, "outcome": "EXPECTED", "sequence": 174}, {"duration_ms": 25.888, "outcome": "EXPECTED", "sequence": 175}, {"duration_ms": 24.845, "outcome": "EXPECTED", "sequence": 176}, {"duration_ms": 16.601, "outcome": "EXPECTED", "sequence": 177}, {"duration_ms": 29.359, "outcome": "EXPECTED", "sequence": 178}, {"duration_ms": 17.989, "outcome": "EXPECTED", "sequence": 179}, {"duration_ms": 19.555, "outcome": "EXPECTED", "sequence": 180}, {"duration_ms": 28.895, "outcome": "EXPECTED", "sequence": 181}, {"duration_ms": 15.96, "outcome": "EXPECTED", "sequence": 182}, {"duration_ms": 16.206, "outcome": "EXPECTED", "sequence": 183}, {"duration_ms": 27.689, "outcome": "EXPECTED", "sequence": 184}, {"duration_ms": 16.779, "outcome": "EXPECTED", "sequence": 185}, {"duration_ms": 28.572, "outcome": "EXPECTED", "sequence": 186}, {"duration_ms": 27.311, "outcome": "EXPECTED", "sequence": 187}, {"duration_ms": 14.792, "outcome": "EXPECTED", "sequence": 188}, {"duration_ms": 16.374, "outcome": "EXPECTED", "sequence": 189}, {"duration_ms": 13.592, "outcome": "EXPECTED", "sequence": 190}, {"duration_ms": 15.295, "outcome": "EXPECTED", "sequence": 191}, {"duration_ms": 15.022, "outcome": "EXPECTED", "sequence": 192}, {"duration_ms": 14.891, "outcome": "EXPECTED", "sequence": 193}, {"duration_ms": 15.159, "outcome": "EXPECTED", "sequence": 194}, {"duration_ms": 14.694, "outcome": "EXPECTED", "sequence": 195}, {"duration_ms": 15.443, "outcome": "EXPECTED", "sequence": 196}, {"duration_ms": 14.875, "outcome": "EXPECTED", "sequence": 197}, {"duration_ms": 5.797, "outcome": "EXPECTED", "sequence": 198}, {"duration_ms": 13.412, "outcome": "EXPECTED", "sequence": 199}]}
+B19_LOAD {"budget_ms": 1000, "concurrency": 4, "count": 120, "elapsed_seconds": 0.66, "expected": 120, "max_ms": 50.719, "name": "readiness", "p50_ms": 17.788, "p95_ms": 33.522, "requests_per_second": 181.73, "samples": [{"duration_ms": 16.724, "outcome": "EXPECTED", "sequence": 0}, {"duration_ms": 16.801, "outcome": "EXPECTED", "sequence": 1}, {"duration_ms": 15.988, "outcome": "EXPECTED", "sequence": 2}, {"duration_ms": 15.469, "outcome": "EXPECTED", "sequence": 3}, {"duration_ms": 14.295, "outcome": "EXPECTED", "sequence": 4}, {"duration_ms": 14.427, "outcome": "EXPECTED", "sequence": 5}, {"duration_ms": 38.285, "outcome": "EXPECTED", "sequence": 6}, {"duration_ms": 19.426, "outcome": "EXPECTED", "sequence": 7}, {"duration_ms": 21.898, "outcome": "EXPECTED", "sequence": 8}, {"duration_ms": 21.684, "outcome": "EXPECTED", "sequence": 9}, {"duration_ms": 23.868, "outcome": "EXPECTED", "sequence": 10}, {"duration_ms": 12.933, "outcome": "EXPECTED", "sequence": 11}, {"duration_ms": 24.031, "outcome": "EXPECTED", "sequence": 12}, {"duration_ms": 25.575, "outcome": "EXPECTED", "sequence": 13}, {"duration_ms": 16.132, "outcome": "EXPECTED", "sequence": 14}, {"duration_ms": 26.124, "outcome": "EXPECTED", "sequence": 15}, {"duration_ms": 15.328, "outcome": "EXPECTED", "sequence": 16}, {"duration_ms": 14.505, "outcome": "EXPECTED", "sequence": 17}, {"duration_ms": 27.637, "outcome": "EXPECTED", "sequence": 18}, {"duration_ms": 17.57, "outcome": "EXPECTED", "sequence": 19}, {"duration_ms": 16.511, "outcome": "EXPECTED", "sequence": 20}, {"duration_ms": 31.782, "outcome": "EXPECTED", "sequence": 21}, {"duration_ms": 13.766, "outcome": "EXPECTED", "sequence": 22}, {"duration_ms": 29.245, "outcome": "EXPECTED", "sequence": 23}, {"duration_ms": 28.598, "outcome": "EXPECTED", "sequence": 24}, {"duration_ms": 14.755, "outcome": "EXPECTED", "sequence": 25}, {"duration_ms": 27.392, "outcome": "EXPECTED", "sequence": 26}, {"duration_ms": 14.209, "outcome": "EXPECTED", "sequence": 27}, {"duration_ms": 28.94, "outcome": "EXPECTED", "sequence": 28}, {"duration_ms": 29.368, "outcome": "EXPECTED", "sequence": 29}, {"duration_ms": 15.723, "outcome": "EXPECTED", "sequence": 30}, {"duration_ms": 33.266, "outcome": "EXPECTED", "sequence": 31}, {"duration_ms": 14.868, "outcome": "EXPECTED", "sequence": 32}, {"duration_ms": 15.121, "outcome": "EXPECTED", "sequence": 33}, {"duration_ms": 34.066, "outcome": "EXPECTED", "sequence": 34}, {"duration_ms": 20.06, "outcome": "EXPECTED", "sequence": 35}, {"duration_ms": 16.97, "outcome": "EXPECTED", "sequence": 36}, {"duration_ms": 27.856, "outcome": "EXPECTED", "sequence": 37}, {"duration_ms": 13.689, "outcome": "EXPECTED", "sequence": 38}, {"duration_ms": 26.289, "outcome": "EXPECTED", "sequence": 39}, {"duration_ms": 26.403, "outcome": "EXPECTED", "sequence": 40}, {"duration_ms": 14.544, "outcome": "EXPECTED", "sequence": 41}, {"duration_ms": 29.267, "outcome": "EXPECTED", "sequence": 42}, {"duration_ms": 14.664, "outcome": "EXPECTED", "sequence": 43}, {"duration_ms": 20.199, "outcome": "EXPECTED", "sequence": 44}, {"duration_ms": 31.791, "outcome": "EXPECTED", "sequence": 45}, {"duration_ms": 17.809, "outcome": "EXPECTED", "sequence": 46}, {"duration_ms": 17.375, "outcome": "EXPECTED", "sequence": 47}, {"duration_ms": 24.855, "outcome": "EXPECTED", "sequence": 48}, {"duration_ms": 32.165, "outcome": "EXPECTED", "sequence": 49}, {"duration_ms": 28.586, "outcome": "EXPECTED", "sequence": 50}, {"duration_ms": 27.978, "outcome": "EXPECTED", "sequence": 51}, {"duration_ms": 22.212, "outcome": "EXPECTED", "sequence": 52}, {"duration_ms": 44.301, "outcome": "EXPECTED", "sequence": 53}, {"duration_ms": 41.429, "outcome": "EXPECTED", "sequence": 54}, {"duration_ms": 36.139, "outcome": "EXPECTED", "sequence": 55}, {"duration_ms": 50.719, "outcome": "EXPECTED", "sequence": 56}, {"duration_ms": 17.692, "outcome": "EXPECTED", "sequence": 57}, {"duration_ms": 15.797, "outcome": "EXPECTED", "sequence": 58}, {"duration_ms": 25.822, "outcome": "EXPECTED", "sequence": 59}, {"duration_ms": 17.788, "outcome": "EXPECTED", "sequence": 60}, {"duration_ms": 12.251, "outcome": "EXPECTED", "sequence": 61}, {"duration_ms": 27.729, "outcome": "EXPECTED", "sequence": 62}, {"duration_ms": 16.223, "outcome": "EXPECTED", "sequence": 63}, {"duration_ms": 15.567, "outcome": "EXPECTED", "sequence": 64}, {"duration_ms": 25.557, "outcome": "EXPECTED", "sequence": 65}, {"duration_ms": 14.598, "outcome": "EXPECTED", "sequence": 66}, {"duration_ms": 14.324, "outcome": "EXPECTED", "sequence": 67}, {"duration_ms": 29.112, "outcome": "EXPECTED", "sequence": 68}, {"duration_ms": 16.046, "outcome": "EXPECTED", "sequence": 69}, {"duration_ms": 15.442, "outcome": "EXPECTED", "sequence": 70}, {"duration_ms": 14.218, "outcome": "EXPECTED", "sequence": 71}, {"duration_ms": 15.453, "outcome": "EXPECTED", "sequence": 72}, {"duration_ms": 15.169, "outcome": "EXPECTED", "sequence": 73}, {"duration_ms": 29.837, "outcome": "EXPECTED", "sequence": 74}, {"duration_ms": 33.522, "outcome": "EXPECTED", "sequence": 75}, {"duration_ms": 14.977, "outcome": "EXPECTED", "sequence": 76}, {"duration_ms": 30.391, "outcome": "EXPECTED", "sequence": 77}, {"duration_ms": 15.457, "outcome": "EXPECTED", "sequence": 78}, {"duration_ms": 16.199, "outcome": "EXPECTED", "sequence": 79}, {"duration_ms": 11.415, "outcome": "EXPECTED", "sequence": 80}, {"duration_ms": 17.816, "outcome": "EXPECTED", "sequence": 81}, {"duration_ms": 16.547, "outcome": "EXPECTED", "sequence": 82}, {"duration_ms": 15.312, "outcome": "EXPECTED", "sequence": 83}, {"duration_ms": 29.572, "outcome": "EXPECTED", "sequence": 84}, {"duration_ms": 16.782, "outcome": "EXPECTED", "sequence": 85}, {"duration_ms": 13.225, "outcome": "EXPECTED", "sequence": 86}, {"duration_ms": 27.925, "outcome": "EXPECTED", "sequence": 87}, {"duration_ms": 16.044, "outcome": "EXPECTED", "sequence": 88}, {"duration_ms": 29.814, "outcome": "EXPECTED", "sequence": 89}, {"duration_ms": 29.409, "outcome": "EXPECTED", "sequence": 90}, {"duration_ms": 14.413, "outcome": "EXPECTED", "sequence": 91}, {"duration_ms": 30.709, "outcome": "EXPECTED", "sequence": 92}, {"duration_ms": 19.171, "outcome": "EXPECTED", "sequence": 93}, {"duration_ms": 16.055, "outcome": "EXPECTED", "sequence": 94}, {"duration_ms": 30.315, "outcome": "EXPECTED", "sequence": 95}, {"duration_ms": 15.54, "outcome": "EXPECTED", "sequence": 96}, {"duration_ms": 14.906, "outcome": "EXPECTED", "sequence": 97}, {"duration_ms": 26.169, "outcome": "EXPECTED", "sequence": 98}, {"duration_ms": 13.438, "outcome": "EXPECTED", "sequence": 99}, {"duration_ms": 29.933, "outcome": "EXPECTED", "sequence": 100}, {"duration_ms": 28.989, "outcome": "EXPECTED", "sequence": 101}, {"duration_ms": 15.473, "outcome": "EXPECTED", "sequence": 102}, {"duration_ms": 31.491, "outcome": "EXPECTED", "sequence": 103}, {"duration_ms": 15.292, "outcome": "EXPECTED", "sequence": 104}, {"duration_ms": 14.863, "outcome": "EXPECTED", "sequence": 105}, {"duration_ms": 29.097, "outcome": "EXPECTED", "sequence": 106}, {"duration_ms": 14.728, "outcome": "EXPECTED", "sequence": 107}, {"duration_ms": 30.125, "outcome": "EXPECTED", "sequence": 108}, {"duration_ms": 30.934, "outcome": "EXPECTED", "sequence": 109}, {"duration_ms": 15.76, "outcome": "EXPECTED", "sequence": 110}, {"duration_ms": 30.019, "outcome": "EXPECTED", "sequence": 111}, {"duration_ms": 14.653, "outcome": "EXPECTED", "sequence": 112}, {"duration_ms": 18.433, "outcome": "EXPECTED", "sequence": 113}, {"duration_ms": 28.328, "outcome": "EXPECTED", "sequence": 114}, {"duration_ms": 15.849, "outcome": "EXPECTED", "sequence": 115}, {"duration_ms": 15.177, "outcome": "EXPECTED", "sequence": 116}, {"duration_ms": 26.316, "outcome": "EXPECTED", "sequence": 117}, {"duration_ms": 14.973, "outcome": "EXPECTED", "sequence": 118}, {"duration_ms": 14.465, "outcome": "EXPECTED", "sequence": 119}]}
+B19_LOAD {"budget_ms": 1000, "concurrency": 2, "count": 4, "elapsed_seconds": 0.037, "expected": 0, "max_ms": 22.216, "name": "real_oidc_order_read", "p50_ms": 14.304, "p95_ms": 22.216, "requests_per_second": 107.47, "samples": [{"duration_ms": 9.55, "outcome": "HTTP_403", "sequence": 0}, {"duration_ms": 22.216, "outcome": "HTTP_403", "sequence": 1}, {"duration_ms": 15.424, "outcome": "HTTP_403", "sequence": 2}, {"duration_ms": 14.304, "outcome": "HTTP_403", "sequence": 3}]}
+Traceback (most recent call last):
+  File "/home/wundah/devops-digital-assets/scripts/test_institutional_http.py", line 149, in <module>
+    exercise(Client, ApiError, verify_event, op, ap, other, oid, k, {**webhook,"signature":tag}, sql)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wundah/devops-digital-assets/scripts/test_backend_load.py", line 50, in exercise
+    batch("real_oidc_order_read",4,2,1000,lambda _:op.getOrder(order),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          lambda v:v.get("status")=="AWAITING_WALLET_AND_FUNDING")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wundah/devops-digital-assets/scripts/test_backend_load.py", line 40, in batch
+    assert passed==count and p95<=budget,(name,passed,count,p95,budget)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('real_oidc_order_read', 0, 4, 22.216, 1000)
+
+thread 'institutional_oidc_http' (1652363) panicked at tests/institutional_api.rs:64:5:
+assertion failed: status.success()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test institutional_oidc_http ... FAILED
+
+failures:
+
+failures:
+    institutional_oidc_http
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.96s
+
+error: test failed, to rerun pass `--test institutional_api`
+waiting for server to shut down.... done
+server stopped

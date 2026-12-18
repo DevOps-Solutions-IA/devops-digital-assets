@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """B18 reproducible local SBOM from locked archives and installed lab tools; no network."""
+import argparse
 import base64
 import csv
 import io
@@ -167,5 +168,9 @@ document={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
  "properties":[{"name":"dda:scope","value":"LAB_ONLY; Python tools not deployed; Rust and OIDC entire admitted locks"}]},
  "components":sorted(components,key=lambda x:x["bom-ref"]),
  "dependencies":[{"ref":k,"dependsOn":sorted(set(v))} for k,v in sorted(edges.items())]+[{"ref":"dda","dependsOn":sorted(edges)}]}
-print(json.dumps(document,sort_keys=True),file=open(ROOT/"evidence/f01-014/sbom.cdx.json","w"))
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output",type=Path,default=ROOT/"evidence/f01-014/sbom.cdx.json")
+args=parser.parse_args()
+with args.output.open("w") as out:
+    print(json.dumps(document,sort_keys=True),file=out)
 print("PASS SBOM components:",len(components))

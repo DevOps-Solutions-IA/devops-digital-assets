@@ -1,0 +1,142 @@
+{
+  "expected": 384,
+  "load": {
+    "approver_order_and_signed_event": {
+      "budget_ms": 1000,
+      "concurrency": 2,
+      "count": 8,
+      "elapsed_seconds": 0.05,
+      "expected": 8,
+      "max_ms": 14.66,
+      "name": "approver_order_and_signed_event",
+      "p50_ms": 12.243,
+      "p95_ms": 14.66,
+      "requests_per_second": 158.96
+    },
+    "cross_tenant_negative": {
+      "budget_ms": 1000,
+      "concurrency": 4,
+      "count": 8,
+      "elapsed_seconds": 0.034,
+      "expected": 8,
+      "max_ms": 17.406,
+      "name": "cross_tenant_negative",
+      "p50_ms": 14.916,
+      "p95_ms": 17.406,
+      "requests_per_second": 235.25
+    },
+    "liveness": {
+      "budget_ms": 250,
+      "concurrency": 4,
+      "count": 200,
+      "elapsed_seconds": 0.301,
+      "expected": 200,
+      "max_ms": 8.548,
+      "name": "liveness",
+      "p50_ms": 5.9,
+      "p95_ms": 7.398,
+      "requests_per_second": 665.02
+    },
+    "operator_role_negative": {
+      "budget_ms": 1000,
+      "concurrency": 2,
+      "count": 4,
+      "elapsed_seconds": 0.017,
+      "expected": 4,
+      "max_ms": 9.501,
+      "name": "operator_role_negative",
+      "p50_ms": 7.164,
+      "p95_ms": 9.501,
+      "requests_per_second": 238.53
+    },
+    "readiness": {
+      "budget_ms": 1000,
+      "concurrency": 4,
+      "count": 120,
+      "elapsed_seconds": 0.332,
+      "expected": 120,
+      "max_ms": 16.078,
+      "name": "readiness",
+      "p50_ms": 10.6,
+      "p95_ms": 15.133,
+      "requests_per_second": 361.78
+    },
+    "real_oidc_quote_read": {
+      "budget_ms": 1000,
+      "concurrency": 2,
+      "count": 4,
+      "elapsed_seconds": 0.027,
+      "expected": 4,
+      "max_ms": 14.418,
+      "name": "real_oidc_quote_read",
+      "p50_ms": 11.653,
+      "p95_ms": 14.418,
+      "requests_per_second": 150.31
+    },
+    "signed_bank_idempotent_replay": {
+      "budget_ms": 1000,
+      "concurrency": 4,
+      "count": 40,
+      "elapsed_seconds": 0.109,
+      "expected": 40,
+      "max_ms": 14.782,
+      "name": "signed_bank_idempotent_replay",
+      "p50_ms": 10.455,
+      "p95_ms": 12.849,
+      "requests_per_second": 366.35
+    }
+  },
+  "mode": "LAB_ONLY",
+  "preserved_failed_attempts": {
+    "institutional-current-attempt1": 101
+  },
+  "ratification": "owner decision recorded separately",
+  "raw_evidence_sha256": {
+    "baseline.txt": "9020a02c340ba16ce13c60663f7d8be0368aa6eb76fc55e550f0053bf433c116",
+    "build.txt": "3997fc6790b8063b86c119e91f87ac7395ac6cf26135da637dcb229006bc32dc",
+    "clippy.txt": "a5f4c585ee974ca44916ac30a98bbc189e067a7e0a6bc6d2e8d6bc525be724af",
+    "compliance_intent.txt": "26779e4d97e542ecf09dd9615506a47d95a1b482a716bdb5b48989273b50aedf",
+    "financial-current-attempt1.txt": "11f97e08929fbfdabf4ab9dd841a43b8242f3d4df39ac86a8027436070d55d1d",
+    "financial_closure.txt": "b8cc706e0f1a8c8db302760013cb0b64d7213897e5e3eeb4a8b129b139fcd3cb",
+    "fmt.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "governance.txt": "5fe971ebb15e81068ab8c05d3678b3725328cd304c33bdc69338e926fcaa7107",
+    "institutional-current-attempt1.txt": "cc56111fb40a82e051f127e9b400da186055e9b0589b1fbf97d4918d83357c2d",
+    "institutional-current-attempt2.txt": "336003f101b4efe5d5352ddb88f307ec6b838c3ad6cc6d69a81222838a426fc7",
+    "inventory.txt": "4e081cac88a6d264e908d7cfcc9173434ef21696efede3e60be74fb6221f88d2",
+    "lifecycle_integrated.txt": "34d3466fab9855615a35ed1e4e0c67fe940e47417a95c9699a2e05128e324843",
+    "oidc_binding.txt": "e293e5bfc25d0b08ad3f3cd538f8a8d66e88a3c034000ef2587eab5117fc9275",
+    "oidc_http.txt": "433b931302509d94b93a2a0f6732b6e646261bf7b378319eef5b09dab939ba28",
+    "oidc_signatures.txt": "869c226b5165839268060fe8d3d033f19794454e78be64f130462523d0abe3f8",
+    "openapi.txt": "db2e116ce7cd19db75664f78769b89b2a92616ae7b5f0dddcc90c8e5c3f7529b",
+    "order_approval.txt": "5f036cc987f70608c07bca6fc6a5daa1861411ebd2145c123917a0039427ab2c",
+    "policy_registry.txt": "625e934b2e4f9b004645b2b41b55a044e060b2f8cb31ea56448778eedf23c90a",
+    "postgres_lab.txt": "9f596af874ee7aba759add11334d09d3023c2bb6c1780810030beff6939e5bac",
+    "postgres_residual.txt": "1377dbd9c54be1d9045012f57290b89ae922eee947f81e15292dd2c058e64644",
+    "python.txt": "cca8bd93341d6b2d3277ed742af7a84076896f61fdcd32e7a7156171e5a526e8",
+    "regression-exits.txt": "696862fcaaaa46bbda1b2c7c792bd05922e63709ff12d12987e97adf0f892363",
+    "rust.txt": "836ed13c1df0de135921c983a0c8e84a0e07681f205687e2c5c9a09514dd130d",
+    "rust_postgres.txt": "6d95f8c6d5fc0d1999274eb3ee78b1840483ead1d785d27bdc3b4102ff7b85ff",
+    "sbom-identity.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "settlement.txt": "9dcc324ec8bca284c43c1d829f7bd400e144378a42a25c18a7894e43c4d109cd",
+    "toolchain.txt": "4ef8bf4a2c44a9bf85b6158e0c022d75a570cf979ad7c443f76c1a88ed32327e"
+  },
+  "real_funds": false,
+  "recovery": {
+    "backup_manifest_sha256": "1a99ec9009cf31daecd05727d3364d38b10cb0c50fcc179c612fc0a350d3e08f",
+    "backup_seconds": 0.44,
+    "crash_restart_seconds": 0.409,
+    "mode": "LAB_ONLY",
+    "observed_rpo_committed_rows_lost": 0,
+    "real_funds": false,
+    "restore_verified_seconds": 0.745,
+    "rpo_scope": "quiescent source physical backup and isolated committed transaction; not an ongoing backup SLA",
+    "snapshot": {
+      "database_bytes": 279244,
+      "database_sha256": "9bed9c30e67721b7b63648cc83e6492695fd56a788e1750340ded4e806d9ee66",
+      "roles_sha256": "78b6a9753dddac737060f06e3b18ef4aec6af959598ec069be237fa8264a85f0"
+    }
+  },
+  "requests": 384,
+  "required_exit_zero": 23,
+  "result": "MEASURED_LOCAL_PASS_ONLY"
+}
