@@ -1,7 +1,7 @@
 """Actual HTTP code exchange against an isolated OIDC library; synthetic login only."""
 import os,base64
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-import sys,json,urllib.parse as u,requests
+import sys,json,re,urllib.parse as u,requests
 BASE='http://127.0.0.1:55486'
 CALLBACK='http://127.0.0.1:55487/callback'
 CLIENT='dda-local-client'
@@ -30,6 +30,8 @@ def authorization(state,nonce,challenge):
                         key=Ed25519PrivateKey.from_private_bytes(bytes.fromhex(os.environ['DDA_SECOND']))
                         form['proof']=base64.b64encode(key.sign(('DDA_LAB_LOGIN_V1:'+info['challenge']).encode())).decode()
                 if info['prompt']=='login':
+                    duplicated=list(form.items())+[('challenge',form['challenge'])]
+                    assert request(s,'POST',response.url,data=duplicated,headers={'Origin':BASE}).status_code==403
                     invalid={**form,'proof':'invalid'}
                     assert request(s,'POST',response.url,data=invalid,headers={'Origin':BASE}).status_code==403
                     assert request(s,'POST',response.url,data=form,headers={'Origin':BASE}).status_code==403
@@ -43,7 +45,11 @@ def authorization(state,nonce,challenge):
 def exchange(s,code,verifier):
     return request(s,'POST',BASE+'/token',data={'grant_type':'authorization_code','client_id':CLIENT,'redirect_uri':CALLBACK,'code':code,'code_verifier':verifier})
 def main():
-    state,nonce,verifier,challenge=sys.argv[1:]
+    payload=sys.stdin.buffer.read(4097)
+    assert len(payload)<=4096 and len(sys.argv)==1
+    q=json.loads(payload)
+    assert set(q)=={"state","nonce","verifier","challenge"} and all(isinstance(v,str) and re.fullmatch(r"[A-Za-z0-9_-]{43,128}",v) for v in q.values())
+    state,nonce,verifier,challenge=(q[k] for k in ("state","nonce","verifier","challenge"))
     with requests.Session() as s:
         s.trust_env=False
         discovery=request(s,'GET',BASE+'/.well-known/openid-configuration').json()

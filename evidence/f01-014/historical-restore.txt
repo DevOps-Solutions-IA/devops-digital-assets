@@ -1,0 +1,2 @@
+{"comparison_sha256": "008cd2ba5ee8ff5c8ef985d34a7e0114868d22235abf71abef2b943128e308f5", "copy": "pg-financial-upgrade-awu11408", "data_unchanged_after_additive_upgrade": true, "fiscal_documents": 2, "original_rows": 191, "original_tables": 49, "reconciliation_rows": 1, "source": "pg-financial-closure.s6mwtk"}
+PASS original stopped source files unchanged, historical complete financial rows recovered and preserved after 0018/0019

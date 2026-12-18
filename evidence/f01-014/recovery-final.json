@@ -1,0 +1,15 @@
+{
+  "backup_manifest_sha256": "c33c63d40ea2f8da2633f6780c46cc8197010a6b67b57193b7d0a63f07759099",
+  "backup_seconds": 0.422,
+  "crash_restart_seconds": 0.409,
+  "mode": "LAB_ONLY",
+  "observed_rpo_committed_rows_lost": 0,
+  "real_funds": false,
+  "restore_verified_seconds": 0.622,
+  "rpo_scope": "quiescent source physical backup and isolated committed transaction; not an ongoing backup SLA",
+  "snapshot": {
+    "database_bytes": 279293,
+    "database_sha256": "f04a5f1f19f3ea51a417385d48a7688c5f940b905717090671f5804248409b9b",
+    "roles_sha256": "78b6a9753dddac737060f06e3b18ef4aec6af959598ec069be237fa8264a85f0"
+  }
+}

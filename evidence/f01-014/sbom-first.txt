@@ -1,0 +1,4 @@
+Rust lock archives and extracted files verified: 102 8139
+OIDC lock archives and extracted files verified: 40 484
+Python tool wheels and installed RECORD hashes verified: 29 1273
+PASS SBOM components: 171

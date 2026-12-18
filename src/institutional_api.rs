@@ -20,8 +20,9 @@ use postgres::{Client, Config, NoTls};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
-    env,
+    env, fs,
     io::{self, Read},
+    os::unix::fs::MetadataExt,
     path::{Path, PathBuf},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
@@ -85,13 +86,78 @@ fn token(s: &Option<String>) -> Result<&str> {
 fn body<T: for<'de> Deserialize<'de>>(v: Value) -> Result<T> {
     serde_json::from_value(v).map_err(|_| INVALID)
 }
-fn key(name: &str) -> Result<Vec<u8>> {
-    let k = env::var(name).map_err(|_| UNAVAILABLE)?;
-    let bytes = URL_SAFE_NO_PAD.decode(k).map_err(|_| UNAVAILABLE)?;
-    if bytes.len() != 32 {
-        return Err(UNAVAILABLE);
+// Laboratory secret admission. No fallback to the process environment or to default keys.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WireSecrets {
+    rfq: String,
+    bank: String,
+    event: String,
+}
+struct Secrets {
+    rfq: [u8; 32],
+    bank: [u8; 32],
+    event: [u8; 32],
+}
+impl Secrets {
+    fn load(socket: &Path) -> Result<Self> {
+        let directory = socket.parent().ok_or(UNAVAILABLE)?;
+        let parent = fs::symlink_metadata(directory).map_err(|_| UNAVAILABLE)?;
+        if !parent.is_dir() || parent.mode() & 0o777 != 0o700 {
+            return Err(UNAVAILABLE);
+        }
+        let path = directory.join("api-secrets.json");
+        let before = fs::symlink_metadata(&path).map_err(|_| UNAVAILABLE)?;
+        if !before.is_file()
+            || before.mode() & 0o777 != 0o600
+            || before.nlink() != 1
+            || before.uid() != parent.uid()
+            || before.len() > 512
+        {
+            return Err(UNAVAILABLE);
+        }
+        let file = fs::File::open(path).map_err(|_| UNAVAILABLE)?;
+        let opened = file.metadata().map_err(|_| UNAVAILABLE)?;
+        if opened.dev() != before.dev()
+            || opened.ino() != before.ino()
+            || !opened.is_file()
+            || opened.mode() & 0o777 != 0o600
+            || opened.nlink() != 1
+            || opened.uid() != parent.uid()
+        {
+            return Err(UNAVAILABLE);
+        }
+        let mut raw = Vec::new();
+        file.take(513)
+            .read_to_end(&mut raw)
+            .map_err(|_| UNAVAILABLE)?;
+        if raw.len() > 512 {
+            return Err(UNAVAILABLE);
+        }
+        let wire: WireSecrets = serde_json::from_slice(&raw).map_err(|_| UNAVAILABLE)?;
+        let decode = |value: &str| -> Result<[u8; 32]> {
+            URL_SAFE_NO_PAD
+                .decode(value)
+                .map_err(|_| UNAVAILABLE)?
+                .try_into()
+                .map_err(|_| UNAVAILABLE)
+        };
+        let secrets = Self {
+            rfq: decode(&wire.rfq)?,
+            bank: decode(&wire.bank)?,
+            event: decode(&wire.event)?,
+        };
+        if secrets.rfq == secrets.bank
+            || secrets.rfq == secrets.event
+            || secrets.bank == secrets.event
+            || [secrets.rfq, secrets.bank, secrets.event]
+                .iter()
+                .any(|key| key.iter().all(|byte| *byte == 0))
+        {
+            return Err(UNAVAILABLE);
+        }
+        Ok(secrets)
     }
-    Ok(bytes)
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -165,6 +231,7 @@ struct Authority {
 struct App {
     socket: PathBuf,
     port: u16,
+    secrets: Secrets,
 }
 impl App {
     fn from_env() -> Result<Self> {
@@ -185,7 +252,12 @@ impl App {
         if port == 0 {
             return Err(UNAVAILABLE);
         }
-        Ok(Self { socket, port })
+        let secrets = Secrets::load(&socket)?;
+        Ok(Self {
+            socket,
+            port,
+            secrets,
+        })
     }
     fn connect(&self, login: &str) -> Result<Client> {
         if !id(login) || !login.starts_with("lab_") {
@@ -215,9 +287,6 @@ impl App {
     fn handle(&self, r: Request) -> Result<Response> {
         let ok = |status, body| Ok(Response { status, body });
         if r.operation == "health" {
-            for name in ["DDA_API_RFQ_KEY", "DDA_API_BANK_KEY", "DDA_API_EVENT_KEY"] {
-                key(name)?;
-            }
             let ready: bool = self
                 .connect("lab_api_resolver")?
                 .query_one("SELECT observability.api_ready()", &[])
@@ -251,7 +320,7 @@ impl App {
                 observed_at: w.observed_at,
                 status,
             };
-            let bank_key = key("DDA_API_BANK_KEY")?;
+            let bank_key = self.secrets.bank;
             verify_bank_observation(&bank_key, &o, &sig).map_err(|e| match e {
                 BankError::Signature => AUTH,
                 _ => INVALID,
@@ -337,7 +406,7 @@ impl App {
                     .map_err(db)?;
                 let (model, _) = verified_model(doc).map_err(|_| POLICY)?;
                 let curve = model.curve().map_err(|_| POLICY)?;
-                let sel = simulate(principal, i.target_asset, &curve)?;
+                let sel = simulate(principal, i.target_asset, &curve, &self.secrets.rfq)?;
                 let term = sel.client_terms();
                 let data:Value=source.query_one("SELECT institutional.issue_quote($1::text::uuid,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)",&[&s,&idem()?,&i.case_ref,&i.wallet_ref,&principal.asset().code(),&principal.units().to_string(),&i.target_asset.code(),&term.delivery.units().to_string(),&term.remuneration.units().to_string(),&term.total.units().to_string(),&i32::from(term.bps),&i64::from(term.policy_version),&i64::try_from(term.expires_at).map_err(|_|INVALID)?,&sel.audit_document()]).map_err(db)?.try_get(0).map_err(db)?;
                 ok(201, data)
@@ -426,7 +495,7 @@ impl App {
                     .try_get(0)
                     .map_err(db)?;
                 let derived = hmac::sign(
-                    &hmac::Key::new(hmac::HMAC_SHA256, &key("DDA_API_EVENT_KEY")?),
+                    &hmac::Key::new(hmac::HMAC_SHA256, &self.secrets.event),
                     auth.tenant.as_bytes(),
                 );
                 let tenant_key = hmac::Key::new(hmac::HMAC_SHA256, derived.as_ref());
@@ -446,7 +515,12 @@ impl App {
         }
     }
 }
-fn simulate(principal: Amount, target: Asset, curve: &AcceptanceCurve) -> Result<Selection> {
+fn simulate(
+    principal: Amount,
+    target: Asset,
+    curve: &AcceptanceCurve,
+    secret: &[u8; 32],
+) -> Result<Selection> {
     if !matches!(principal.asset(), Asset::Usd | Asset::Cop)
         || !matches!(
             target,
@@ -468,7 +542,7 @@ fn simulate(principal: Amount, target: Asset, curve: &AcceptanceCurve) -> Result
     let now = now()?;
     let mut sources = TrustedSyntheticSources::new();
     let mut offers = Vec::new();
-    let master = hmac::Key::new(hmac::HMAC_SHA256, &key("DDA_API_RFQ_KEY")?);
+    let master = hmac::Key::new(hmac::HMAC_SHA256, secret);
     for (index, provider) in [
         LabProvider::Hashflow,
         LabProvider::ZeroX,

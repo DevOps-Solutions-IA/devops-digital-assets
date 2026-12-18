@@ -1,0 +1,1 @@
+First advisory inventory attempt: pip freeze direct-file record required canonical metadata rather than splitting on ==. Corrected without changing package graph.

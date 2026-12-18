@@ -3,6 +3,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 test "$PWD" = /home/wundah/devops-digital-assets
 PG=/usr/lib/postgresql/18/bin
+TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+test -x "$TOOLS/python3"
+export PATH="$TOOLS:$PATH"
+umask 077
 LAB=$(mktemp -d "$PWD/target/pg-oidc-http.XXXXXX")
 chmod 700 "$LAB"; mkdir "$LAB/socket"
 cleanup(){ if test -n "${ISSUER_PID:-}"; then kill "$ISSUER_PID" 2>/dev/null || true; wait "$ISSUER_PID" 2>/dev/null || true; fi; if test -f "$LAB/data/postmaster.pid"; then "$PG/pg_ctl" -D "$LAB/data" -m fast -w stop; fi; }
@@ -20,7 +24,7 @@ export DDA_PASSWORD=$(openssl rand -hex 32)
 export DDA_SECOND=$(openssl rand -hex 32)
 export DDA_SECOND_PUBLIC=$(python3 -c 'import os,base64;from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey;from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat;print(base64.b64encode(Ed25519PrivateKey.from_private_bytes(bytes.fromhex(os.environ["DDA_SECOND"])).public_key().public_bytes(Encoding.DER,PublicFormat.SubjectPublicKeyInfo)).decode())')
 export DDA_PASSWORD_HASH=$(printf %s "$DDA_PASSWORD" | sha256sum | cut -d' ' -f1)
-env -u DDA_PASSWORD -u DDA_SECOND node labs/oidc/issuer.mjs > "$LAB/issuer.log" 2>&1 & ISSUER_PID=$!
+env -i PATH="$PATH" DDA_PIN="$DDA_PIN" DDA_PASSWORD_HASH="$DDA_PASSWORD_HASH" DDA_SECOND_PUBLIC="$DDA_SECOND_PUBLIC" node labs/oidc/issuer.mjs > "$LAB/issuer.log" 2>&1 & ISSUER_PID=$!
 for i in $(seq 1 40); do if curl --noproxy '*' --silent --fail --max-time 1 http://127.0.0.1:55486/.well-known/openid-configuration >/dev/null; then break; fi; kill -0 "$ISSUER_PID"; sleep .1; done
 export DDA_LAB_SOCKET="$LAB/socket"
 cargo test --locked --offline --test oidc_http_flow -- --ignored --nocapture

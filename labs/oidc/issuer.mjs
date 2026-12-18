@@ -25,35 +25,43 @@ const provider=new Provider(issuer,{
 
 const handler=provider.callback();
 const pending=new Map();
-const server=createServer(async(req,res)=>{
+const server=createServer({maxHeaderSize:8192,headersTimeout:3000,requestTimeout:6000,keepAliveTimeout:1500,connectionsCheckingInterval:500},async(req,res)=>{
  const deny=()=>{res.writeHead(403);res.end();};
- if(req.headers.host!=='127.0.0.1:55486') return deny();
+ if(req.headers.host!=='127.0.0.1:55486'||req.url.length>4096) return deny();
  if(!req.url.startsWith('/interaction/')) return handler(req,res);
  try {
   const {uid,prompt,params,session,grantId}=await provider.interactionDetails(req,res);
   if(req.url!=='/interaction/'+uid || params.client_id!=='dda-local-client') return deny();
   res.setHeader('Cache-Control','no-store');
   if(req.method==='GET'){
-   if(pending.size>=64)return deny();
+   for(const [id,entry] of pending)if(entry.until<=Date.now())pending.delete(id);
+   if(!pending.has(uid)&&pending.size>=64)return deny();
    const challenge=randomBytes(32).toString('hex');
    pending.set(uid,{challenge,until:Date.now()+60000});
    res.setHeader('Content-Type','application/json');
    return res.end(JSON.stringify({challenge,prompt:prompt.name}));
   }
-  if(req.method!=='POST'||req.headers.origin!==issuer)return deny();
-  let body='';
-  for await(const chunk of req){body+=chunk;if(body.length>2048)return deny();}
-  const form=new URLSearchParams(body);
+  if(req.method!=='POST'||req.headers.origin!==issuer||req.headers['content-type']!=='application/x-www-form-urlencoded')return deny();
+  const chunks=[];let size=0;
+  const deadline=setTimeout(()=>req.destroy(),5000);deadline.unref();
+  try {
+   for await(const chunk of req){size+=chunk.length;if(size>2048){req.destroy();return;}chunks.push(chunk);}
+  } finally {clearTimeout(deadline);}
+  const form=new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
+  const names=[...form.keys()];
+  if(new Set(names).size!==names.length||names.some(x=>!['challenge','password','proof'].includes(x)))return deny();
   const attempt=pending.get(uid);
   if(!attempt||attempt.until<Date.now()||attempt.challenge!==form.get('challenge'))return deny();
   pending.delete(uid);
   if(prompt.name==='login'){
+   if(!form.has('password'))return deny();
    const digest=createHash('sha256').update(form.get('password')||'').digest();
    if(!timingSafeEqual(digest,passwordDigest))return deny();
    const proof=form.get('proof');
    const amr=['pwd'];
    if(proof!==null){
-    if(!verify(null,Buffer.from('DDA_LAB_LOGIN_V1:'+attempt.challenge),second,Buffer.from(proof,'base64')))return deny();
+    const signature=Buffer.from(proof,'base64');
+    if(signature.length!==64||signature.toString('base64')!==proof||!verify(null,Buffer.from('DDA_LAB_LOGIN_V1:'+attempt.challenge),second,signature))return deny();
     amr.push('mfa','swk');
    }
    return await provider.interactionFinished(req,res,{login:{accountId:'synthetic-subject',amr}},{mergeWithLastSubmission:false});

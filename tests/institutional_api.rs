@@ -2,8 +2,9 @@ use digital_assets_lab::adapters::{
     login_attempt::{LoginAttempt, SessionBroker},
     oidc::PinnedIssuer,
 };
-use serde_json::Value;
 use std::{path::PathBuf, process::Command};
+#[path = "support/oidc_exchange.rs"]
+mod oidc_exchange;
 #[test]
 #[ignore = "isolated B16 PostgreSQL and OIDC/HTTP laboratory"]
 fn institutional_oidc_http() {
@@ -51,19 +52,7 @@ fn institutional_oidc_http() {
     let issuer = "http://127.0.0.1:55486";
     let a = LoginAttempt::new().unwrap();
     broker.begin(&a, "a", issuer).unwrap();
-    let out = Command::new("python3")
-        .env("DDA_MFA", "1")
-        .args([
-            "scripts/local_oidc_exchange.py",
-            a.state(),
-            a.nonce(),
-            a.verifier(),
-            &a.challenge().unwrap(),
-        ])
-        .output()
-        .unwrap();
-    assert!(out.status.success(), "local OIDC exchange failed");
-    let f: Value = serde_json::from_slice(&out.stdout).unwrap();
+    let f = oidc_exchange::exchange(&a, true);
     let s = |k: &str| f[k].as_str().unwrap();
     let pin = PinnedIssuer::new(issuer, "dda-local-client", s("kid"), s("n"), s("e")).unwrap();
     let session = broker.finish(&a, s("state"), s("token"), &pin).unwrap();

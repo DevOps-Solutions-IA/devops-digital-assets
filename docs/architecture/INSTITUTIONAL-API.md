@@ -15,6 +15,6 @@ El servicio de laboratorio está formado por un adaptador HTTP estándar Python 
 Desde raíz y con CARGO_HOME admitido:
 - cargo build --locked --offline --release
 - bash scripts/test_institutional_api.sh (19 migraciones, nuevo cluster local aislado, issuer Chromium/MFA y API mediante SDK, se detienen solo los procesos del propio laboratorio, se conserva el cluster)
-- python3 scripts/generate_institutional_contract.py; target/admission-f01-003/validator-venv/bin/openapi-spec-validator contracts/openapi-v1.json
+- python3 scripts/generate_institutional_contract.py; target/admission-f01-014/validator-venv/bin/openapi-spec-validator contracts/openapi-v1.json
 - sdk/institutional.py: generado determinísticamente; sin dependencias adicionales. El consumidor recibe sesión y clave de evento fuera de banda; no incluirlas en Git/log.
-La implementación es estrictamente local, sin SLA productivo, carga sostenida ni aceptación de despliegue. B17: ver docs/operations/B17-OBSERVABILITY.md. B18–B19 siguen pendientes (seguridad/resiliencia, recuperación y aceptación integral).
+La implementación es estrictamente local, sin SLA productivo, carga sostenida ni aceptación de despliegue. B17: ver docs/operations/B17-OBSERVABILITY.md. B18: ver docs/operations/B18-SECURITY-RESILIENCE.md (secretos sintéticos privados, recuperación y controles locales). B19 aceptación integral pendiente.

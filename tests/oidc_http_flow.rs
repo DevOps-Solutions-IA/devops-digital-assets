@@ -3,8 +3,9 @@ use digital_assets_lab::adapters::{
     oidc::PinnedIssuer,
     postgres_ledger::ScopedLedger,
 };
-use serde_json::Value;
-use std::{path::PathBuf, process::Command};
+use std::path::PathBuf;
+#[path = "support/oidc_exchange.rs"]
+mod oidc_exchange;
 #[test]
 #[ignore = "requires isolated real OIDC issuer and PostgreSQL"]
 fn code_exchange_to_persistent_session() {
@@ -14,22 +15,7 @@ fn code_exchange_to_persistent_session() {
         let a = LoginAttempt::new().unwrap();
         let issuer = "http://127.0.0.1:55486";
         broker.begin(&a, "a", issuer).unwrap();
-        let out = Command::new("python3")
-            .env("DDA_MFA", if elevated { "1" } else { "0" })
-            .args([
-                "scripts/local_oidc_exchange.py",
-                a.state(),
-                a.nonce(),
-                a.verifier(),
-                &a.challenge().unwrap(),
-            ])
-            .output()
-            .unwrap();
-        assert!(
-            out.status.success(),
-            "HTTP exchange failed (details suppressed)"
-        );
-        let f: Value = serde_json::from_slice(&out.stdout).unwrap();
+        let f = oidc_exchange::exchange(&a, elevated);
         let s = |k: &str| f[k].as_str().unwrap();
         let pinned =
             PinnedIssuer::new(issuer, "dda-local-client", s("kid"), s("n"), s("e")).unwrap();

@@ -59,12 +59,26 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.logged=False
         self.request.settimeout(3)
         super().setup()
+        # Absolute framing deadline, independent of per-read inactivity timeout.
+        self.framing_timer=threading.Timer(5,self.expire_framing)
+        self.framing_timer.daemon=True
+        self.framing_timer.start()
+    def expire_framing(self):
+        try:self.request.shutdown(socket.SHUT_RDWR)
+        except OSError:pass
+    def finish(self):
+        self.framing_timer.cancel()
+        try:super().finish()
+        finally:
+            if not self.logged:
+                TEL.event(self.operation,"http",self.trace,self.span,None,elapsed(self.started),"rejected")
     def log_message(self, *_):
         pass
     def handle_expect_100(self):
         self.reply(400, {"code":"INVALID_INPUT"})
         return False
     def reply(self, status, value):
+        self.framing_timer.cancel()
         self.close_connection = True
         if not self.logged:
             self.logged=True
@@ -121,6 +135,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if set(q)!={"after_id","limit"} or any(len(v)!=1 for v in q.values()) or not re.fullmatch("[0-9]{1,3}",q["limit"][0]):raise ValueError("cursor")
                 b={"after_id":q["after_id"][0],"limit":int(q["limit"][0])}
             elif sep:raise ValueError("query")
+            self.framing_timer.cancel()
             if op=="live":return self.reply(200,{"status":"alive","mode":"LAB_ONLY","real_funds":False})
             auth=self.single("Authorization")
             token=auth[7:] if auth and auth.startswith("Bearer ") else None
@@ -130,7 +145,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             started=time.monotonic_ns()
             outcome="error"
             try:
-                cmd=subprocess.run([str(WORKER)],input=json.dumps(req,allow_nan=False,separators=(",",":")).encode(),capture_output=True,timeout=12,check=True,env={**os.environ,"DDA_TELEMETRY":"1"})
+                cmd=subprocess.run([str(WORKER)],input=json.dumps(req,allow_nan=False,separators=(",",":")).encode(),capture_output=True,timeout=12,check=True,env={"DDA_API_SOCKET":os.environ["DDA_API_SOCKET"],"DDA_API_PGPORT":os.environ["DDA_API_PGPORT"],"DDA_TELEMETRY":"1"})
                 if not TEL.worker_records(cmd.stderr,op,self.trace,worker_span):raise OSError("worker telemetry")
                 response=json.loads(cmd.stdout)
                 status=response["status"]
@@ -162,7 +177,9 @@ class Server(http.server.ThreadingHTTPServer):
                 trace=trace_id()
                 TEL.event("saturated","http",trace,span_id(),None,0,"error",503)
                 body=b'{"code":"UNAVAILABLE","message":"Service unavailable","language":"en"}'
+                request.settimeout(.3)
                 request.sendall(b"HTTP/1.1 503 Service Unavailable\r\nX-Request-ID: "+trace.encode()+b"\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Length: "+str(len(body)).encode()+b"\r\n\r\n"+body)
+            except OSError:pass
             finally:self.shutdown_request(request)
             return
         try:super().process_request(request,address)

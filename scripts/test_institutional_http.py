@@ -50,7 +50,7 @@ assert sql("SELECT count(*) FROM orders.order_outbox")== "1"
 print("PASS real local OIDC MFA -> HTTP quote / concurrent idempotency / distinct approval / status / cross-tenant")
 # Signed durable event feed; wrong signature/key denied.
 event_feed=ap.orderEvents("0",10);events=event_feed["events"];assert len(events)==1
-master=base64.urlsafe_b64decode(os.environ["DDA_API_EVENT_KEY"]+"=")
+master=base64.urlsafe_b64decode(json.loads((Path(os.environ["DDA_API_SOCKET"]).parent/"api-secrets.json").read_text())["event"]+"=")
 k=hmac.new(master,b"a",hashlib.sha256).digest()
 event=verify_event(events[0],k);assert event["order_id"]==oid and event["type"]=="order.client_approved.v1"
 assert ap.orderEvents(event["event_id"],10)["events"]==[]
@@ -65,7 +65,7 @@ sql(f"SET SESSION AUTHORIZATION lab_bank_observer; SELECT settlement.bind_fundin
 epoch=int(time.time())
 webhook={"tenant":"a","reference":"api-bank-ref","event_id":"api-bank-event","sequence":1,"principal":req["principal"],"observed_at":epoch,"status":"PENDING"}
 wire={"schema":"DDA_SYNTHETIC_COBRE_V1","tenant":"a","reference":"api-bank-ref","event":"api-bank-event","sequence":1,"asset":"USD","minor_units":"100000000","observed_at":epoch,"status":"Pending"}
-bk=base64.urlsafe_b64decode(os.environ["DDA_API_BANK_KEY"]+"=")
+bk=base64.urlsafe_b64decode(json.loads((Path(os.environ["DDA_API_SOCKET"]).parent/"api-secrets.json").read_text())["bank"]+"=")
 tag=base64.urlsafe_b64encode(hmac.new(bk,json.dumps(wire,separators=(",",":")).encode(),hashlib.sha256).digest()).decode().rstrip("=")
 assert sign_bank_observation(webhook,bk)["signature"]==tag
 denied(401,lambda:Client().bankWebhook({**webhook,"signature":"A"*43}))
@@ -94,7 +94,7 @@ samples=[("get","/v1/live",200,live),("get","/v1/health",200,health),("post","/v
  ("post","/v1/quotes/{quote_id}/accept",200,accept),("post","/v1/quotes/{quote_id}/approve",201,approved),
  ("get","/v1/orders/{order_id}",200,order_response),("post","/v1/orders/{order_id}/cancel",200,cancel),
  ("get","/v1/order-events",200,event_feed),("post","/v1/webhooks/bank",200,bank_response),("post","/v1/quotes",401,localized)]
-subprocess.run(["target/admission-f01-003/validator-venv/bin/python","scripts/validate_institutional_responses.py"],input=json.dumps(samples),text=True,check=True)
+subprocess.run(["target/admission-f01-014/validator-venv/bin/python","scripts/validate_institutional_responses.py"],input=json.dumps(samples),text=True,check=True)
 # HTTP framing negatives use raw loopback only; no ambiguous duplicate request bodies.
 def framing(raw,expected):
     with socket.create_connection(("127.0.0.1",55492),timeout=3) as client:

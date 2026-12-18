@@ -1,0 +1,14 @@
+sbom-first 0
+integration-first 0
+clippy-first 0
+sbom-second 0
+oidc-final 0
+integration-final 0
+fmt-final 0
+clippy-final 0
+rust 0
+python 0
+openapi 0
+locks 0
+memory 0
+historical-restore 0
