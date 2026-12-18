@@ -61,10 +61,10 @@
       "last_build": "PASS",
       "name": "Backend Acceptance",
       "owner_ratification": "evidence/f01-016/owner-ratification.json",
-      "publication_receipt": "evidence/f01-015-publication/receipt.json",
-      "remaining": "B19 DOMAIN_LOCAL_PASS: technical candidate, complete regression, build, review and owner numerical ratification verified. Publish closure record D006; F01 global phase release, main and F02 remain blocked.",
+      "publication_receipt": "evidence/f01-016-publication/receipt.json",
+      "remaining": "B19 DOMAIN_LOCAL_PASS, explicit D007 owner ratification, publication D006 verified. All 19 domains complete. Global F01 phase release/main/F02 still blocked.",
       "review": "DOMAIN_LOCAL_PASS_B19_SEPARATE_AI_READ_ONLY_OWNER_RATIFIED",
-      "status": "BUILD_LOCAL_PASS_REVIEWED_OWNER_RATIFIED",
+      "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED_OWNER_RATIFIED",
       "step": 6
     },
     {
