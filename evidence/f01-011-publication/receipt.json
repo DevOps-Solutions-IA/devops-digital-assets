@@ -1,0 +1,22 @@
+{
+  "candidate": "c1c8b8e55923028337be8ac2ea3ce043108acdaa",
+  "funds": false,
+  "git_ls_remote": "PASS_MATCH",
+  "github_commit_url": "https://github.com/DevOps-Solutions-IA/devops-digital-assets/commit/22dea1af2baadc9bf3d5bb9af7a2c20b6f5050c1",
+  "github_connector_fetch": "PASS_MATCH",
+  "main_after": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+  "main_before": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+  "pre_post_projectctl_verify": "PASS",
+  "previous_remote": "74dbbe269fa693cd46a40b17bfc5146cd186114e",
+  "publication": "FAST_FORWARD_D006",
+  "published_checkpoint_commit": "22dea1af2baadc9bf3d5bb9af7a2c20b6f5050c1",
+  "remote_branch": "refs/heads/phase/f01-financial-backend",
+  "remote_ci": "NOT_CERTIFIED",
+  "sanitization": {
+    "findings": 7,
+    "history_scanner_exit": 1,
+    "unexplained": 0,
+    "verified_artifact_sha256_false_positives": 7
+  },
+  "time_utc": "2026-12-18T16:47:04.133459+00:00"
+}

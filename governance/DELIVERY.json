@@ -16,14 +16,16 @@
       "evidence": "evidence/f01-011",
       "last_build": "PASS",
       "name": "Financial Backend Closure",
-      "remaining": "No blocking B01-B15 local residual identified by separate reviewer. D006 publication verification required before step 03. F01 global gate and main remain blocked.",
+      "publication_receipt": "evidence/f01-011-publication/receipt.json",
+      "remaining": "No blocking B01-B15 local residual identified; step 02 closed at domain scope and publication verified. Global F01 gate and main remain blocked.",
       "review": "DOMAIN_LOCAL_PASS_B01_B15_SEPARATE_AI_READ_ONLY",
-      "status": "BUILD_LOCAL_PASS_REVIEWED",
+      "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED",
       "step": 2
     },
     {
       "name": "Institutional API",
-      "status": "BLOCKED",
+      "remaining": "Begin B16 only on continuation; preserve step 02 evidence.",
+      "status": "READY_NEXT_NOT_STARTED",
       "step": 3
     },
     {
