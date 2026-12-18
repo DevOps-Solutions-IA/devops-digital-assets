@@ -1,0 +1,27 @@
+{
+  "candidate_sha": "90a6025f36c3925411379207066fe1b5bfd82a57",
+  "critical_local_defects": 0,
+  "external_certification": false,
+  "findings": [
+    {
+      "original": "internal bootstrap could write an initially CLOSED state before verify_chain rejected it",
+      "resolution": "reject CLOSED bootstrap before write; added negative test; exact corrected successor re-reviewed PASS",
+      "severity": "minor"
+    }
+  ],
+  "limits": "separate AI technical review read-only, not independent external certification, no production SLA or off-host DR",
+  "previous_candidate": "ce842d534799afbc2f139bff045bf8c31517d39f",
+  "read_only": true,
+  "result": "F01_LOCAL_GATE_PASS",
+  "reviewer": "/root/revision_f01_gate",
+  "schema": 1,
+  "verified": [
+    "19/19 contracts",
+    "D007 and D008",
+    "local gate re-evaluated on exact candidate",
+    "47/47 governance tests; previous 46/46 preserved",
+    "25 journal events and 60 historical seals",
+    "exact release hashes, SBOM, preflight backup restore",
+    "ordinary record prohibition, stale writer rejection, F02–F04 and funds blocked"
+  ]
+}

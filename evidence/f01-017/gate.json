@@ -1,0 +1,20 @@
+{
+  "checked_backup_restore": true,
+  "checked_dependency_continuity": true,
+  "checked_evidence_manifest": true,
+  "checked_governance_regression": true,
+  "checked_release": true,
+  "contracts": 19,
+  "critical_local_defects": 0,
+  "f02": false,
+  "funds": false,
+  "journal_head": "7d058020c81b3066918ff3410346ac9d2d5782600401b736a066ea0f261556ea",
+  "limitations": "Laboratory only; two independent E2Es, short bounded load, no production SLA, remote CI, independent external certification or off-host DR.",
+  "main": false,
+  "owner_authorization_sha256": "48486c6b2ee1b80898ebbd81f3d00d5dca7e93c4658574e94d5f5194ac03e970",
+  "phase_release_scope": "F01_LOCAL_ONLY",
+  "ratification": "D007",
+  "result": "LOCAL_GATE_PASS",
+  "schema": 1,
+  "technical_candidate": "90a6025f36c3925411379207066fe1b5bfd82a57"
+}
