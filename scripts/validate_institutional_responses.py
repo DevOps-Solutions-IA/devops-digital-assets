@@ -7,4 +7,4 @@ spec=json.loads(Path("contracts/openapi-v1.json").read_text())
 for method,path,status,data in json.load(sys.stdin):
     schema=spec["paths"][path][method]["responses"][str(status)]["content"]["application/json"]["schema"]
     Draft202012Validator({"$ref":schema["$ref"],"components":spec["components"]}).validate(data)
-print("PASS HTTP response schema validation for all nine operations and localized error")
+print("PASS HTTP response schema validation for all ten operations and localized error")

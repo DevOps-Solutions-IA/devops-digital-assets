@@ -17,6 +17,7 @@ op=Client(os.environ["DDA_API_SESSION"],language="es")
 ap=Client("00000000-0000-0000-0000-000000000012")
 other=Client("00000000-0000-0000-0000-000000000013")
 no_mfa=Client("00000000-0000-0000-0000-000000000014")
+live=Client().live();assert live["status"]=="alive"
 health=Client().health();assert health["real_funds"] is False
 req={"principal":{"asset":"USD","minor_units":"100000000"},"target_asset":"USDT_TRON","case_ref":"order-case","wallet_ref":"lab-wallet"}
 localized=denied(401,lambda:Client(language="es").requestQuote(req,"missing"));assert localized["language"]=="es"
@@ -89,7 +90,7 @@ cancel=ap.cancelOrder(o2,{"reason":"CLIENT_REQUEST"});assert cancel["new"] is Tr
 assert ap.cancelOrder(o2,{"reason":"CLIENT_REQUEST"})["new"] is False
 order_response=ap.getOrder(o2);assert order_response["status"]=="CANCELLED"
 # Actual response schema, not mocked examples; the validator uses previously admitted dependencies.
-samples=[("get","/v1/health",200,health),("post","/v1/quotes",201,a),("get","/v1/quotes/{quote_id}",200,a),
+samples=[("get","/v1/live",200,live),("get","/v1/health",200,health),("post","/v1/quotes",201,a),("get","/v1/quotes/{quote_id}",200,a),
  ("post","/v1/quotes/{quote_id}/accept",200,accept),("post","/v1/quotes/{quote_id}/approve",201,approved),
  ("get","/v1/orders/{order_id}",200,order_response),("post","/v1/orders/{order_id}/cancel",200,cancel),
  ("get","/v1/order-events",200,event_feed),("post","/v1/webhooks/bank",200,bank_response),("post","/v1/quotes",401,localized)]

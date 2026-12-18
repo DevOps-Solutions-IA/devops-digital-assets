@@ -39,6 +39,8 @@ class Client:
         finally:conn.close()
     def health(self):
         return self._request('GET','/v1/health',None,None)
+    def live(self):
+        return self._request('GET','/v1/live',None,None)
     def requestQuote(self,body,key):
         return self._request('POST','/v1/quotes',body,key)
     def getQuote(self,quote_id):

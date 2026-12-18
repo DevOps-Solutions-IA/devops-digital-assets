@@ -1,0 +1,3 @@
+evidence/f01-013/rust.txt:157: new blank line at EOF.
+
+Second whitespace check: report lines 7 and 10 trailing blanks; removed only trailing spaces in new report. Raw original in target/f01-013-report-whitespace.txt.

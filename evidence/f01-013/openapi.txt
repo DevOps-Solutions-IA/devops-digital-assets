@@ -1,0 +1,1 @@
+contracts/openapi-v1.json: OK

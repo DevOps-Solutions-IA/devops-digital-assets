@@ -32,8 +32,8 @@ class ArchitectureTests(unittest.TestCase):
   self.assertEqual(set(schemas['QuoteRequest']['properties']['target_asset']['enum']),{'USDT_TRON','USDT_ETHEREUM','USDC_ETHEREUM'})
  def test_institutional_scopes(self):
   operations={op['operationId']:op for methods in self.api['paths'].values() for op in methods.values()}
-  self.assertEqual(set(operations),{'health','requestQuote','getQuote','acceptQuote','approveQuote','getOrder','cancelOrder','orderEvents','bankWebhook'})
-  for name in set(operations)-{'health','bankWebhook'}:
+  self.assertEqual(set(operations),{'health','live','requestQuote','getQuote','acceptQuote','approveQuote','getOrder','cancelOrder','orderEvents','bankWebhook'})
+  for name in set(operations)-{'health','live','bankWebhook'}:
    self.assertEqual(operations[name]['security'],[{'bearerAuth':[]}])
   for name in ('requestQuote','approveQuote'):
    self.assertIn({'name':'Idempotency-Key','in':'header','required':True,'schema':{'type':'string','pattern':'^[A-Za-z0-9_-]{1,128}$'}},operations[name]['parameters'])

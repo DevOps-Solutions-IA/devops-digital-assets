@@ -1,0 +1,635 @@
+waiting for server to start.... done
+server started
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+REVOKE
+COMMIT
+INSERT 0 6
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+DO
+CREATE ROLE
+SET
+DO
+RESET
+PASS: untrusted role cannot post
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 7
+SET
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+DO
+RESET
+SET
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+DO
+RESET
+UPDATE 1
+SET
+DO
+RESET
+UPDATE 1
+PASS: inactive membership fail closed
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 4
+SET
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+DO
+RESET
+SET
+DO
+RESET
+INSERT 0 1
+SET
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+DO
+RESET
+PASS: persistent compliance review slice
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 5
+SET
+DO
+RESET
+SET
+t
+RESET
+SET
+DO
+RESET
+SET
+7
+RESET
+SET
+DO
+RESET
+DO
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+SET
+RESET
+SET
+t
+RESET
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 3
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+DO
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+INSERT 0 5
+CREATE TRIGGER
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+COMMIT
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE VIEW
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+CREATE FUNCTION
+COMMIT
+BEGIN
+GRANT
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+SET
+DO
+RESET
+PASS resolver role cannot read raw sessions, quota or orders
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+GRANT
+ALTER TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+CREATE ROLE
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
+     Running tests/institutional_api.rs (target/debug/deps/institutional_api-e964f3751ee116df)
+
+running 1 test
+PASS versioned B15 model persisted for HTTP RFQ
+PASS HTTP response schema validation for all nine operations and localized error
+PASS RFQ uses persisted verified B15 model and complete route replay
+PASS real local OIDC MFA -> HTTP quote / concurrent idempotency / distinct approval / status / cross-tenant
+PASS signed scoped outbox event replay, verified client SDK, tamper and cross-tenant denial
+PASS actual authenticated bank webhook, tamper/replay and pending-funding cancellation denied
+PASS duplicate framing, chunked request, foreign host and oversized body rejected
+race-source wait observed, HTTP 403 quote rows 0
+race-reviewer wait observed, HTTP 403 quote rows 0
+PASS source/reviewer authorization during observed publication waits
+PASS immutable replay survives invalid later model; new RFQ fails closed
+PASS cancellation, authoritative session revocation, durable quota and local Spanish errors
+test institutional_oidc_http ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.45s
+
+PASS correlated real worker/DB spans, generated request ID, redacted logs
+PASS read-only aggregates, no financial raw data or cross-tenant consume
+PASS orders real lock failure persisted across restart; explicit local retry, no duplicate projection
+PASS ledger real lock failure persisted across restart; explicit local retry, no duplicate projection
+PASS real metrics and outage alert; immutable historical attempts
+{"alerts": ["HTTP_5XX_OBSERVED"], "gateway": {"active": 0, "counts": [{"count": 8, "operation": "acceptQuote", "outcome": "ok", "stage": "db_connect"}, {"count": 1, "operation": "acceptQuote", "outcome": "denied", "stage": "http"}, {"count": 3, "operation": "acceptQuote", "outcome": "ok", "stage": "http"}, {"count": 1, "operation": "acceptQuote", "outcome": "denied", "stage": "worker"}, {"count": 3, "operation": "acceptQuote", "outcome": "ok", "stage": "worker"}, {"count": 9, "operation": "approveQuote", "outcome": "ok", "stage": "db_connect"}, {"count": 2, "operation": "approveQuote", "outcome": "denied", "stage": "http"}, {"count": 3, "operation": "approveQuote", "outcome": "ok", "stage": "http"}, {"count": 2, "operation": "approveQuote", "outcome": "denied", "stage": "worker"}, {"count": 3, "operation": "approveQuote", "outcome": "ok", "stage": "worker"}, {"count": 1, "operation": "bankWebhook", "outcome": "denied", "stage": "http"}, {"count": 2, "operation": "bankWebhook", "outcome": "ok", "stage": "http"}, {"count": 2, "operation": "bankWebhook", "outcome": "rejected", "stage": "http"}, {"count": 1, "operation": "bankWebhook", "outcome": "denied", "stage": "worker"}, {"count": 2, "operation": "bankWebhook", "outcome": "ok", "stage": "worker"}, {"count": 2, "operation": "bankWebhook", "outcome": "rejected", "stage": "worker"}, {"count": 6, "operation": "cancelOrder", "outcome": "ok", "stage": "db_connect"}, {"count": 1, "operation": "cancelOrder", "outcome": "denied", "stage": "http"}, {"count": 2, "operation": "cancelOrder", "outcome": "ok", "stage": "http"}, {"count": 1, "operation": "cancelOrder", "outcome": "denied", "stage": "worker"}, {"count": 2, "operation": "cancelOrder", "outcome": "ok", "stage": "worker"}, {"count": 6, "operation": "getOrder", "outcome": "ok", "stage": "db_connect"}, {"count": 1, "operation": "getOrder", "outcome": "denied", "stage": "http"}, {"count": 2, "operation": "getOrder", "outcome": "ok", "stage": "http"}, {"count": 1, "operation": "getOrder", "outcome": "denied", "stage": "worker"}, {"count": 2, "operation": "getOrder", "outcome": "ok", "stage": "worker"}, {"count": 11, "operation": "getQuote", "outcome": "ok", "stage": "db_connect"}, {"count": 4, "operation": "getQuote", "outcome": "denied", "stage": "http"}, {"count": 3, "operation": "getQuote", "outcome": "ok", "stage": "http"}, {"count": 4, "operation": "getQuote", "outcome": "denied", "stage": "worker"}, {"count": 3, "operation": "getQuote", "outcome": "ok", "stage": "worker"}, {"count": 2, "operation": "health", "outcome": "error", "stage": "db_connect"}, {"count": 6, "operation": "health", "outcome": "ok", "stage": "db_connect"}, {"count": 2, "operation": "health", "outcome": "error", "stage": "http"}, {"count": 6, "operation": "health", "outcome": "ok", "stage": "http"}, {"count": 2, "operation": "health", "outcome": "error", "stage": "worker"}, {"count": 6, "operation": "health", "outcome": "ok", "stage": "worker"}, {"count": 5, "operation": "live", "outcome": "ok", "stage": "http"}, {"count": 8, "operation": "orderEvents", "outcome": "ok", "stage": "db_connect"}, {"count": 4, "operation": "orderEvents", "outcome": "ok", "stage": "http"}, {"count": 4, "operation": "orderEvents", "outcome": "ok", "stage": "worker"}, {"count": 19, "operation": "requestQuote", "outcome": "ok", "stage": "db_connect"}, {"count": 4, "operation": "requestQuote", "outcome": "denied", "stage": "http"}, {"count": 4, "operation": "requestQuote", "outcome": "ok", "stage": "http"}, {"count": 6, "operation": "requestQuote", "outcome": "rejected", "stage": "http"}, {"count": 4, "operation": "requestQuote", "outcome": "denied", "stage": "worker"}, {"count": 4, "operation": "requestQuote", "outcome": "ok", "stage": "worker"}, {"count": 4, "operation": "requestQuote", "outcome": "rejected", "stage": "worker"}, {"count": 3, "operation": "unclassified", "outcome": "rejected", "stage": "http"}], "durations": [{"bucket": "100", "operation": "acceptQuote", "stage": "db_connect", "value": 8}, {"bucket": "12000", "operation": "acceptQuote", "stage": "db_connect", "value": 8}, {"bucket": "20", "operation": "acceptQuote", "stage": "db_connect", "value": 8}, {"bucket": "2000", "operation": "acceptQuote", "stage": "db_connect", "value": 8}, {"bucket": "5", "operation": "acceptQuote", "stage": "db_connect", "value": 8}, {"bucket": "500", "operation": "acceptQuote", "stage": "db_connect", "value": 8}, {"bucket": "sum_ms", "operation": "acceptQuote", "stage": "db_connect", "value": 8}, {"bucket": "100", "operation": "acceptQuote", "stage": "http", "value": 4}, {"bucket": "12000", "operation": "acceptQuote", "stage": "http", "value": 4}, {"bucket": "20", "operation": "acceptQuote", "stage": "http", "value": 4}, {"bucket": "2000", "operation": "acceptQuote", "stage": "http", "value": 4}, {"bucket": "500", "operation": "acceptQuote", "stage": "http", "value": 4}, {"bucket": "sum_ms", "operation": "acceptQuote", "stage": "http", "value": 43}, {"bucket": "100", "operation": "acceptQuote", "stage": "worker", "value": 4}, {"bucket": "12000", "operation": "acceptQuote", "stage": "worker", "value": 4}, {"bucket": "20", "operation": "acceptQuote", "stage": "worker", "value": 4}, {"bucket": "2000", "operation": "acceptQuote", "stage": "worker", "value": 4}, {"bucket": "500", "operation": "acceptQuote", "stage": "worker", "value": 4}, {"bucket": "sum_ms", "operation": "acceptQuote", "stage": "worker", "value": 42}, {"bucket": "100", "operation": "approveQuote", "stage": "db_connect", "value": 9}, {"bucket": "12000", "operation": "approveQuote", "stage": "db_connect", "value": 9}, {"bucket": "20", "operation": "approveQuote", "stage": "db_connect", "value": 9}, {"bucket": "2000", "operation": "approveQuote", "stage": "db_connect", "value": 9}, {"bucket": "5", "operation": "approveQuote", "stage": "db_connect", "value": 9}, {"bucket": "500", "operation": "approveQuote", "stage": "db_connect", "value": 9}, {"bucket": "sum_ms", "operation": "approveQuote", "stage": "db_connect", "value": 9}, {"bucket": "100", "operation": "approveQuote", "stage": "http", "value": 5}, {"bucket": "12000", "operation": "approveQuote", "stage": "http", "value": 5}, {"bucket": "20", "operation": "approveQuote", "stage": "http", "value": 5}, {"bucket": "2000", "operation": "approveQuote", "stage": "http", "value": 5}, {"bucket": "500", "operation": "approveQuote", "stage": "http", "value": 5}, {"bucket": "sum_ms", "operation": "approveQuote", "stage": "http", "value": 48}, {"bucket": "100", "operation": "approveQuote", "stage": "worker", "value": 5}, {"bucket": "12000", "operation": "approveQuote", "stage": "worker", "value": 5}, {"bucket": "20", "operation": "approveQuote", "stage": "worker", "value": 5}, {"bucket": "2000", "operation": "approveQuote", "stage": "worker", "value": 5}, {"bucket": "5", "operation": "approveQuote", "stage": "worker", "value": 1}, {"bucket": "500", "operation": "approveQuote", "stage": "worker", "value": 5}, {"bucket": "sum_ms", "operation": "approveQuote", "stage": "worker", "value": 46}, {"bucket": "100", "operation": "bankWebhook", "stage": "http", "value": 5}, {"bucket": "12000", "operation": "bankWebhook", "stage": "http", "value": 5}, {"bucket": "20", "operation": "bankWebhook", "stage": "http", "value": 5}, {"bucket": "2000", "operation": "bankWebhook", "stage": "http", "value": 5}, {"bucket": "5", "operation": "bankWebhook", "stage": "http", "value": 4}, {"bucket": "500", "operation": "bankWebhook", "stage": "http", "value": 5}, {"bucket": "sum_ms", "operation": "bankWebhook", "stage": "http", "value": 23}, {"bucket": "100", "operation": "bankWebhook", "stage": "worker", "value": 5}, {"bucket": "12000", "operation": "bankWebhook", "stage": "worker", "value": 5}, {"bucket": "20", "operation": "bankWebhook", "stage": "worker", "value": 5}, {"bucket": "2000", "operation": "bankWebhook", "stage": "worker", "value": 5}, {"bucket": "5", "operation": "bankWebhook", "stage": "worker", "value": 4}, {"bucket": "500", "operation": "bankWebhook", "stage": "worker", "value": 5}, {"bucket": "sum_ms", "operation": "bankWebhook", "stage": "worker", "value": 22}, {"bucket": "100", "operation": "cancelOrder", "stage": "db_connect", "value": 6}, {"bucket": "12000", "operation": "cancelOrder", "stage": "db_connect", "value": 6}, {"bucket": "20", "operation": "cancelOrder", "stage": "db_connect", "value": 6}, {"bucket": "2000", "operation": "cancelOrder", "stage": "db_connect", "value": 6}, {"bucket": "5", "operation": "cancelOrder", "stage": "db_connect", "value": 6}, {"bucket": "500", "operation": "cancelOrder", "stage": "db_connect", "value": 6}, {"bucket": "sum_ms", "operation": "cancelOrder", "stage": "db_connect", "value": 6}, {"bucket": "100", "operation": "cancelOrder", "stage": "http", "value": 3}, {"bucket": "12000", "operation": "cancelOrder", "stage": "http", "value": 3}, {"bucket": "20", "operation": "cancelOrder", "stage": "http", "value": 3}, {"bucket": "2000", "operation": "cancelOrder", "stage": "http", "value": 3}, {"bucket": "500", "operation": "cancelOrder", "stage": "http", "value": 3}, {"bucket": "sum_ms", "operation": "cancelOrder", "stage": "http", "value": 30}, {"bucket": "100", "operation": "cancelOrder", "stage": "worker", "value": 3}, {"bucket": "12000", "operation": "cancelOrder", "stage": "worker", "value": 3}, {"bucket": "20", "operation": "cancelOrder", "stage": "worker", "value": 3}, {"bucket": "2000", "operation": "cancelOrder", "stage": "worker", "value": 3}, {"bucket": "500", "operation": "cancelOrder", "stage": "worker", "value": 3}, {"bucket": "sum_ms", "operation": "cancelOrder", "stage": "worker", "value": 30}, {"bucket": "100", "operation": "getOrder", "stage": "db_connect", "value": 6}, {"bucket": "12000", "operation": "getOrder", "stage": "db_connect", "value": 6}, {"bucket": "20", "operation": "getOrder", "stage": "db_connect", "value": 6}, {"bucket": "2000", "operation": "getOrder", "stage": "db_connect", "value": 6}, {"bucket": "5", "operation": "getOrder", "stage": "db_connect", "value": 6}, {"bucket": "500", "operation": "getOrder", "stage": "db_connect", "value": 6}, {"bucket": "sum_ms", "operation": "getOrder", "stage": "db_connect", "value": 6}, {"bucket": "100", "operation": "getOrder", "stage": "http", "value": 3}, {"bucket": "12000", "operation": "getOrder", "stage": "http", "value": 3}, {"bucket": "20", "operation": "getOrder", "stage": "http", "value": 3}, {"bucket": "2000", "operation": "getOrder", "stage": "http", "value": 3}, {"bucket": "500", "operation": "getOrder", "stage": "http", "value": 3}, {"bucket": "sum_ms", "operation": "getOrder", "stage": "http", "value": 31}, {"bucket": "100", "operation": "getOrder", "stage": "worker", "value": 3}, {"bucket": "12000", "operation": "getOrder", "stage": "worker", "value": 3}, {"bucket": "20", "operation": "getOrder", "stage": "worker", "value": 3}, {"bucket": "2000", "operation": "getOrder", "stage": "worker", "value": 3}, {"bucket": "500", "operation": "getOrder", "stage": "worker", "value": 3}, {"bucket": "sum_ms", "operation": "getOrder", "stage": "worker", "value": 30}, {"bucket": "100", "operation": "getQuote", "stage": "db_connect", "value": 11}, {"bucket": "12000", "operation": "getQuote", "stage": "db_connect", "value": 11}, {"bucket": "20", "operation": "getQuote", "stage": "db_connect", "value": 11}, {"bucket": "2000", "operation": "getQuote", "stage": "db_connect", "value": 11}, {"bucket": "5", "operation": "getQuote", "stage": "db_connect", "value": 11}, {"bucket": "500", "operation": "getQuote", "stage": "db_connect", "value": 11}, {"bucket": "sum_ms", "operation": "getQuote", "stage": "db_connect", "value": 13}, {"bucket": "100", "operation": "getQuote", "stage": "http", "value": 7}, {"bucket": "12000", "operation": "getQuote", "stage": "http", "value": 7}, {"bucket": "20", "operation": "getQuote", "stage": "http", "value": 7}, {"bucket": "2000", "operation": "getQuote", "stage": "http", "value": 7}, {"bucket": "5", "operation": "getQuote", "stage": "http", "value": 2}, {"bucket": "500", "operation": "getQuote", "stage": "http", "value": 7}, {"bucket": "sum_ms", "operation": "getQuote", "stage": "http", "value": 62}, {"bucket": "100", "operation": "getQuote", "stage": "worker", "value": 7}, {"bucket": "12000", "operation": "getQuote", "stage": "worker", "value": 7}, {"bucket": "20", "operation": "getQuote", "stage": "worker", "value": 7}, {"bucket": "2000", "operation": "getQuote", "stage": "worker", "value": 7}, {"bucket": "5", "operation": "getQuote", "stage": "worker", "value": 3}, {"bucket": "500", "operation": "getQuote", "stage": "worker", "value": 7}, {"bucket": "sum_ms", "operation": "getQuote", "stage": "worker", "value": 59}, {"bucket": "100", "operation": "health", "stage": "db_connect", "value": 8}, {"bucket": "12000", "operation": "health", "stage": "db_connect", "value": 8}, {"bucket": "20", "operation": "health", "stage": "db_connect", "value": 8}, {"bucket": "2000", "operation": "health", "stage": "db_connect", "value": 8}, {"bucket": "5", "operation": "health", "stage": "db_connect", "value": 8}, {"bucket": "500", "operation": "health", "stage": "db_connect", "value": 8}, {"bucket": "sum_ms", "operation": "health", "stage": "db_connect", "value": 16}, {"bucket": "100", "operation": "health", "stage": "http", "value": 8}, {"bucket": "12000", "operation": "health", "stage": "http", "value": 8}, {"bucket": "20", "operation": "health", "stage": "http", "value": 8}, {"bucket": "2000", "operation": "health", "stage": "http", "value": 8}, {"bucket": "5", "operation": "health", "stage": "http", "value": 5}, {"bucket": "500", "operation": "health", "stage": "http", "value": 8}, {"bucket": "sum_ms", "operation": "health", "stage": "http", "value": 37}, {"bucket": "100", "operation": "health", "stage": "worker", "value": 8}, {"bucket": "12000", "operation": "health", "stage": "worker", "value": 8}, {"bucket": "20", "operation": "health", "stage": "worker", "value": 8}, {"bucket": "2000", "operation": "health", "stage": "worker", "value": 8}, {"bucket": "5", "operation": "health", "stage": "worker", "value": 5}, {"bucket": "500", "operation": "health", "stage": "worker", "value": 8}, {"bucket": "sum_ms", "operation": "health", "stage": "worker", "value": 36}, {"bucket": "100", "operation": "live", "stage": "http", "value": 5}, {"bucket": "12000", "operation": "live", "stage": "http", "value": 5}, {"bucket": "20", "operation": "live", "stage": "http", "value": 5}, {"bucket": "2000", "operation": "live", "stage": "http", "value": 5}, {"bucket": "5", "operation": "live", "stage": "http", "value": 5}, {"bucket": "500", "operation": "live", "stage": "http", "value": 5}, {"bucket": "sum_ms", "operation": "live", "stage": "http", "value": 0}, {"bucket": "100", "operation": "orderEvents", "stage": "db_connect", "value": 8}, {"bucket": "12000", "operation": "orderEvents", "stage": "db_connect", "value": 8}, {"bucket": "20", "operation": "orderEvents", "stage": "db_connect", "value": 8}, {"bucket": "2000", "operation": "orderEvents", "stage": "db_connect", "value": 8}, {"bucket": "5", "operation": "orderEvents", "stage": "db_connect", "value": 8}, {"bucket": "500", "operation": "orderEvents", "stage": "db_connect", "value": 8}, {"bucket": "sum_ms", "operation": "orderEvents", "stage": "db_connect", "value": 8}, {"bucket": "100", "operation": "orderEvents", "stage": "http", "value": 4}, {"bucket": "12000", "operation": "orderEvents", "stage": "http", "value": 4}, {"bucket": "20", "operation": "orderEvents", "stage": "http", "value": 4}, {"bucket": "2000", "operation": "orderEvents", "stage": "http", "value": 4}, {"bucket": "500", "operation": "orderEvents", "stage": "http", "value": 4}, {"bucket": "sum_ms", "operation": "orderEvents", "stage": "http", "value": 38}, {"bucket": "100", "operation": "orderEvents", "stage": "worker", "value": 4}, {"bucket": "12000", "operation": "orderEvents", "stage": "worker", "value": 4}, {"bucket": "20", "operation": "orderEvents", "stage": "worker", "value": 4}, {"bucket": "2000", "operation": "orderEvents", "stage": "worker", "value": 4}, {"bucket": "500", "operation": "orderEvents", "stage": "worker", "value": 4}, {"bucket": "sum_ms", "operation": "orderEvents", "stage": "worker", "value": 37}, {"bucket": "100", "operation": "requestQuote", "stage": "db_connect", "value": 19}, {"bucket": "12000", "operation": "requestQuote", "stage": "db_connect", "value": 19}, {"bucket": "20", "operation": "requestQuote", "stage": "db_connect", "value": 19}, {"bucket": "2000", "operation": "requestQuote", "stage": "db_connect", "value": 19}, {"bucket": "5", "operation": "requestQuote", "stage": "db_connect", "value": 19}, {"bucket": "500", "operation": "requestQuote", "stage": "db_connect", "value": 19}, {"bucket": "sum_ms", "operation": "requestQuote", "stage": "db_connect", "value": 19}, {"bucket": "100", "operation": "requestQuote", "stage": "http", "value": 14}, {"bucket": "12000", "operation": "requestQuote", "stage": "http", "value": 14}, {"bucket": "20", "operation": "requestQuote", "stage": "http", "value": 12}, {"bucket": "2000", "operation": "requestQuote", "stage": "http", "value": 14}, {"bucket": "5", "operation": "requestQuote", "stage": "http", "value": 3}, {"bucket": "500", "operation": "requestQuote", "stage": "http", "value": 14}, {"bucket": "sum_ms", "operation": "requestQuote", "stage": "http", "value": 168}, {"bucket": "100", "operation": "requestQuote", "stage": "worker", "value": 12}, {"bucket": "12000", "operation": "requestQuote", "stage": "worker", "value": 12}, {"bucket": "20", "operation": "requestQuote", "stage": "worker", "value": 10}, {"bucket": "2000", "operation": "requestQuote", "stage": "worker", "value": 12}, {"bucket": "5", "operation": "requestQuote", "stage": "worker", "value": 1}, {"bucket": "500", "operation": "requestQuote", "stage": "worker", "value": 12}, {"bucket": "sum_ms", "operation": "requestQuote", "stage": "worker", "value": 165}, {"bucket": "100", "operation": "unclassified", "stage": "http", "value": 3}, {"bucket": "12000", "operation": "unclassified", "stage": "http", "value": 3}, {"bucket": "20", "operation": "unclassified", "stage": "http", "value": 3}, {"bucket": "2000", "operation": "unclassified", "stage": "http", "value": 3}, {"bucket": "5", "operation": "unclassified", "stage": "http", "value": 3}, {"bucket": "500", "operation": "unclassified", "stage": "http", "value": 3}, {"bucket": "sum_ms", "operation": "unclassified", "stage": "http", "value": 0}], "heartbeat": 1797615073.338942, "mode": "LAB_ONLY", "schema": 1, "started": 1797615055.8307528}, "mode": "LAB_ONLY", "queues": {"ledger": {"failed_attempts": 1, "failed_pending": 0, "oldest_seconds": 18, "pending": 3, "projected_attempts": 1}, "orders": {"failed_attempts": 1, "failed_pending": 0, "oldest_seconds": 15, "pending": 1, "projected_attempts": 1}}}
+Preserved complete isolated B17 laboratory: /home/wundah/devops-digital-assets/target/pg-institutional-api.J0Nfkf
+waiting for server to shut down.... done
+server stopped

@@ -10,11 +10,12 @@ trap cleanup EXIT
 "$PG/initdb" -D "$LAB/data" --auth-local=peer --auth-host=reject --no-locale --encoding=UTF8 > "$LAB/initdb.log" 2>&1
 u=$(id -un); [[ "$u" =~ ^[a-zA-Z0-9_-]+$ ]]
 printf 'local all all peer map=dda_lab\nhost all all 0.0.0.0/0 reject\nhost all all ::0/0 reject\n' > "$LAB/data/pg_hba.conf"
-for role in "$u" lab_oidc_broker lab_api_resolver lab_bank_statement lab_provider_statement lab_fin_a lab_fin_b lab_source_a lab_quote_source lab_client_op lab_client_approver lab_client_other lab_review_a lab_wallet_verifier lab_bank_observer lab_settler lab_audit_a; do printf 'dda_lab %s %s\n' "$u" "$role"; done > "$LAB/data/pg_ident.conf"
+for role in "$u" lab_observer lab_oidc_broker lab_api_resolver lab_bank_statement lab_provider_statement lab_fin_a lab_fin_b lab_source_a lab_quote_source lab_client_op lab_client_approver lab_client_other lab_review_a lab_wallet_verifier lab_bank_observer lab_settler lab_audit_a; do printf 'dda_lab %s %s\n' "$u" "$role"; done > "$LAB/data/pg_ident.conf"
 "$PG/pg_ctl" -D "$LAB/data" -l "$LAB/postgres.log" -o "-k $LAB/socket -h '' -p 55493" -w start
 export PGHOST="$LAB/socket" PGPORT=55493 PGDATABASE=postgres DDA_LAB_SOCKET="$LAB/socket" DDA_LAB_ADMIN="$u"
-for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/migrations/0002_restricted_ledger.sql database/tests/restricted_ledger.sql database/migrations/0003_compliance_review.sql database/tests/compliance_review.sql database/migrations/0004_oidc_session_binding.sql database/migrations/0005_compliance_intent.sql database/tests/compliance_intent.sql database/migrations/0006_order_approval.sql database/tests/order_approval_fixture.sql database/migrations/0007_lab_funding_settlement.sql database/tests/settlement_fixture.sql database/migrations/0008_lab_lifecycle.sql database/migrations/0009_lab_policy_registry.sql database/migrations/0010_financial_audit.sql database/migrations/0011_financial_replay_documents.sql database/migrations/0012_local_controls.sql database/migrations/0013_statements.sql database/tests/statement_fixture.sql database/migrations/0014_statement_review.sql database/migrations/0015_refresh_authority.sql database/migrations/0016_login_wait.sql database/migrations/0017_adverse_statement.sql database/migrations/0018_institutional_api.sql database/tests/institutional_fixture.sql; do "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f "$f"; done
+for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/migrations/0002_restricted_ledger.sql database/tests/restricted_ledger.sql database/migrations/0003_compliance_review.sql database/tests/compliance_review.sql database/migrations/0004_oidc_session_binding.sql database/migrations/0005_compliance_intent.sql database/tests/compliance_intent.sql database/migrations/0006_order_approval.sql database/tests/order_approval_fixture.sql database/migrations/0007_lab_funding_settlement.sql database/tests/settlement_fixture.sql database/migrations/0008_lab_lifecycle.sql database/migrations/0009_lab_policy_registry.sql database/migrations/0010_financial_audit.sql database/migrations/0011_financial_replay_documents.sql database/migrations/0012_local_controls.sql database/migrations/0013_statements.sql database/tests/statement_fixture.sql database/migrations/0014_statement_review.sql database/migrations/0015_refresh_authority.sql database/migrations/0016_login_wait.sql database/migrations/0017_adverse_statement.sql database/migrations/0018_institutional_api.sql database/tests/institutional_fixture.sql database/migrations/0019_observability.sql; do "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f "$f"; done
 
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
 export DDA_API_SOCKET="$LAB/socket" DDA_API_PGPORT=55493 DDA_API_PORT=55492
 export DDA_API_RFQ_KEY=$(openssl rand 32 | base64 -w0 | tr '+/' '-_' | tr -d '=')
 export DDA_API_BANK_KEY=$(openssl rand 32 | base64 -w0 | tr '+/' '-_' | tr -d '=')
@@ -31,4 +32,5 @@ for i in $(seq 1 40); do
  kill -0 "$ISSUER_PID" "$API_PID"; sleep .1
 done
 cargo test --locked --offline --test institutional_api -- --ignored --nocapture
-echo "Preserved complete isolated B16 laboratory: $LAB"
+python3 scripts/test_observability.py
+echo "Preserved complete isolated B17 laboratory: $LAB"

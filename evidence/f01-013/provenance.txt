@@ -1,0 +1,14 @@
+Rust toolchain:
+rustc 1.92.0 (ded5c06cf 2025-12-08)
+cargo 1.92.0 (344c4567c 2025-10-21)
+PostgreSQL:
+postgres (PostgreSQL) 18.4 (Debian 18.4-1)
+Dependency locks unchanged relative to baseline:
+Rust package count:
+103
+OIDC lock package count (excluding root):
+40
+Release:
+target/release/institutional_api: OK
+target/release/libdigital_assets_lab.rlib: OK
+103 lock entries = root project plus 102 previously admitted Rust packages. 40 OIDC dependencies remain unchanged. No new dependency admitted.

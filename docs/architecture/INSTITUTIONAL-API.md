@@ -1,7 +1,7 @@
 # B16 — Institutional API local
 El servicio de laboratorio está formado por un adaptador HTTP estándar Python loopback y un trabajador de aplicación Rust compilado. Se reutiliza PostgreSQL 18 con socket Unix aislado y el emisor OIDC local admitido. No hay listener público, TLS productivo, credenciales reales ni transferencias. La capa HTTP no calcula dinero ni decide permisos. El broker OIDC existente verifica código/PKCE, firma, nonce y MFA, y emite UUID de sesión PostgreSQL; la API recibe ese UUID como Bearer opaco. No acepta ID token JWT directo ni tenant/role en el cuerpo. En la prueba E2E el broker entrega la sesión al SDK sin imprimirla; la integración de login/callback público y TypeScript de cliente pertenece a la fase posterior. La API no genera tokens de usuario por sí misma.
 ## Operaciones y alcance
-- GET /v1/health: readiness local mínima (consulta PG); observabilidad completa B17.
+- GET /v1/health: readiness local con esquema PostgreSQL y configuración sintética; GET /v1/live: proceso HTTP independiente de PG. X-Request-ID correlaciona trazas B17.
 - POST /v1/quotes: operador con MFA y clave idempotente; verificación de screening y wallet, precio exacto, modelo persistido/refit B15, cinco ofertas sintéticas, RFQ completo e inmutable. Conflicto de misma clave con parámetros distintos: 409. Replay histórico devuelve original, incluso si la última versión de modelo falla; no autoriza aceptación de quote vencido. Quote id es identificador público adicional en versión 0.3.0.
 - GET /v1/quotes/{quote_id}: operador/aprobador; sin costos internos.
 - POST /v1/quotes/{quote_id}/accept: operador MFA, digest exacto, sin cambios monetarios.
@@ -14,7 +14,7 @@ El servicio de laboratorio está formado por un adaptador HTTP estándar Python 
 ## Ejecución verificable
 Desde raíz y con CARGO_HOME admitido:
 - cargo build --locked --offline --release
-- bash scripts/test_institutional_api.sh (18 migraciones, nuevo cluster local aislado, issuer Chromium/MFA y API mediante SDK, se detienen solo los procesos del propio laboratorio, se conserva el cluster)
+- bash scripts/test_institutional_api.sh (19 migraciones, nuevo cluster local aislado, issuer Chromium/MFA y API mediante SDK, se detienen solo los procesos del propio laboratorio, se conserva el cluster)
 - python3 scripts/generate_institutional_contract.py; target/admission-f01-003/validator-venv/bin/openapi-spec-validator contracts/openapi-v1.json
 - sdk/institutional.py: generado determinísticamente; sin dependencias adicionales. El consumidor recibe sesión y clave de evento fuera de banda; no incluirlas en Git/log.
-La implementación es estrictamente local, sin SLA productivo, carga sostenida ni aceptación de despliegue. B17–B19 siguen pendientes (observabilidad completa, seguridad/resiliencia, recuperación y aceptación integral).
+La implementación es estrictamente local, sin SLA productivo, carga sostenida ni aceptación de despliegue. B17: ver docs/operations/B17-OBSERVABILITY.md. B18–B19 siguen pendientes (seguridad/resiliencia, recuperación y aceptación integral).

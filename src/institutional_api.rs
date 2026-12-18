@@ -23,7 +23,7 @@ use std::{
     env,
     io::{self, Read},
     path::{Path, PathBuf},
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
 #[derive(Clone, Copy, Debug)]
@@ -42,6 +42,14 @@ fn db(e: postgres::Error) -> Fault {
         Some("P4290") => Fault(429, "RATE_LIMIT"),
         Some("23514" | "23503" | "22023" | "22P02") => POLICY,
         _ => UNAVAILABLE,
+    }
+}
+fn trace_connection(start: Instant, ok: bool) {
+    if env::var("DDA_TELEMETRY").as_deref() == Ok("1") {
+        eprintln!(
+            "{}",
+            json!({"stage":"db_connect","duration_ms":start.elapsed().as_millis().min(120000),"outcome":if ok {"ok"} else {"error"}})
+        );
     }
 }
 fn now() -> Result<u64> {
@@ -190,7 +198,10 @@ impl App {
             .dbname("postgres")
             .connect_timeout(Duration::from_secs(3))
             .options("-c statement_timeout=5000 -c lock_timeout=3000");
-        c.connect(NoTls).map_err(db)
+        let start = Instant::now();
+        let result = c.connect(NoTls).map_err(db);
+        trace_connection(start, result.is_ok());
+        result
     }
     fn authority(&self, s: &str) -> Result<Authority> {
         let v: Value = self
@@ -204,9 +215,18 @@ impl App {
     fn handle(&self, r: Request) -> Result<Response> {
         let ok = |status, body| Ok(Response { status, body });
         if r.operation == "health" {
-            self.connect("lab_api_resolver")?
-                .simple_query("SELECT 1")
+            for name in ["DDA_API_RFQ_KEY", "DDA_API_BANK_KEY", "DDA_API_EVENT_KEY"] {
+                key(name)?;
+            }
+            let ready: bool = self
+                .connect("lab_api_resolver")?
+                .query_one("SELECT observability.api_ready()", &[])
+                .map_err(db)?
+                .try_get(0)
                 .map_err(db)?;
+            if !ready {
+                return Err(UNAVAILABLE);
+            }
             return ok(
                 200,
                 json!({"status":"ready","mode":"LAB_ONLY","real_funds":false}),
@@ -236,17 +256,20 @@ impl App {
                 BankError::Signature => AUTH,
                 _ => INVALID,
             })?;
-            let recorded = BankStore::connect_local(&self.socket, self.port, &bank_key)
-                .map_err(|_| UNAVAILABLE)?
-                .record(&o, &sig)
-                .map_err(|e| match e {
-                    BankError::Invalid => POLICY,
-                    BankError::Signature => AUTH,
-                    BankError::Database => UNAVAILABLE,
-                    BankError::Denied => DENIED,
-                    BankError::Conflict => Fault(409, "CONFLICT"),
-                    BankError::Constraint => POLICY,
-                })?;
+            let started = Instant::now();
+            let bank = BankStore::connect_local(&self.socket, self.port, &bank_key);
+            trace_connection(started, bank.is_ok());
+            let recorded =
+                bank.map_err(|_| UNAVAILABLE)?
+                    .record(&o, &sig)
+                    .map_err(|e| match e {
+                        BankError::Invalid => POLICY,
+                        BankError::Signature => AUTH,
+                        BankError::Database => UNAVAILABLE,
+                        BankError::Denied => DENIED,
+                        BankError::Conflict => Fault(409, "CONFLICT"),
+                        BankError::Constraint => POLICY,
+                    })?;
             return ok(200, json!({"recorded":recorded,"mode":"LAB_ONLY"}));
         }
         let s = token(&r.token)?;
