@@ -224,15 +224,37 @@ fn durable_funding_proof_unknown_final_reorg() {
             "23514"
         );
     }
+    use std::{
+        io::{BufRead, BufReader, Write},
+        process::{Command, Stdio},
+    };
+    let mut chain = Command::new("python3")
+        .arg("scripts/chain_lab.py")
+        .arg(&hash)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut lines = BufReader::new(chain.stdout.take().unwrap()).lines();
+    let receipt: serde_json::Value = serde_json::from_str(&lines.next().unwrap().unwrap()).unwrap();
+    let block = receipt["block"].as_str().unwrap();
+    let gas = receipt["gas"].as_i64().unwrap();
+    let height = receipt["height"].as_i64().unwrap();
+    let tip = receipt["tip"].as_i64().unwrap();
+    let live_lab = "SELECT settlement.finalize_lab('attempt-a','prov-2',2,'USDT_TRON','1000000000000','lab-wallet',$1,$2,$3,$4)";
     for fresh in [true, false] {
         assert_eq!(
-            sim.query_one(finalize, &[&12i64, &100i64])
+            sim.query_one(live_lab, &[&block, &height, &tip, &gas])
                 .unwrap()
                 .get::<_, bool>(0),
             fresh
         );
     }
-    assert!(sim.query_one(finalize, &[&12i64, &101i64]).is_err());
+    assert!(
+        sim.query_one(live_lab, &[&block, &height, &tip, &(gas + 1)])
+            .is_err()
+    );
+    println!("PASS Anvil zero-value commitment {receipt}");
     let mut statement = conn(&p, "lab_bank_statement");
     let mut provider = conn(&p, "lab_provider_statement");
     let bank_line = "SELECT settlement.attest_line('bank-a','USD','100000000','FIAT',$1)";
@@ -262,24 +284,49 @@ fn durable_funding_proof_unknown_final_reorg() {
             .code(),
         "23514"
     );
-    {
-        let mut mismatch = provider.transaction().unwrap();
-        mismatch
-            .query_one(
-                "SELECT settlement.attest_line('attempt-a','USDT_TRON','1','lab-wallet','FINAL')",
-                &[],
-            )
-            .unwrap();
-        mismatch.rollback().unwrap();
-    }
-    provider.query_one(provider_line, &[&"FINAL"]).unwrap();
+    let mut reviewer = conn(&p, "lab_review_a");
+    let wrong = "SELECT settlement.attest_line('attempt-a','USDT_TRON','1','lab-wallet','FINAL')";
+    provider.query_one(wrong, &[]).unwrap();
+    assert!(provider.query_one(provider_line, &[&"FINAL"]).is_err());
+    let correction =
+        "SELECT settlement.correct_line('attempt-a','FINAL','USDT_TRON',$1,'lab-wallet')";
+    assert!(provider.query_one(correction, &[&"2"]).is_err());
     assert!(
-        provider
-            .query_one(
-                "SELECT settlement.attest_line('attempt-a','USDT_TRON','1','lab-wallet','FINAL')",
-                &[]
-            )
+        statement
+            .query_one(correction, &[&"1000000000000"])
             .is_err()
+    );
+    for fresh in [true, false] {
+        assert_eq!(
+            provider
+                .query_one(correction, &[&"1000000000000"])
+                .unwrap()
+                .get::<_, bool>(0),
+            fresh
+        );
+    }
+    assert_eq!(
+        fin.query_one(reconcile, &[&FIN, &order])
+            .unwrap_err()
+            .code()
+            .unwrap()
+            .code(),
+        "23514"
+    );
+    let admit = "SELECT settlement.review_line('00000000-0000-0000-0000-000000000008',$1,'PROVIDER','FINAL')";
+    assert!(fin.query_one(admit, &[&order]).is_err());
+    for fresh in [true, false] {
+        assert_eq!(
+            reviewer
+                .query_one(admit, &[&order])
+                .unwrap()
+                .get::<_, bool>(0),
+            fresh
+        );
+    }
+    assert!(admin.query_one("SELECT units=1 FROM settlement.statement_line WHERE order_id=$1 AND status='FINAL'",&[&order]).unwrap().get::<_,bool>(0));
+    println!(
+        "PASS append-only correction retains mismatch, requires source and scoped compliance admission"
     );
     println!(
         "PASS separate bank and provider statement roles, missing feed denied, replay and conflict checked"
@@ -335,12 +382,35 @@ fn durable_funding_proof_unknown_final_reorg() {
     assert!(admin.query_one("SELECT count(*)=1 FROM ledger.posting WHERE journal_id=$1 AND account_id='fee_revenue' AND units=2100000 AND asset='USD' AND side='C'",&[&jid]).unwrap().get::<_,bool>(0));
     assert!(admin.query_one("SELECT count(*)=1 FROM ledger.posting WHERE journal_id=$1 AND account_id='client_external' AND units=100000000 AND asset='USD'",&[&jid]).unwrap().get::<_,bool>(0));
     assert!(admin.query_one("SELECT count(*)=1 FROM settlement.reconciliation WHERE order_id=$1 AND journal_id=$2",&[&order,&jid]).unwrap().get::<_,bool>(0));
+    writeln!(chain.stdin.take().unwrap(), "reorg").unwrap();
+    assert_eq!(lines.next().unwrap().unwrap(), "REMOVED");
+    assert!(chain.wait().unwrap().success());
+    println!("PASS local chain replacement removed original receipt after reconciliation");
     sim.query_one(
         observe,
         &[&"prov-3", &3i64, &"REORG", &"USDT_TRON", &"1000000000000"],
     )
     .unwrap();
     assert!(fin.query_one(reconcile, &[&FIN, &order]).is_err());
+    let hold = "SELECT settlement.hold_single_leg('00000000-0000-0000-0000-000000000008',$1)";
+    for fresh in [true, false] {
+        assert_eq!(
+            reviewer
+                .query_one(hold, &[&order])
+                .unwrap()
+                .get::<_, bool>(0),
+            fresh
+        );
+    }
+    assert!(
+        reviewer
+            .query_one(
+                "SELECT settlement.review_compensation('00000000-0000-0000-0000-000000000008',$1)",
+                &[&order]
+            )
+            .is_err()
+    );
+    println!("PASS one-sided loss held for review, unilateral compensation denied");
     provider.query_one(provider_line, &[&"REORG"]).unwrap();
     statement.query_one(bank_line, &[&"REVERSED"]).unwrap();
     o.sequence = 3;

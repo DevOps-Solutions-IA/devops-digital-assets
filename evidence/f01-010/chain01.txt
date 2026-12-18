@@ -1,0 +1,1 @@
+{"block": "6f52b25df129caccf39d5b5d9f50daab683b86edbd1ea7dd19bdcd9cdebdb2a8", "gas": 22280, "height": 1, "tip": 3, "tx": "0xaf4aa62fb6f36bc3e7ab9c06ba1b2fab514ef2edd8844a4210c11c89e7562af4", "removed": true}

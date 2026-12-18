@@ -16,6 +16,8 @@ def sign(changes=None,signer=key,kid="local-test-key",alg="RS256"):
  return msg.decode()+"."+b64(signer.sign(msg,padding.PKCS1v15(),hashes.SHA256()))
 pub=key.public_key().public_numbers()
 fixture={"issuer":issuer,"audience":aud,"nonce":nonce,"now":now,"n":int_b64(pub.n),"e":int_b64(pub.e),"valid":sign(),"wrong_signature":sign(signer=other),"wrong_issuer":sign({"iss":"https://other.invalid"}),"wrong_audience":sign({"aud":"other"}),"wrong_nonce":sign({"nonce":"different-nonce-1234"}),"wrong_kid":sign(kid="untrusted"),"expired":sign({"exp":now-1}),"future_nbf":sign({"nbf":now+60}),"wrong_azp":sign({"azp":"other"}),"wrong_algorithm":sign(alg="HS256"),"future_iat":sign({"iat":now+20}),"no_mfa":sign({"amr":["pwd"]}),"stale_mfa":sign({"auth_time":now-1000})}
+rotated=other.public_key().public_numbers()
+fixture.update(next_n=int_b64(rotated.n),next_e=int_b64(rotated.e),next_token=sign(signer=other,kid='next'),forged_next=sign(kid='next'))
 with tempfile.TemporaryDirectory(prefix="oidc-signatures-",dir="target") as tmp:
  p=pathlib.Path(tmp)/"fixture.json";p.write_text(json.dumps(fixture));p.chmod(0o600)
  subprocess.run(["cargo","test","--locked","--offline","--test","oidc_signature","--","--ignored","--nocapture"],env={**os.environ,"DDA_OIDC_FIXTURE":str(p.resolve())},check=True)

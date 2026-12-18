@@ -56,7 +56,12 @@ def main():
         wrong=authorization(state,nonce,challenge)
         r=exchange(s,wrong,'x'*43)
         assert r.status_code==400 and r.json()['error']=='invalid_grant'
-        good=authorization(state,nonce,challenge)
+        if os.environ.get('DDA_MFA')=='1':
+            import subprocess
+            args=dict(client_id=CLIENT,redirect_uri=CALLBACK,response_type='code',scope='openid',state=state,nonce=nonce,code_challenge=challenge,code_challenge_method='S256',prompt='login')
+            good=subprocess.run(['node','labs/oidc/browser.mjs'],input=json.dumps(args),text=True,capture_output=True,timeout=20,check=True).stdout
+        else:
+            good=authorization(state,nonce,challenge)
         r=exchange(s,good,verifier)
         assert r.status_code==200, 'valid exchange failed'
         token=r.json()['id_token']

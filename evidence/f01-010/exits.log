@@ -1,0 +1,11 @@
+browser01 0 bash scripts/test_oidc_http.sh
+rotation01 0 python3 scripts/test_oidc_signatures.py
+integration01 0 bash scripts/test_financial_closure.sh
+integration02 0 bash scripts/test_financial_closure.sh
+fmt 0 cargo fmt --check
+clippy 0 cargo clippy --locked --offline --all-targets -- -D warnings
+rust 0 cargo test --locked --offline
+governance 0 python3 -m unittest discover -s tests
+browser02 0 bash scripts/test_oidc_http.sh
+binding 0 bash scripts/test_oidc_binding.sh
+release 0 cargo build --release --locked --offline

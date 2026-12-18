@@ -1,0 +1,2 @@
+evidence/f01-010/rotation01.txt:11: new blank line at EOF.
+evidence/f01-010/rust.txt:144: new blank line at EOF.

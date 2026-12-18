@@ -6,7 +6,7 @@ fn actual_asymmetric_signatures() {
     let p = std::env::var("DDA_OIDC_FIXTURE").unwrap();
     let f: Value = serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap();
     let s = |key: &str| f[key].as_str().unwrap();
-    let i =
+    let mut i =
         PinnedIssuer::new(s("issuer"), s("audience"), "local-test-key", s("n"), s("e")).unwrap();
     let now = f["now"].as_u64().unwrap();
     let good = i.verify(s("valid"), s("nonce"), now).unwrap();
@@ -28,5 +28,17 @@ fn actual_asymmetric_signatures() {
     }
     assert!(!i.verify(s("no_mfa"), s("nonce"), now).unwrap().mfa());
     assert!(!i.verify(s("stale_mfa"), s("nonce"), now).unwrap().mfa());
+    let next =
+        || PinnedIssuer::new(s("issuer"), s("audience"), "next", s("next_n"), s("next_e")).unwrap();
+    assert!(i.verify(s("next_token"), s("nonce"), now).is_err());
+    assert!(i.rotate(next(), now, now + 901).is_err());
+    i.rotate(next(), now, now + 30).unwrap();
+    assert!(i.verify(s("valid"), s("nonce"), now + 29).is_ok());
+    assert!(i.verify(s("valid"), s("nonce"), now + 30).is_err());
+    assert!(i.verify(s("next_token"), s("nonce"), now + 30).is_ok());
+    assert!(i.verify(s("forged_next"), s("nonce"), now).is_err());
+    println!(
+        "PASS signing key rollover, overlap, strict retirement and mislabeled signature denial"
+    );
     println!("PASS: real RS256 signatures; ten invalid cases; absent and stale MFA not elevated");
 }

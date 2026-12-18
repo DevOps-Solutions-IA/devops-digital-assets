@@ -1,0 +1,11 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.18s
+     Running tests/oidc_signature.rs (target/debug/deps/oidc_signature-199e46e50ad9a932)
+
+running 1 test
+PASS signing key rollover, overlap, strict retirement and mislabeled signature denial
+PASS: real RS256 signatures; ten invalid cases; absent and stale MFA not elevated
+test actual_asymmetric_signatures ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

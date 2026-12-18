@@ -47,6 +47,6 @@ fn code_exchange_to_persistent_session() {
         }
     }
     println!(
-        "PASS: real local discovery, JWKS, authorization code, PKCE wrong verifier and replay denied, signed token bound to PostgreSQL; password alone denied, possession challenge plus password admitted"
+        "PASS: real local discovery, JWKS, authorization code, PKCE wrong verifier and replay denied, signed token bound to PostgreSQL; password alone denied, Chromium possession challenge plus password admitted"
     );
 }

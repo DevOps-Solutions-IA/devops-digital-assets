@@ -58,6 +58,7 @@ pub struct PinnedIssuer {
     client_id: String,
     key_id: String,
     key: DecodingKey,
+    previous: Option<(String, DecodingKey, u64)>,
 }
 impl PinnedIssuer {
     /// Configuration comes from an admitted issuer, never from an untrusted token.
@@ -85,7 +86,32 @@ impl PinnedIssuer {
             client_id: client_id.into(),
             key_id: key_id.into(),
             key,
+            previous: None,
         })
+    }
+    /// Only an explicitly admitted replacement for this client and issuer may overlap.
+    pub fn rotate(
+        &mut self,
+        mut next: Self,
+        now: u64,
+        retire_at: u64,
+    ) -> Result<(), IdentityError> {
+        if next.issuer != self.issuer
+            || next.client_id != self.client_id
+            || next.key_id == self.key_id
+            || next.previous.is_some()
+            || retire_at <= now
+            || retire_at - now > 900
+            || self
+                .previous
+                .as_ref()
+                .is_some_and(|(id, _, until)| *until > now || id == &next.key_id)
+        {
+            return Err(IdentityError::InvalidConfiguration);
+        }
+        std::mem::swap(self, &mut next);
+        self.previous = Some((next.key_id, next.key, retire_at));
+        Ok(())
     }
     /// ID token only. Nonce is supplied by the trusted session flow, not by the client.
     /// Issuer-specific MFA semantics must be admitted before sessions are provisioned.
@@ -99,16 +125,21 @@ impl PinnedIssuer {
             return Err(IdentityError::InvalidToken);
         }
         let h = decode_header(token).map_err(|_| IdentityError::InvalidToken)?;
-        if h.alg != Algorithm::RS256 || h.kid.as_deref() != Some(&self.key_id) {
+        if h.alg != Algorithm::RS256 {
             return Err(IdentityError::InvalidToken);
         }
+        let key = match (&h.kid, &self.previous) {
+            (Some(id), _) if id == &self.key_id => &self.key,
+            (Some(id), Some((old, key, until))) if id == old && now < *until => key,
+            _ => return Err(IdentityError::InvalidToken),
+        };
         let mut v = Validation::new(Algorithm::RS256);
         v.leeway = 0;
         v.validate_nbf = true;
         v.set_issuer(&[&self.issuer]);
         v.set_audience(&[&self.client_id]);
         v.set_required_spec_claims(&["exp", "iss", "aud", "sub"]);
-        let c = decode::<Claims>(token, &self.key, &v)
+        let c = decode::<Claims>(token, key, &v)
             .map_err(|_| IdentityError::InvalidToken)?
             .claims;
         if c.sub.is_empty()
