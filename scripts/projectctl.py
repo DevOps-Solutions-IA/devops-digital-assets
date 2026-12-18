@@ -212,6 +212,7 @@ def append_event(root, expected, actor, kind, reason, baseline, state, paths, bo
     require(baseline==git_text(root,"rev-parse","HEAD"),"record must reference current Git HEAD")
     directory=root/"memory/journal"
     if bootstrap:
+        require(state["phase_states"]==OPEN_PHASES,"F01 bootstrap cannot close")
         require(not list(directory.glob("*.json")),"journal already exists")
         require(expected is None,"unexpected initial head")
         sequence=1

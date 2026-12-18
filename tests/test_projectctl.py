@@ -100,6 +100,11 @@ class MemoryTests(unittest.TestCase):
         return closed
     def close(self,state,paths=None,expected=None):
         return pc.append_event(self.root,expected or self.head["digest"],"synthetic","F01_CLOSE","synthetic closure",self.base,state,paths or sorted(pc.CLOSE_REQUIRED),close=True)
+    def test_f01_closed_bootstrap_rejected_before_write(self):
+        closed=copy.deepcopy(self.state);closed["phase_states"]=dict(pc.CLOSED_PHASES)
+        with self.assertRaisesRegex(pc.IntegrityError,"F01 bootstrap cannot close"):
+            pc.append_event(self.root,None,"test","BOOTSTRAP","synthetic",self.base,closed,["evidence/test.txt"],bootstrap=True)
+        self.assertEqual(pc.verify_chain(self.root)["digest"],self.head["digest"])
     def test_f01_ordinary_record_cannot_close(self):
         closed=copy.deepcopy(self.state);closed["phase_states"]=dict(pc.CLOSED_PHASES)
         with self.assertRaises(pc.IntegrityError):self.record(state=closed)
