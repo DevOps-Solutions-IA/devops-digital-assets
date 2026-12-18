@@ -1,0 +1,2 @@
+Initial hash command targeted a nonexistent executable; release is a Rust library.
+sha256sum: target/release/digital-assets-lab: No such file or directory

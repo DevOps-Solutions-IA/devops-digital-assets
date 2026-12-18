@@ -386,6 +386,32 @@ fn durable_funding_proof_unknown_final_reorg() {
     assert_eq!(lines.next().unwrap().unwrap(), "REMOVED");
     assert!(chain.wait().unwrap().success());
     println!("PASS local chain replacement removed original receipt after reconciliation");
+    provider.query_one(provider_line, &[&"REORG"]).unwrap();
+    let status: String = ap
+        .query_one(
+            "SELECT orders.client_status($1::text::uuid,$2)->>'status'",
+            &[&AP, &order],
+        )
+        .unwrap()
+        .get(0);
+    let audit_status:String=auditor.query_one("SELECT settlement.audit_reconciliation('00000000-0000-0000-0000-000000000003',$1)->>'result'",&[&order]).unwrap().get(0);
+    let retry = fin.query_one(reconcile, &[&FIN, &order]);
+    println!(
+        "statement first: {status}, {audit_status}, retry denied={}",
+        retry.is_err()
+    );
+    assert_eq!(status, "REVIEW_REQUIRED");
+    assert_eq!(audit_status, "ORIGINAL_MATCH_REVIEW_REQUIRED");
+    assert_eq!(retry.unwrap_err().code().unwrap().code(), "42501");
+    assert!(
+        admin
+            .query_one(
+                "SELECT NOT EXISTS(SELECT 1 FROM settlement.exception_event WHERE order_id=$1)",
+                &[&order]
+            )
+            .unwrap()
+            .get::<_, bool>(0)
+    );
     sim.query_one(
         observe,
         &[&"prov-3", &3i64, &"REORG", &"USDT_TRON", &"1000000000000"],
@@ -411,7 +437,6 @@ fn durable_funding_proof_unknown_final_reorg() {
             .is_err()
     );
     println!("PASS one-sided loss held for review, unilateral compensation denied");
-    provider.query_one(provider_line, &[&"REORG"]).unwrap();
     statement.query_one(bank_line, &[&"REVERSED"]).unwrap();
     o.sequence = 3;
     o.event_id = "bank-3".into();

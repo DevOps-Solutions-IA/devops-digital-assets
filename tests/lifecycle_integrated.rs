@@ -10,10 +10,11 @@ use std::{
     path::{Path, PathBuf},
     sync::{Arc, Barrier},
     thread,
-    time::{SystemTime, UNIX_EPOCH},
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 const FIN: &str = "00000000-0000-0000-0000-000000000001";
 const REV: &str = "00000000-0000-0000-0000-000000000008";
+const REV_AFTER: &str = "00000000-0000-0000-0000-000000000018";
 const OP: &str = "00000000-0000-0000-0000-000000000011";
 const AP: &str = "00000000-0000-0000-0000-000000000012";
 const OTHER: &str = "00000000-0000-0000-0000-000000000013";
@@ -98,6 +99,56 @@ fn integrated_lifecycle() {
     assert_eq!(f.review(FIN, oid), Err(Error::Denied));
     assert!(r.review(REV, oid).unwrap());
     assert!(!r.review(REV, oid).unwrap());
+    // The reviewer can lose authority while finance waits for the final journal lock.
+    let mut holder = conn(&p, &std::env::var("DDA_LAB_ADMIN").unwrap());
+    let mut lock = holder.transaction().unwrap();
+    lock.query_one("SELECT pg_advisory_xact_lock(hashtextextended('a'||chr(31)||'lab-compensate-'||$1::bigint::text,0))", &[&oid]).unwrap();
+    let path = p.clone();
+    let waiting = thread::spawn(move || {
+        let mut db = conn(&path, "lab_fin_a");
+        db.batch_execute("SET application_name='compensation-review-race'")
+            .unwrap();
+        db.query_one(
+            "SELECT settlement.apply_compensation($1::text::uuid,$2)",
+            &[&FIN, &oid],
+        )
+    });
+    let mut observed = false;
+    for _ in 0..60 {
+        if admin.query_one("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE application_name='compensation-review-race' AND wait_event='advisory')", &[]).unwrap().get::<_,bool>(0) {
+            observed = true;
+            break;
+        }
+        thread::sleep(Duration::from_millis(20));
+    }
+    assert!(observed, "final ledger wait not observed");
+    admin
+        .execute(
+            "UPDATE identity.membership SET active=false WHERE tenant_id='a' AND subject='ra'",
+            &[],
+        )
+        .unwrap();
+    lock.commit().unwrap();
+    let result = waiting.join().unwrap();
+    let rows: i64 = admin
+        .query_one(
+            "SELECT count(*) FROM settlement.compensation WHERE order_id=$1",
+            &[&oid],
+        )
+        .unwrap()
+        .get(0);
+    println!("review revocation during ledger wait: compensation rows={rows}");
+    assert_eq!(rows, 0);
+    assert_eq!(result.unwrap_err().code().unwrap().code(), "42501");
+    admin
+        .execute(
+            "UPDATE identity.membership SET active=true WHERE tenant_id='a' AND subject='ra'",
+            &[],
+        )
+        .unwrap();
+    assert_eq!(r.review(REV, oid), Err(Error::Denied));
+    admin.execute("INSERT INTO identity.auth_session(session_id,tenant_id,subject,issued_at,expires_at,mfa_verified_at) VALUES ($1::text::uuid,'a','ra',clock_timestamp()-interval '1 second',clock_timestamp()+interval '1 hour',clock_timestamp()-interval '1 second')", &[&REV_AFTER]).unwrap();
+    println!("PASS reviewer authority refreshed, revoked session not resurrected");
     // Two simultaneous calls must return the same compensating journal.
     let b = Arc::new(Barrier::new(2));
     let results: Vec<_> = (0..2)
@@ -183,7 +234,7 @@ fn integrated_lifecycle() {
         .code(),
         "42501"
     );
-    assert_eq!(r.review(REV, cancelled), Err(Error::Denied));
+    assert_eq!(r.review(REV_AFTER, cancelled), Err(Error::Denied));
     let pending = make_order(&p, "lifecycle-pending");
     bank.query_one(
         "SELECT settlement.bind_funding($1,'pending-reference')",
@@ -289,7 +340,7 @@ fn check_return(path: &Path, order: i64) {
                     .is_err()
             );
             reviewer
-                .query_one(transition, &[&REV, &order, &"REVIEW"])
+                .query_one(transition, &[&REV_AFTER, &order, &"REVIEW"])
                 .unwrap();
             finance
                 .query_one(transition, &[&FIN, &order, &"AUTHORIZED"])

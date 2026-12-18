@@ -1,0 +1,21 @@
+wait-before 1 bash scripts/test_order_approval.sh
+wait-after 0 bash scripts/test_order_approval.sh
+integration 0 bash scripts/test_financial_closure.sh
+statement-before 101 bash scripts/test_financial_closure.sh
+statement-after 0 bash scripts/test_financial_closure.sh
+browser 0 bash scripts/test_oidc_http.sh
+binding 0 bash scripts/test_oidc_binding.sh
+compensation-before 101 bash scripts/test_financial_closure.sh
+login-wait 0 bash scripts/test_oidc_binding.sh
+final-integration 0 bash scripts/test_financial_closure.sh
+fmt 0 cargo fmt --check
+clippy 0 cargo clippy --locked --offline --all-targets -- -D warnings
+rust 0 cargo test --locked --offline
+governance 0 python3 -m unittest discover -s tests
+build 0 cargo build --locked --offline --release
+release-hash-attempt 1 sha256sum target/release/digital-assets-lab
+release-hash 0 sha256sum target/release/libdigital_assets_lab.rlib
+authority-before 1 bash scripts/test_financial_closure.sh
+authority-after 0 bash scripts/test_financial_closure.sh
+login-final 0 bash scripts/test_oidc_binding.sh
+browser-final 0 bash scripts/test_oidc_http.sh

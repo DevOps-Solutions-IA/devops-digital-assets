@@ -13,7 +13,7 @@ printf 'local all all peer map=dda_lab\nhost all all 0.0.0.0/0 reject\nhost all 
 for role in "$u" lab_fin_a lab_fin_b lab_audit_a lab_oidc_broker; do printf 'dda_lab %s %s\n' "$u" "$role"; done > "$LAB/data/pg_ident.conf"
 "$PG/pg_ctl" -D "$LAB/data" -l "$LAB/postgres.log" -o "-k $LAB/socket -h '' -p 55488" -w start
 export PGHOST="$LAB/socket" PGPORT=55488 PGDATABASE=postgres
-for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/migrations/0002_restricted_ledger.sql database/tests/restricted_ledger.sql database/migrations/0003_compliance_review.sql database/migrations/0004_oidc_session_binding.sql database/tests/oidc_binding_fixture.sql; do "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f "$f"; done
+for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/migrations/0002_restricted_ledger.sql database/tests/restricted_ledger.sql database/migrations/0003_compliance_review.sql database/migrations/0004_oidc_session_binding.sql database/migrations/0016_login_wait.sql database/tests/oidc_binding_fixture.sql; do "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f "$f"; done
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "INSERT INTO identity.oidc_binding(issuer,external_subject,tenant_id,subject,allow_mfa) VALUES ('http://127.0.0.1:55486','synthetic-subject','a','fa',true)"
 export DDA_PIN="$LAB/pin.json"
 export DDA_PASSWORD=$(openssl rand -hex 32)
