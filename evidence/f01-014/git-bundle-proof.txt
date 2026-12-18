@@ -1,0 +1,2 @@
+10b999896b7667dda2179c3db439052f4a33741b3e594ef0bb41ee76a3a1f697  dda-8ad8148748cad435e442e9945b0b0c783bbc77d4.bundle
+PASS isolated recovery of exact technical candidate; prior journal and 60 historical artifacts verified. Local only, no off-host redundancy.
