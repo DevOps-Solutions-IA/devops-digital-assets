@@ -23,9 +23,13 @@
       "step": 2
     },
     {
+      "candidate_sha": "749144d2ebc1b9eca1b491a8ff60a78d557ad1f1",
+      "evidence": "evidence/f01-012",
+      "last_build": "PASS",
       "name": "Institutional API",
-      "remaining": "Begin B16 only on continuation; preserve step 02 evidence.",
-      "status": "READY_NEXT_NOT_STARTED",
+      "remaining": "No blocking local B16 residual; D006 publication verification required before step 04. F01 global gate and main stay blocked.",
+      "review": "DOMAIN_LOCAL_PASS_B16_SEPARATE_AI_READ_ONLY",
+      "status": "BUILD_LOCAL_PASS_REVIEWED",
       "step": 3
     },
     {

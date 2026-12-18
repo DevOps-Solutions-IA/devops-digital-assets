@@ -1,0 +1,48 @@
+{
+  "baseline": "1fb00cd352e0be6ceaf720ec21c2164b1faa9a88",
+  "candidate_sha": "749144d2ebc1b9eca1b491a8ff60a78d557ad1f1",
+  "contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "NOT_STARTED",
+    "B18": "NOT_STARTED",
+    "B19": "NOT_STARTED"
+  },
+  "id": "F01-012",
+  "manifest": "evidence/f01-012/manifest.json",
+  "next": "After verified D006 publication of step 03, next authorized continuation is step 04 B17 Observability. Preserve B01–B16 domain-local acceptance. No F02, main or real funds.",
+  "previous": "F01-011-PUBLISHED",
+  "real_funds": false,
+  "results": {
+    "final_e2e": "PASS",
+    "financial_regression": "PASS",
+    "http_operations": 9,
+    "migrations": 18,
+    "oidc_dependencies": 40,
+    "openapi": "PASS",
+    "python": 38,
+    "release_sha256": {
+      "dd07233bdcd13ed01c4495f74d3205cd5292b2f29915b8d31068c55954f95ae1": "target/release/institutional_api",
+      "f7324bf1f28bc74feb6e6b19ce5cb340c79038248c6044f4553a479e2c216b59": "target/release/libdigital_assets_lab.rlib"
+    },
+    "rust_dependencies": 102,
+    "rust_unit": 74
+  },
+  "review": "/root/revision_b16 — separate AI read-only; DOMAIN_LOCAL_PASS, no external certification",
+  "status": "BUILD_LOCAL_PASS_REVIEWED",
+  "step": 3
+}
