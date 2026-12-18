@@ -60,9 +60,10 @@
       "evidence": "evidence/f01-015",
       "last_build": "PASS",
       "name": "Backend Acceptance",
-      "remaining": "Full technical acceptance passed; explicit owner ratification of SLO/RPO/RTO pending. B19 PARTIAL_LOCAL_PASS, awaiting global F01 gate and owner release. No main/F02/funds.",
+      "publication_receipt": "evidence/f01-015-publication/receipt.json",
+      "remaining": "Full technical acceptance passed and sanitized D006 candidate publication verified. B19 PARTIAL_LOCAL_PASS exclusively because owner ratification pending; F01 phase release/main/F02 blocked.",
       "review": "MEASURED_LOCAL_PASS_ONLY_SEPARATE_AI_READ_ONLY",
-      "status": "BUILD_LOCAL_PASS_REVIEWED_RATIFICATION_PENDING",
+      "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED_RATIFICATION_PENDING",
       "step": 6
     },
     {
