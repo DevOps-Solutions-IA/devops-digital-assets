@@ -1,0 +1,50 @@
+{
+  "baseline": "1fb00cd352e0be6ceaf720ec21c2164b1faa9a88",
+  "candidate_sha": "749144d2ebc1b9eca1b491a8ff60a78d557ad1f1",
+  "contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "NOT_STARTED",
+    "B18": "NOT_STARTED",
+    "B19": "NOT_STARTED"
+  },
+  "id": "F01-012-PUBLISHED",
+  "manifest": "evidence/f01-012/manifest.json",
+  "next": "Step 03 Institutional API B16 complete at DOMAIN_LOCAL_PASS, D006 publication verified. Next authorized continuation: step 04 B17 Observability; no main integration, F02 or real funds.",
+  "previous": "F01-012",
+  "publication_receipt": "evidence/f01-012-publication/receipt.json",
+  "published_checkpoint_commit": "c00a57ff8396ffd2695c72be1135b2dbae7d76b6",
+  "real_funds": false,
+  "results": {
+    "final_e2e": "PASS",
+    "financial_regression": "PASS",
+    "http_operations": 9,
+    "migrations": 18,
+    "oidc_dependencies": 40,
+    "openapi": "PASS",
+    "python": 38,
+    "release_sha256": {
+      "target/release/institutional_api": "dd07233bdcd13ed01c4495f74d3205cd5292b2f29915b8d31068c55954f95ae1",
+      "target/release/libdigital_assets_lab.rlib": "f7324bf1f28bc74feb6e6b19ce5cb340c79038248c6044f4553a479e2c216b59"
+    },
+    "rust_dependencies": 102,
+    "rust_unit": 74
+  },
+  "review": "/root/revision_b16 — separate AI read-only; DOMAIN_LOCAL_PASS, no external certification",
+  "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED",
+  "step": 3
+}

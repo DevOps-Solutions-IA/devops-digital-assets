@@ -27,14 +27,16 @@
       "evidence": "evidence/f01-012",
       "last_build": "PASS",
       "name": "Institutional API",
-      "remaining": "No blocking local B16 residual; D006 publication verification required before step 04. F01 global gate and main stay blocked.",
+      "publication_receipt": "evidence/f01-012-publication/receipt.json",
+      "remaining": "No blocking B16 local residual identified; step 03 closed at domain scope and D006 publication verified. F01 global gate and main remain blocked.",
       "review": "DOMAIN_LOCAL_PASS_B16_SEPARATE_AI_READ_ONLY",
-      "status": "BUILD_LOCAL_PASS_REVIEWED",
+      "status": "BUILD_LOCAL_PASS_PUBLISHED_REVIEWED",
       "step": 3
     },
     {
       "name": "Observability",
-      "status": "BLOCKED",
+      "remaining": "Begin B17 only on continuation; preserve step 03 evidence.",
+      "status": "READY_NEXT_NOT_STARTED",
       "step": 4
     },
     {
