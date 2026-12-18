@@ -12,13 +12,14 @@
       "step": 1
     },
     {
-      "name": "Financial Backend Closure",
-      "status": "IN_PROGRESS",
-      "step": 2,
-      "evidence": "evidence/f01-010",
+      "candidate_sha": "c1c8b8e55923028337be8ac2ea3ce043108acdaa",
+      "evidence": "evidence/f01-011",
       "last_build": "PASS",
-      "remaining": "Separate B01-B15 acceptance and disposition of review findings required. Step 03 remains blocked.",
-      "review": "SELF_ONLY"
+      "name": "Financial Backend Closure",
+      "remaining": "No blocking B01-B15 local residual identified by separate reviewer. D006 publication verification required before step 03. F01 global gate and main remain blocked.",
+      "review": "DOMAIN_LOCAL_PASS_B01_B15_SEPARATE_AI_READ_ONLY",
+      "status": "BUILD_LOCAL_PASS_REVIEWED",
+      "step": 2
     },
     {
       "name": "Institutional API",

@@ -28,3 +28,5 @@ evidence/f01-010/rotation01.txt whitespace=-blank-at-eof
 evidence/f01-010/rust.txt whitespace=-blank-at-eof
 
 evidence/f01-011/rust.txt whitespace=-blank-at-eof
+
+evidence/f01-011/REVISION.md whitespace=-blank-at-eol

@@ -1,0 +1,43 @@
+{
+  "baseline": "74dbbe269fa693cd46a40b17bfc5146cd186114e",
+  "candidate_sha": "c1c8b8e55923028337be8ac2ea3ce043108acdaa",
+  "contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "NOT_STARTED",
+    "B17": "NOT_STARTED",
+    "B18": "NOT_STARTED",
+    "B19": "NOT_STARTED"
+  },
+  "id": "F01-011",
+  "manifest": "evidence/f01-011/manifest.json",
+  "next": "After verified D006 branch publication, initiate step 03 B16 Institutional API only on explicit continuation; preserve B01-B15 domain-local acceptance. F01 remains open; no main, F02 or real funds.",
+  "previous": "F01-010",
+  "real_funds": false,
+  "results": {
+    "critical_wait_regressions": "PASS",
+    "explicit_rust_integrations_final": 5,
+    "migrations": 17,
+    "oidc_dependencies": 40,
+    "python": 37,
+    "release_sha256": "e37f88ae54033433fe5b4def59262d4bedf6cc5279bee367fb2e9b8ad1b1d620",
+    "rust_dependencies": 102,
+    "rust_unit": 74
+  },
+  "review": "/root/revision_final_b01_b15 — separate AI read-only, B01-B15 DOMAIN_LOCAL_PASS, no external certification",
+  "status": "BUILD_LOCAL_PASS_REVIEWED",
+  "step": 2
+}
