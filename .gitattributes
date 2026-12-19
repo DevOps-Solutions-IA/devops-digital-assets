@@ -45,3 +45,5 @@ evidence/f01-015/postgres_lab.txt whitespace=-blank-at-eol
 evidence/f01-015/whitespace-attempt.txt whitespace=-blank-at-eol
 
 evidence/f02-002/unit.txt whitespace=-blank-at-eof
+
+evidence/f02-002/unit-review-fix.txt whitespace=-blank-at-eof

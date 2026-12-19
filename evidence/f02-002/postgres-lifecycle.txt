@@ -1,0 +1,4 @@
+2026-12-19 00:25:00.043 -05 [239217] LOG:  listening on Unix socket "/home/wundah/devops-digital-assets/target/pg-institutional-api.QCzSxE/socket/.s.PGSQL.55493"
+2026-12-19 00:25:00.051 -05 [239217] LOG:  database system is ready to accept connections
+2026-12-19 00:25:06.306 -05 [239217] LOG:  received fast shutdown request
+2026-12-19 00:25:06.377 -05 [239217] LOG:  database system is shut down
