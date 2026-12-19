@@ -48,6 +48,14 @@
   "oidc_f01_affected_regression": 1,
   "production": false,
   "real_funds": false,
+  "review_fix": {
+    "browser_identity": 6,
+    "disposition": "Begin invalid organization returns 403, actual DB unavailable returns 503 for both anonymous login and authenticated context; BFF classifies without exposing error details. Crypto/DB semantics unchanged. Rebuilt Rust and repeated applicable browser 6+1 and U01 7.",
+    "initial_separate_review_candidate": "bf5b78a9dcf3ce636d6ca65217043de291bcbd66",
+    "outage": 1,
+    "result": "PASS",
+    "u01_regression": 7
+  },
   "rust_release": "PASS",
   "scope": "U02 laboratory identity and navigation",
   "typescript_release": "PASS",

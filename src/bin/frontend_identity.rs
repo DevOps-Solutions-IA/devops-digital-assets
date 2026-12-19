@@ -1,6 +1,6 @@
 //! F02 loopback broker. Input/output only through private BFF pipes; no secrets in logs.
 use digital_assets_lab::adapters::{
-    login_attempt::{LoginAttempt, SessionBroker},
+    login_attempt::{LoginAttempt, LoginError, SessionBroker},
     oidc::PinnedIssuer,
 };
 use postgres::{Client, Config, NoTls};
@@ -85,9 +85,13 @@ fn run() -> Result<()> {
             let a = LoginAttempt::new().map_err(|_| "entropy")?;
             let mut broker = SessionBroker::connect_local(&socket, "lab_oidc_broker", port)
                 .map_err(|_| "broker unavailable")?;
-            broker
-                .begin(&a, &q.tenant, ISSUER)
-                .map_err(|_| "login denied")?;
+            if let Err(error) = broker.begin(&a, &q.tenant, ISSUER) {
+                if matches!(error, LoginError::Denied | LoginError::Invalid) {
+                    emit(&json!({"error":"DENIED"}))?;
+                    return Ok(());
+                }
+                return Err("broker unavailable".into());
+            }
             emit(
                 &json!({"state":a.state(),"nonce":a.nonce(),"verifier":a.verifier(),"challenge":a.challenge().map_err(|_|"challenge")?}),
             )?;
@@ -124,7 +128,7 @@ fn run() -> Result<()> {
 fn main() {
     if run().is_err() {
         // Deliberately do not emit errors containing tokens or tenant data.
-        let _ = emit(&json!({"error":"DENIED_OR_UNAVAILABLE"}));
+        let _ = emit(&json!({"error":"UNAVAILABLE"}));
         std::process::exit(1);
     }
 }

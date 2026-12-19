@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test'
+import {test,expect,request} from '@playwright/test'
 import type {Page} from '@playwright/test'
 import {createPrivateKey,sign} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
@@ -110,6 +110,8 @@ test('database outage fails closed with authenticated browser',async({page})=>{
  await login(page,'a')
  execFileSync('/usr/lib/postgresql/18/bin/pg_ctl',['-D',data,'-m','fast','-w','stop'],{stdio:'ignore'})
  expect((await page.request.get('/portal-api/session')).status()).toBe(503)
+ const anonymous=await request.newContext({baseURL:root})
+ try{expect((await anonymous.post('/portal-api/login',{headers:{Origin:root},data:{tenant:'a',locale:'es'}})).status()).toBe(503)}finally{await anonymous.dispose()}
  await page.reload()
  await expect(page.getByRole('alert')).toContainText('El servicio de identidad no está disponible')
  await expect(page.getByText('Operador cliente',{exact:true})).toHaveCount(0)

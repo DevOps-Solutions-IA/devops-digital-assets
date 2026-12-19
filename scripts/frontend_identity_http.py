@@ -50,7 +50,9 @@ def response(p):
     line=p.stdout.readline(16385)
     if not line or len(line)>16384:raise ValueError("worker output")
     value=parse_json(line)
-    if not isinstance(value,dict) or "error" in value:raise PermissionError()
+    if not isinstance(value,dict):raise OSError("invalid worker output")
+    if value.get("error")=="DENIED":raise PermissionError()
+    if "error" in value:raise OSError("identity backend unavailable")
     return value
 def begin(tenant):
     p=subprocess.Popen([str(WORKER)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=worker_env())
