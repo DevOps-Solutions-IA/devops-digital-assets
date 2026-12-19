@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "reviewer": "/root/revision_u01",
+  "read_only": true,
+  "external_certification": false,
+  "initial_candidate": "ffcc96f05fd9698d3c3be646fccd611ec3bd8ca3",
+  "candidate_sha": "fd01a4119556a14d3261bfca512dfabdf0265066",
+  "result": "U01_PARTIAL_LOCAL_PASS_APT_FOR_D009_PUBLICATION",
+  "initial_findings": [
+    "Notice retained translated text after a language switch",
+    "Navigation always highlighted Foundations",
+    "Confirmation claimed a preference change that did not occur"
+  ],
+  "disposition": [
+    "Typed notice key, localized at render; tested both directions",
+    "Link/hash and aria-current with preserved section during language changes; tested",
+    "Dialog honestly labels a demonstration without state or backend change"
+  ],
+  "verified": "10 unit; 7 Chromium final tests including 6 original baseline comparisons; actual PostgreSQL outage 1; lint zero/zero; optimized Release; 3/3 release checksums independently checked; governance 28 events/60 historical seals; backend, locks and PNG unchanged by corrective delta",
+  "critical_local_findings_remaining": 0,
+  "human_visual_approval": false,
+  "remaining": "Human visual approval and dedicated contract closure gate; domain-specific controls U02–U05 and full accessibility U06 not certified"
+}
