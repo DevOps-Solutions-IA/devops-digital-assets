@@ -1,0 +1,9 @@
+{
+  "additional_digest_matches": 3,
+  "candidate": "0dd2c083399b1bcd447c6da2582eff5a3588ec39",
+  "historical_digest_matches": 40,
+  "note": "Two source-inventory hashes verified from their declared baseline blobs; new technical manifest hash verified against candidate blob. Original classifier failure and scan retained under target.",
+  "scan": "gitleaks history; exact blob digest checks",
+  "unexplained": 0,
+  "verified_digest_false_positives": 43
+}

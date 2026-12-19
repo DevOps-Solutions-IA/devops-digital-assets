@@ -1,0 +1,31 @@
+{
+  "baseline": "218e1ea0880000f4cdcbc90667ac0461fa71d580",
+  "candidate": "0dd2c083399b1bcd447c6da2582eff5a3588ec39",
+  "critical_local_findings_remaining": 0,
+  "external_certification": false,
+  "mode": "SEPARATE_AI_READ_ONLY",
+  "production": false,
+  "real_funds": false,
+  "result": "U03A_PARTIAL_LOCAL_PASS_APT_FOR_D009_PUBLICATION",
+  "review_limitations": [
+    "Read-only review; tests were reviewed, not rerun by reviewer",
+    "Synthetic snapshots, no full lifecycle acceptance",
+    "No load/SLO, physical UI acceptance or WCAG certification",
+    "Periodic session revalidation remounts portal and resets pagination; UX residual, nonblocking",
+    "U03B-E and U04-U07 open"
+  ],
+  "reviewer": "/root/revision_u03a",
+  "verified": {
+    "allowlisted_read_only": "PASS",
+    "browser_regressions": "U01 7/7, U02 6/6, U03A 4/4",
+    "canonical_select": "equivalent",
+    "exact_units_and_network": "PASS",
+    "frontend_unit": "23/23",
+    "governance_events": 35,
+    "historical_artifacts": 60,
+    "manifest_hashes": "28/28",
+    "release_hashes": "4/4",
+    "rust_focal": "3/3",
+    "tenant_and_fresh_mfa": "PASS"
+  }
+}
