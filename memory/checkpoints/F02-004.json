@@ -1,0 +1,50 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "b41aad311c0b1e7bc274713c7182df767e1d4bb2",
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "NOT_STARTED",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "gate": "evidence/f02-004/gate.json",
+  "gate_candidate": "f50c9abfef5d3b8b2f011e018a0812b5cf6eda90",
+  "id": "F02-004",
+  "next": "U03 client portal: first implement least-privileged server-side authorization from web handle to tenant-scoped PostgreSQL reads, contract and negative tests; then real dashboard, quotes, orders, funding, wallets, acceptance, history, invoices and reconciliation. No browser money authority or provider activation.",
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-003-PUBLISHED",
+  "review": "evidence/f02-004/gate-review.json",
+  "status": "U02_DOMAIN_LOCAL_PASS_D009",
+  "technical_candidate": "26b7e7fb1d355be636f7ded06fa5ef8f31e30e9c",
+  "technical_review": "evidence/f02-004/review.json"
+}

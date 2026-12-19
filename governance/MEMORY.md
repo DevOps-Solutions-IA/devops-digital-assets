@@ -12,3 +12,6 @@ U01 technical candidate fd01a4119556a14d3261bfca512dfabdf0265066 builds the bili
 
 ## D010 — U01 owner approval (2026-12-19)
 Owner explicitly approved the visual quality of the published candidate fd01a4119556a14d3261bfca512dfabdf0265066. The dedicated U01-only closure gate must preserve all 19 F01 domains, U02–U07 and phase state. D009 separate technical review and sanitized publication remain applicable; visual approval does not certify U06 accessibility, U07 acceptance or external approvals.
+
+## F02 U02 — identity and navigation local closure (2026-12-19)
+U02 technical candidate 26b7e7fb1d355be636f7ded06fa5ef8f31e30e9c; gate f50c9abfef5d3b8b2f011e018a0812b5cf6eda90, independently reviewed by a separate identified read-only AI technical reviewer (not external certification). Dedicated D009 gate closed U02 only; 6/6 identity browser, 1/1 real DB outage, 7/7 U01 regression, 19 unit, 1 F01 affected OIDC regression, 69 governance tests, 48 technical hashes and 4 release hashes. All observed failed attempts preserved. Local loopback HTTP, no production TLS, external issuer onboarding or funds. U03 client portal must use server-authoritative organization and role, least privilege and exact backend monetary values; U04-U07 remain open.

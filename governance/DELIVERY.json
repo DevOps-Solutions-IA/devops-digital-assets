@@ -82,10 +82,10 @@
     {
       "admission": "evidence/f02-001/admission-gate.json",
       "authorization": "evidence/f02-001/authorization.json",
-      "candidate_sha": "fd01a4119556a14d3261bfca512dfabdf0265066",
+      "candidate_sha": "26b7e7fb1d355be636f7ded06fa5ef8f31e30e9c",
       "contracts": {
         "U01": "DOMAIN_LOCAL_PASS",
-        "U02": "NOT_STARTED",
+        "U02": "DOMAIN_LOCAL_PASS",
         "U03": "NOT_STARTED",
         "U04": "NOT_STARTED",
         "U05": "NOT_STARTED",
@@ -95,7 +95,7 @@
       "last_build": "PASS",
       "name": "Enterprise Frontend ES/EN",
       "publication_receipt": "evidence/f02-002-publication/receipt.json",
-      "remaining": "U01 local domain closed D010; U02 identity/navigation next. U03-U07 open. F03/F04, main, production and funds blocked.",
+      "remaining": "U01 and U02 local domain closed D009/D010. U03 client portal next; U04-U07 open. No external certification, F03/F04, main, production, funds.",
       "review": "evidence/f02-001/admission-review.json",
       "status": "IN_PROGRESS_LOCAL_ONLY_D009_PUBLISHED",
       "step": 7,
@@ -103,7 +103,11 @@
       "u01_evidence": "evidence/f02-002",
       "u01_gate": "evidence/f02-003/gate.json",
       "u01_owner_approval": "evidence/f02-003/owner-approval.json",
-      "u01_review": "evidence/f02-002/review.json"
+      "u01_review": "evidence/f02-002/review.json",
+      "u02_evidence": "evidence/f02-004",
+      "u02_gate": "evidence/f02-004/gate.json",
+      "u02_gate_review": "evidence/f02-004/gate-review.json",
+      "u02_review": "evidence/f02-004/review.json"
     }
   ]
 }
