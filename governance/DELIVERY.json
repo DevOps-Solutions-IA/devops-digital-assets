@@ -117,6 +117,7 @@
       "u03a_review": "evidence/f02-006/review.json",
       "u03b_candidate": "613c41d109806d26eccf9ccf92dd84f58d2f1d68",
       "u03b_evidence": "evidence/f02-007",
+      "u03b_publication": "evidence/f02-007-publication/receipt.json",
       "u03b_review": "evidence/f02-007/review.json"
     }
   ]
