@@ -1,0 +1,9 @@
+{
+  "candidate_sha": "6681ff828cd609ed33e2f3bdab27eb3e07f14c61",
+  "external_certification": false,
+  "findings": "No blocking findings; 50/50 governance tests, 27 journal events and 60 historical seals; exact owner authorization D009, F01 preservation and Release hashes, committed proof and stale writer guards, F02 initial seven U contracts, F03/F04/main/funds remain blocked. Read-only technical AI review.",
+  "read_only": true,
+  "result": "F02_ADMISSION_PASS",
+  "reviewer": "/root/revision_f02_admission",
+  "schema": 1
+}

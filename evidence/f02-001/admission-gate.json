@@ -1,0 +1,16 @@
+{
+  "backend_release_hashes_verified": true,
+  "base_sha": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+  "candidate_sha": "6681ff828cd609ed33e2f3bdab27eb3e07f14c61",
+  "contracts_f01": 19,
+  "contracts_f02": 7,
+  "environment": "LAB_ONLY",
+  "f03": false,
+  "f04": false,
+  "journal_head": "0f1ce708afb3c472eb128ce5d49cdb5513932553b38892a3620b6ee58552f2e2",
+  "main": false,
+  "owner_sha256": "e5b303621ab9917d4abb7633c042a33e66a70f6ed6d5193af928dee702a710a8",
+  "real_funds": false,
+  "result": "F02_ADMISSION_PASS",
+  "schema": 1
+}
