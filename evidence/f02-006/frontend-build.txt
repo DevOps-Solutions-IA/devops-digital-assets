@@ -1,0 +1,14 @@
+
+> @dda/enterprise-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.1.7 building client environment for production...
+
+transforming...✓ 2268 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-BZgu3pu_.css   19.71 kB │ gzip:   5.37 kB
+dist/assets/index-BMtjE2Pe.js   397.83 kB │ gzip: 127.46 kB
+
+✓ built in 413ms

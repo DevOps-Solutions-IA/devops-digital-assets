@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local-only browser identity BFF, no financial calls. Secrets remain in private pipes."""
+"""Local-only identity and strictly read-only client portal BFF. Secrets remain in private pipes."""
 import http.server
 import json
 import os
@@ -64,10 +64,10 @@ def begin(tenant):
     except Exception:
         terminate(p)
         raise
-def one(action,handle):
+def one(action,handle,fields=None):
     p=subprocess.Popen([str(WORKER)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=worker_env())
     try:
-        send(p,{"action":action,"handle":handle})
+        send(p,{"action":action,"handle":handle,**(fields or {})})
         return response(p)
     except PermissionError as exc:raise OSError("web session database unavailable") from exc
     finally:terminate(p)
@@ -176,6 +176,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 except Exception:
                     return self.reply(303,location=WEB+"/"+locale+"/login?failed=1",cookies=[cookie(LOGIN,"","/callback",0)])
                 finally:terminate(p)
+            if u.path in ("/portal-api/client/overview","/portal-api/client/orders"):
+                if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") == "cross-site":
+                    return self.reply(403,{"code":"FORBIDDEN"})
+                fields={}
+                action="portal_overview"
+                if u.path.endswith("/orders"):
+                    q=urllib.parse.parse_qs(u.query,strict_parsing=True,max_num_fields=2,keep_blank_values=True)
+                    if set(q)!={"before","limit"} or any(len(v)!=1 for v in q.values()):raise ValueError("page")
+                    before,limit=q["before"][0],q["limit"][0]
+                    if not re.fullmatch(r"0|[1-9][0-9]{0,18}",before) or int(before)>9223372036854775807 or not re.fullmatch(r"[1-9]|1[0-9]|20",limit):raise ValueError("page")
+                    fields={"before":before,"limit":int(limit)}
+                    action="portal_orders"
+                elif u.query:raise ValueError("query")
+                handle=self.read_cookie(COOKIE)
+                if not handle:return self.reply(401,{"code":"UNAUTHENTICATED"})
+                result=one(action,handle,fields)
+                status=result.get("status")
+                if set(result)!={"status","body"} or type(status) is not int or status not in (200,400,401,403) or not isinstance(result["body"],dict):raise OSError("portal response")
+                return self.reply(status,result["body"],cookies=[cookie(COOKIE,"","/portal-api",0)] if status==401 else ())
             if u.query:raise ValueError("query")
             if u.path in ("/portal-api/session","/portal-api/access/client","/portal-api/access/admin"):
                 handle=self.read_cookie(COOKIE)

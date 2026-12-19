@@ -1,0 +1,10 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running unittests src/bin/frontend_identity.rs (target/debug/deps/frontend_identity-414fb50be59a1d74)
+
+running 3 tests
+test portal_tests::portal_errors_and_overview_are_minimal_and_lab_only ... ok
+test portal_tests::portal_exact_strings_and_allowlist ... ok
+test portal_tests::portal_invalid_amount_cursor_order_and_status_fail_closed ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,489 @@
+{
+  "components": {
+    "schemas": {
+      "Money": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "const": "USD"
+              },
+              "minor_units": {
+                "description": "Canonical exact uint64 decimal string; maximum 18446744073709551615 enforced by Rust",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "type": "string"
+              },
+              "network": {
+                "const": "FIAT"
+              },
+              "scale": {
+                "const": 2
+              }
+            },
+            "required": [
+              "asset",
+              "network",
+              "scale",
+              "minor_units"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "const": "COP"
+              },
+              "minor_units": {
+                "description": "Canonical exact uint64 decimal string; maximum 18446744073709551615 enforced by Rust",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "type": "string"
+              },
+              "network": {
+                "const": "FIAT"
+              },
+              "scale": {
+                "const": 2
+              }
+            },
+            "required": [
+              "asset",
+              "network",
+              "scale",
+              "minor_units"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "const": "USDC_ETHEREUM"
+              },
+              "minor_units": {
+                "description": "Canonical exact uint64 decimal string; maximum 18446744073709551615 enforced by Rust",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "type": "string"
+              },
+              "network": {
+                "const": "ETHEREUM"
+              },
+              "scale": {
+                "const": 6
+              }
+            },
+            "required": [
+              "asset",
+              "network",
+              "scale",
+              "minor_units"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "const": "USDT_ETHEREUM"
+              },
+              "minor_units": {
+                "description": "Canonical exact uint64 decimal string; maximum 18446744073709551615 enforced by Rust",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "type": "string"
+              },
+              "network": {
+                "const": "ETHEREUM"
+              },
+              "scale": {
+                "const": 6
+              }
+            },
+            "required": [
+              "asset",
+              "network",
+              "scale",
+              "minor_units"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "const": "USDT_TRON"
+              },
+              "minor_units": {
+                "description": "Canonical exact uint64 decimal string; maximum 18446744073709551615 enforced by Rust",
+                "pattern": "^(0|[1-9][0-9]{0,19})$",
+                "type": "string"
+              },
+              "network": {
+                "const": "TRON"
+              },
+              "scale": {
+                "const": 6
+              }
+            },
+            "required": [
+              "asset",
+              "network",
+              "scale",
+              "minor_units"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Order": {
+        "additionalProperties": false,
+        "properties": {
+          "approved_at": {
+            "description": "Unix UTC seconds",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "fee": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "order_id": {
+            "description": "Positive signed int64 identifier, not number",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "type": "string"
+          },
+          "principal": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "quote_id": {
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "RETURNED_LAB",
+              "REVIEW_REQUIRED",
+              "COMPENSATED_LAB",
+              "CANCELLED",
+              "RECONCILED_LAB",
+              "SIMULATION_PENDING",
+              "AWAITING_WALLET_AND_FUNDING"
+            ]
+          },
+          "total": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "required": [
+          "order_id",
+          "quote_id",
+          "approved_at",
+          "status",
+          "principal",
+          "delivery",
+          "fee",
+          "total"
+        ],
+        "type": "object"
+      },
+      "OrderPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "next_before": {
+            "oneOf": [
+              {
+                "description": "Positive signed int64 identifier, not number",
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_before"
+        ],
+        "type": "object"
+      },
+      "Overview": {
+        "additionalProperties": false,
+        "properties": {
+          "approved_order_count": {
+            "description": "Canonical exact uint64 decimal string; maximum 18446744073709551615 enforced by Rust",
+            "pattern": "^(0|[1-9][0-9]{0,19})$",
+            "type": "string"
+          },
+          "can_read_orders": {
+            "type": "boolean"
+          },
+          "mode": {
+            "const": "LAB_ONLY"
+          },
+          "real_funds": {
+            "const": false
+          }
+        },
+        "required": [
+          "approved_order_count",
+          "can_read_orders",
+          "mode",
+          "real_funds"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "webCookie": {
+        "in": "cookie",
+        "name": "dda_web",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Read only; LAB_ONLY, synthetic data, no real funds. Tenant derived from PostgreSQL-authorized hashed cookie, never request parameters.",
+    "title": "Local client portal read projection",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/portal-api/client/orders": {
+      "get": {
+        "description": "CLIENT_APPROVER with fresh MFA only; descending keyset, start at before=0; no tenant input.",
+        "operationId": "clientOrders",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "before",
+            "required": true,
+            "schema": {
+              "description": "0 for first page, otherwise previous next_before, int64 bounded",
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": true,
+            "schema": {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPage"
+                }
+              }
+            },
+            "description": "Authorized projection"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "INVALID_INPUT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "UNAUTHENTICATED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "FORBIDDEN"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "FORBIDDEN"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "UNAVAILABLE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "UNAVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "webCookie": []
+          }
+        ]
+      }
+    },
+    "/portal-api/client/overview": {
+      "get": {
+        "description": "All active client roles may read count only; detailed order capability is true only for fresh MFA approver.",
+        "operationId": "clientOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            },
+            "description": "Authorized projection"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "INVALID_INPUT"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "UNAUTHENTICATED"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "FORBIDDEN"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "FORBIDDEN"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "const": "UNAVAILABLE"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "UNAVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "webCookie": []
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:55502"
+    }
+  ]
+}

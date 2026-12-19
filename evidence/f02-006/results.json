@@ -1,0 +1,22 @@
+{
+  "scope": "U03A only, laboratory, PostgreSQL synthetic snapshots",
+  "postgres": "PASS",
+  "previous_f01_projection": "two canonical snapshots unchanged, previous MFA/tenant policy retested",
+  "browser": {
+    "U01": "7/7",
+    "U02": "6/6",
+    "U03A": "4/4 including actual database outage"
+  },
+  "frontend_unit": "19 prior + 4 new",
+  "rust_unit": "3/3 portal focal",
+  "build": "PASS",
+  "clippy": "PASS",
+  "lint": "PASS",
+  "no_go_real_funds": true,
+  "remaining": [
+    "U03B quote lifecycle",
+    "U03C wallet and funding",
+    "U03D orders, invoice and reconciliation",
+    "U03E integrated lifecycle and closure"
+  ]
+}

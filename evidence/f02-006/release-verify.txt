@@ -1,0 +1,4 @@
+target/release/frontend_identity: OK
+apps/enterprise-web/dist/assets/index-BMtjE2Pe.js: OK
+apps/enterprise-web/dist/assets/index-BZgu3pu_.css: OK
+apps/enterprise-web/dist/index.html: OK
