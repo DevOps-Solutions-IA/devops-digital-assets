@@ -1,0 +1,27 @@
+{
+  "external_certification": false,
+  "f01_after": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+  "f01_before": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+  "funds": false,
+  "git_ls_remote": "PASS_MATCH",
+  "github_commit_url": "https://github.com/DevOps-Solutions-IA/devops-digital-assets/commit/811124d91824a10fc285ec96985bb8c3626d439e",
+  "github_connector_fetch": "PASS_MATCH",
+  "human_visual_approval": "PENDING",
+  "main_after": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+  "main_before": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+  "pre_post_projectctl_verify": "PASS",
+  "previous_remote": null,
+  "production_authorized": false,
+  "publication": "D006_D009_NEW_DEDICATED_PHASE_REF_NO_FORCE",
+  "published_checkpoint_commit": "811124d91824a10fc285ec96985bb8c3626d439e",
+  "remote_branch": "refs/heads/phase/f02-enterprise-frontend",
+  "remote_ci": "NOT_CERTIFIED",
+  "sanitization": {
+    "findings": 40,
+    "history_scanner_exit": 1,
+    "unexplained": 0,
+    "verified_artifact_sha256_false_positives": 40
+  },
+  "technical_candidate": "fd01a4119556a14d3261bfca512dfabdf0265066",
+  "time_utc": "2026-12-19T05:27:47.307670+00:00"
+}

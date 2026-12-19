@@ -1,0 +1,52 @@
+{
+  "authorization": "evidence/f02-001/authorization.json",
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "811124d91824a10fc285ec96985bb8c3626d439e",
+  "candidate_sha": "fd01a4119556a14d3261bfca512dfabdf0265066",
+  "decision": "NO_GO_REAL_FUNDS",
+  "f01_anchor": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+  "frontend_contracts": {
+    "U01": "PARTIAL_LOCAL_PASS",
+    "U02": "NOT_STARTED",
+    "U03": "NOT_STARTED",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-002-PUBLISHED",
+  "manifest": "evidence/f02-002/manifest.json",
+  "next": "Owner inspect six actual U01 visual baselines, provide human design-quality approval or concrete feedback; implement dedicated reviewed U01 closure gate then U02 identity/navigation with real OIDC and PostgreSQL sessions.",
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-002",
+  "publication_receipt": "evidence/f02-002-publication/receipt.json",
+  "results": "evidence/f02-002/results.json",
+  "review": "evidence/f02-002/review.json",
+  "status": "U01_PARTIAL_LOCAL_PASS_REVIEWED_BUILD_PUBLISHED_D009"
+}
