@@ -1,0 +1,37 @@
+{
+  "browser": {
+    "U01": "7/7 in 008",
+    "U02": "6/6 in 008",
+    "U03A": "3/3 final 009",
+    "U03B": "4/4 final 009 including actual outage; distinct OIDC credentials and wrong possession proof rejection"
+  },
+  "browser_order_db_assertion": "op:ap:AWAITING_WALLET_AND_FUNDING:1 outbox:0 funding",
+  "dependency_locks_unchanged": true,
+  "draft_focus_revalidation": "PASS",
+  "external_certification": false,
+  "f01_affected_B16_B17": "PASS institutional OIDC/HTTP/SDK and observability recovery",
+  "frontend_build_lint": "PASS",
+  "frontend_unit": "27/27",
+  "http": {
+    "adverse_KYB_after_acceptance": "PASS",
+    "concurrent_idempotency": "PASS",
+    "distinct_approval": "PASS",
+    "immutable_terms_expiry": "PASS",
+    "one_approval_order_outbox": "PASS",
+    "tenant_roles_mfa_revocation": "PASS"
+  },
+  "http_response_schema_checks": 44,
+  "postgres_migrations": 22,
+  "production": false,
+  "real_funds": false,
+  "remaining": [
+    "U03C wallet management, verification and funding instructions",
+    "U03D order history, authorized invoices and reconciliation",
+    "U03E integrated full lifecycle acceptance and closure",
+    "U03A history pagination reset on periodic revalidation remains; quote draft only preserved in workspace memory"
+  ],
+  "rfq_model": "canonical persisted B15 model via PolicyStore",
+  "rust_release_clippy_fmt": "PASS",
+  "scope": "U03B laboratory quote lifecycle only",
+  "separate_resolver_acl": "PASS"
+}

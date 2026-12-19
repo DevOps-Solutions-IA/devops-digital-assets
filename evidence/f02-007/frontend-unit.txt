@@ -1,0 +1,10 @@
+RUN  v5.0.3 /home/wundah/devops-digital-assets/apps/enterprise-web
+
+ ✓ tests/quotes.unit.test.ts (4 tests) 4ms
+ ✓ tests/unit.test.ts (19 tests) 5ms
+ ✓ tests/portal.unit.test.ts (4 tests) 13ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  05:00:38
+   Duration  139ms (transform 73%, import 14%, tests 11%, worker 3%)

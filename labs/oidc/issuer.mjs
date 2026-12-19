@@ -11,6 +11,13 @@ const {createServer}=await import('node:http');
 const {writeFileSync}=await import('node:fs');
 const second=createPublicKey({key:Buffer.from(process.env.DDA_SECOND_PUBLIC,'base64'),format:'der',type:'spki'});
 const passwordDigest=Buffer.from(process.env.DDA_PASSWORD_HASH,'hex');
+const alternate=process.env.DDA_U03B_APPROVER_HASH&&process.env.DDA_U03B_APPROVER_PUBLIC?{
+ digest:Buffer.from(process.env.DDA_U03B_APPROVER_HASH,'hex'),
+ key:createPublicKey({key:Buffer.from(process.env.DDA_U03B_APPROVER_PUBLIC,'base64'),format:'der',type:'spki'})
+}:null;
+if(alternate&&(alternate.digest.length!==32||passwordDigest.length!==32||timingSafeEqual(alternate.digest,passwordDigest)||alternate.key.export({format:'der',type:'spki'}).equals(second.export({format:'der',type:'spki'}))))throw new Error('distinct laboratory credentials required');
+const recognized=id=>id==='synthetic-subject'||(alternate!==null&&id==='synthetic-approver');
+
 writeFileSync(process.env.DDA_PIN,JSON.stringify({kid:key.kid,n:key.n,e:key.e}),{flag:'wx',mode:0o600});
 const provider=new Provider(issuer,{
  clients:[{client_id:'dda-local-client',require_auth_time:true,redirect_uris:['http://127.0.0.1:55487/callback'],response_types:['code'],grant_types:['authorization_code'],token_endpoint_auth_method:'none',id_token_signed_response_alg:'RS256'}],
@@ -20,7 +27,7 @@ const provider=new Provider(issuer,{
  cookies:{keys:[randomBytes(32).toString('hex')]},
  interactions:{url:(_ctx,i)=>'/interaction/'+i.uid},
 
- async findAccount(_ctx,id){if(id!=='synthetic-subject')return undefined;return {accountId:id,async claims(){return {sub:id}}};}
+ async findAccount(_ctx,id){if(!recognized(id))return undefined;return {accountId:id,async claims(){return {sub:id}}};}
 });
 
 const handler=provider.callback();
@@ -77,17 +84,20 @@ const server=createServer({maxHeaderSize:8192,headersTimeout:3000,requestTimeout
   if(prompt.name==='login'){
    if(!form.has('password'))return deny();
    const digest=createHash('sha256').update(form.get('password')||'').digest();
-   if(!timingSafeEqual(digest,passwordDigest))return deny('password');
+   const primary=timingSafeEqual(digest,passwordDigest);
+   if(!primary&&!(alternate&&timingSafeEqual(digest,alternate.digest)))return deny('password');
+   const accountId=primary?'synthetic-subject':'synthetic-approver';
+   const possessionKey=primary?second:alternate.key;
    const proof=form.get('proof');
    const amr=['pwd'];
    if(proof!==null&&!(process.env.DDA_WEB_INTERACTION==='1'&&proof==='')){
     const signature=Buffer.from(proof,'base64');
-    if(signature.length!==64||signature.toString('base64')!==proof||!verify(null,Buffer.from('DDA_LAB_LOGIN_V1:'+attempt.challenge),second,signature))return deny('proof');
+    if(signature.length!==64||signature.toString('base64')!==proof||!verify(null,Buffer.from('DDA_LAB_LOGIN_V1:'+attempt.challenge),possessionKey,signature))return deny('proof');
     amr.push('mfa','swk');
    }
-   return await provider.interactionFinished(req,res,{login:{accountId:'synthetic-subject',amr}},{mergeWithLastSubmission:false});
+   return await provider.interactionFinished(req,res,{login:{accountId,amr}},{mergeWithLastSubmission:false});
   }
-  if(prompt.name!=='consent'||session.accountId!=='synthetic-subject')return deny();
+  if(prompt.name!=='consent'||!recognized(session.accountId))return deny();
   const grant=grantId?await provider.Grant.find(grantId):new provider.Grant({accountId:session.accountId,clientId:params.client_id});
   if(process.env.DDA_WEB_INTERACTION==='1'){
    const details=prompt.details||{};

@@ -4,6 +4,8 @@ import {Link,Navigate,useLocation,useNavigate,useParams} from 'react-router'
 import {Layers3,ShieldCheck,LogOut,Moon,Sun,Globe,RefreshCw,Building2} from 'lucide-react'
 import {Button,Field,Status} from './ui'
 import {PortalDashboard} from './portal-ui'
+import {QuotePanel} from './quotes-ui'
+import type {QuoteDraft} from './quotes-ui'
 import {localeFromPath,initialTheme} from './i18n'
 import type {Locale} from './i18n'
 import {authorize,login,logout,session,IdentityError} from './identity'
@@ -41,6 +43,7 @@ export function Login(){
 export function Workspace(){
  const loc=useLocation(),nav=useNavigate(),locale=localeFromPath(loc.pathname),t=locale==='es'?es:en
  const {area}=useParams(),scope:Scope|undefined=area==='client'||area==='admin'?area:undefined
+ const [draft,setDraft]=useState<{scope:string;values:QuoteDraft}>()
  const [value,setValue]=useState<Session>(),[outcome,setOutcome]=useState<'loading'|'ready'|'unauthenticated'|'forbidden'|'unavailable'>('loading'),[attempt,setAttempt]=useState(0),[loggingOut,setLoggingOut]=useState(false),[logoutError,setLogoutError]=useState(false)
  useEffect(()=>{
   let active=true;const ctrl=new AbortController();setValue(undefined);setOutcome('loading')
@@ -49,7 +52,7 @@ export function Workspace(){
    const result=await session(ctrl.signal)
    if(scope){const authorized=await authorize(scope,ctrl.signal);if(authorized.tenant!==result.tenant)throw new IdentityError(403)}
    if(active){setValue(result);setOutcome('ready')}
-  }catch(e){if(active){setOutcome(e instanceof IdentityError&&e.status===401?'unauthenticated':e instanceof IdentityError&&e.status===403?'forbidden':'unavailable')}}finally{clearTimeout(timer)}}
+  }catch(e){if(active){setDraft(undefined);setOutcome(e instanceof IdentityError&&e.status===401?'unauthenticated':e instanceof IdentityError&&e.status===403?'forbidden':'unavailable')}}finally{clearTimeout(timer)}}
   void check()
   // Revalidate on focus and after a bounded interval; expired/revoked state is never a durable browser authority.
   const validate=()=>setAttempt(a=>a+1)
@@ -57,14 +60,14 @@ export function Workspace(){
   const refresh=setInterval(validate,30000)
   return()=>{active=false;ctrl.abort();clearTimeout(timer);clearInterval(refresh);window.removeEventListener('focus',validate)}
  },[scope,attempt])
- async function signout(){setLoggingOut(true);setLogoutError(false);try{await logout();nav('/'+locale+'/login',{replace:true})}catch{setLogoutError(true);setLoggingOut(false)}}
+ async function signout(){setLoggingOut(true);setLogoutError(false);try{await logout();setDraft(undefined);nav('/'+locale+'/login',{replace:true})}catch{setLogoutError(true);setLoggingOut(false)}}
  if(area&&!scope)return <Navigate to={'/'+locale+'/workspace'} replace/>
  if(outcome==='unauthenticated')return <Navigate to={'/'+locale+'/login'} replace/>
  return <Shell><section className="panel identity-workspace"><h1>{scope?t[scope]:t.workspace}</h1>
  {outcome==='loading'?<div role="status"><Status tone="info">{t.check}</Status></div>:outcome==='forbidden'?<><div role="alert"><Status tone="danger">{t.forbidden}</Status></div><Link className="button button--secondary" to={'/'+locale+'/workspace'}>{t.back}</Link></>:outcome==='unavailable'?<><div role="alert"><Status tone="danger">{t.unavailable}</Status></div><Button onClick={()=>setAttempt(a=>a+1)}><RefreshCw size={16}/>{t.retry}</Button></>:value&&<>
  <div role="status"><Status tone="success">{scope?t.scope:t.session}</Status></div>
  <dl className="identity-details"><div><dt>{t.organization}</dt><dd><Building2 size={16} aria-hidden="true"/>{value.tenant}</dd></div><div><dt>{t.role}</dt><dd>{roleNames[locale][value.role]}</dd></div><div><dt>{t.mfa}</dt><dd>{value.mfa?t.yes:t.no}</dd></div><div><dt>{t.expires}</dt><dd>{new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'}).format(new Date(value.expires_at*1000))} UTC</dd></div></dl>
- {scope==='client'&&<PortalDashboard key={value.tenant+':'+value.role} locale={locale}/>}
+ {scope==='client'&&<><PortalDashboard key={value.tenant+':'+value.role} locale={locale}/><QuotePanel key={value.tenant+':'+value.role+':quotes'} locale={locale} role={value.role} mfa={value.mfa} draft={draft?.scope===value.tenant+':'+value.role?draft.values:{caseRef:'',wallet:'',amount:''}} updateDraft={values=>setDraft({scope:value.tenant+':'+value.role,values})}/></>}
  {scope?<><p>{t.limited}</p><Link className="button button--secondary" to={'/'+locale+'/workspace'}>{t.back}</Link></>:<nav className="identity-links" aria-label={t.workspace}>{value.client&&<Link className="button button--primary" to={'/'+locale+'/workspace/client'}>{t.client}</Link>}{value.admin&&<Link className="button button--primary" to={'/'+locale+'/workspace/admin'}>{t.admin}</Link>}</nav>}
  <p>{t.switchOrg}</p>{logoutError&&<div role="alert"><Status tone="danger">{t.unavailable}</Status></div>}<Button onClick={signout} busy={loggingOut}><LogOut size={16} aria-hidden="true"/>{t.logout}</Button>
  </>}</section></Shell>

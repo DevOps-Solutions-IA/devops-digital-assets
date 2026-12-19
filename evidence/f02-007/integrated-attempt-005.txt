@@ -1,0 +1,34 @@
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+PASS: untrusted role cannot post
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+PASS: inactive membership fail closed
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+PASS: persistent compliance review slice
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+PASS resolver role cannot read raw sessions, quota or orders
+PASS F01 client status byte-equal before and after migration (2 existing status cases)
+psql:database/tests/portal_u03a_assert.sql:34: NOTICE:  PASS: role/MFA, admin, unknown/revoked/expired/malformed handles, three tenant summaries
+psql:database/tests/portal_u03a_assert.sql:34: NOTICE:  PASS: ordered pagination, exact amounts, canonical review/awaiting states, isolated rows, bounded cursor, allowlisted fields
+psql:database/tests/portal_u03a_assert.sql:34: NOTICE:  PASS: no raw tenant helper, order, session, ledger or write privileges
+psql:database/tests/portal_u03a_assert.sql:42: NOTICE:  PASS: original F01 client status, MFA and cross-tenant denial
+PASS: inactive member and organization fail closed
+PASS U03A PostgreSQL projection; snapshots are synthetic, not lifecycle acceptance
+PASS U03B separate resolver, role scope, expired/revoked handles and no raw privileges
+     Running tests/portal_quote_model.rs (target/debug/deps/portal_quote_model-c3188b67bc2e346a)
+PASS U03B versioned B15 model persisted through canonical PolicyStore
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+{"mode":"LAB_ONLY","real_funds":false,"status":"ready"}
+Running 3 tests using 1 worker
+[1/3] [chromium] › tests/portal.spec.ts:36:1 › operator sees only own aggregate and denies tampering; bilingual portal
+[2/3] [chromium] › tests/portal.spec.ts:56:1 › real MFA approver sees exact large amounts, tenant isolation and mobile
+[3/3] [chromium] › tests/portal.spec.ts:86:1 › approver without MFA cannot read details; viewer empty; admin denied
+  3 passed (3.2s)
+Running 2 tests using 1 worker
+[1/2] [chromium] › tests/portal-quotes.spec.ts:39:1 › actual OIDC operator quote, distinct approver, exact terms and bilingual UI
+[2/2] [chromium] › tests/portal-quotes.spec.ts:78:1 › no MFA does not expose mutation controls; foreign Origin rejected; viewer and revoked cookies denied
+  2 passed (4.3s)
+[1/1] [chromium] › tests/portal-quotes.spec.ts:95:1 › actual quote database outage hides rows and rejects reads and writes
+  1 passed (1.4s)
+PASS U03B real OIDC, PostgreSQL, private worker, browser and affected regressions

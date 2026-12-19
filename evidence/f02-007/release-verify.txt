@@ -1,0 +1,6 @@
+target/release/frontend_identity: OK
+target/release/institutional_api: OK
+target/release/portal_quote: OK
+apps/enterprise-web/dist/assets/index-BVz1BCxi.js: OK
+apps/enterprise-web/dist/assets/index-Cij2ER4n.css: OK
+apps/enterprise-web/dist/index.html: OK

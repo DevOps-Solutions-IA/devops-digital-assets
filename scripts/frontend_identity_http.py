@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local-only identity and strictly read-only client portal BFF. Secrets remain in private pipes."""
+"""Local-only identity, client reads and scoped laboratory quotes BFF. Secrets remain in private pipes."""
 import http.server
 import json
 import os
@@ -15,6 +15,9 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1]
 WORKER=ROOT/"target/release/frontend_identity"
+QUOTE_WORKER=ROOT/"target/release/portal_quote"
+QUOTE_ID=re.compile(r"[A-Za-z0-9_-]{1,128}")
+QUOTE_PATH=re.compile(r"/portal-api/client/quotes/([A-Za-z0-9_-]{1,128})(?:/(accept|approve))?")
 ISSUER="http://127.0.0.1:55486"
 CALLBACK="http://127.0.0.1:55487/callback"
 WEB="http://127.0.0.1:55502"
@@ -71,6 +74,17 @@ def one(action,handle,fields=None):
         return response(p)
     except PermissionError as exc:raise OSError("web session database unavailable") from exc
     finally:terminate(p)
+def quote_worker(operation,handle,resource=None,key=None,data=None):
+    # One bounded private pipe; the browser cannot choose operation or pass a token.
+    env={"DDA_API_SOCKET":os.environ["DDA_WEB_SOCKET"],"DDA_API_PGPORT":os.environ["DDA_WEB_PGPORT"]}
+    wire=json.dumps({"operation":operation,"handle":handle,"resource":resource,"idempotency_key":key,"body":data if data is not None else {}},separators=(",",":")).encode()
+    out=subprocess.run([str(QUOTE_WORKER)],input=wire,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=env,timeout=16,check=True).stdout
+    if not 0<len(out)<=32768:raise OSError("quote response")
+    try:r=parse_json(out)
+    except (ValueError,UnicodeError) as exc:raise OSError("quote response") from exc
+    if not isinstance(r,dict) or set(r)!={"status","body"} or type(r["status"]) is not int or r["status"] not in (200,201,400,401,403,409,422,429,503) or not isinstance(r["body"],dict):
+        raise OSError("quote response")
+    return r
 def request_json(path,form=None):
     assert path in ("/.well-known/openid-configuration","/jwks","/token")
     body=urllib.parse.urlencode(form).encode() if form is not None else None
@@ -123,6 +137,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         for c in cookies:self.send_header("Set-Cookie",c)
         self.end_headers()
         if payload:self.wfile.write(payload)
+    def quote_reply(self,operation,resource=None,key=None,data=None):
+        if self.single("Authorization") is not None:return self.reply(400,{"code":"INVALID_INPUT"})
+        handle=self.read_cookie(COOKIE)
+        if not handle:return self.reply(401,{"code":"UNAUTHENTICATED"})
+        result=quote_worker(operation,handle,resource,key,data)
+        return self.reply(result["status"],result["body"],cookies=[cookie(COOKIE,"","/portal-api",0)] if result["status"]==401 else ())
     def dispatch(self):
         try:
             if self.single("Host")!="127.0.0.1:55487" or self.request_version!="HTTP/1.1" or self.single("Transfer-Encoding") or self.single("Expect") or len(self.path)>2048:raise ValueError("framing")
@@ -135,6 +155,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if n is None or not re.fullmatch(r"[1-9][0-9]{0,3}",n) or int(n)>1024:raise ValueError("length")
                 data=parse_json(self.rfile.read(int(n)))
                 if not isinstance(data,dict) or u.query:raise ValueError("body")
+                if u.path=="/portal-api/client/quotes" or QUOTE_PATH.fullmatch(u.path):
+                    if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                    key=self.single("Idempotency-Key")
+                    if u.path=="/portal-api/client/quotes":
+                        if not key or not QUOTE_ID.fullmatch(key):raise ValueError("idempotency")
+                        return self.quote_reply("requestQuote",key=key,data=data)
+                    match=QUOTE_PATH.fullmatch(u.path)
+                    resource,action=match.groups()
+                    if action=="accept":
+                        if key is not None:raise ValueError("unexpected key")
+                        return self.quote_reply("acceptQuote",resource=resource,data=data)
+                    if action=="approve":
+                        if not key or not QUOTE_ID.fullmatch(key):raise ValueError("idempotency")
+                        return self.quote_reply("approveQuote",resource=resource,key=key,data=data)
+                    return self.reply(405,{"code":"METHOD_NOT_ALLOWED"})
                 if u.path=="/portal-api/login":
                     if set(data)!={"tenant","locale"} or not isinstance(data["tenant"],str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}",data["tenant"]) or data["locale"] not in ("es","en"):raise ValueError("login")
                     # Refuse replacing an active session; switch organization only after logout.
@@ -176,6 +211,20 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 except Exception:
                     return self.reply(303,location=WEB+"/"+locale+"/login?failed=1",cookies=[cookie(LOGIN,"","/callback",0)])
                 finally:terminate(p)
+            if u.path in ("/portal-api/client/quotes","/portal-api/client/quote-options") or QUOTE_PATH.fullmatch(u.path):
+                if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                if self.single("Idempotency-Key") is not None:raise ValueError("unexpected key")
+                if u.path=="/portal-api/client/quotes":
+                    q=urllib.parse.parse_qs(u.query,strict_parsing=True,max_num_fields=2,keep_blank_values=True)
+                    if set(q)!={"before","limit"} or any(len(v)!=1 for v in q.values()):raise ValueError("page")
+                    before,limit=q["before"][0],q["limit"][0]
+                    if (before and not QUOTE_ID.fullmatch(before)) or not re.fullmatch(r"[1-9]|1[0-9]|20",limit):raise ValueError("page")
+                    return self.quote_reply("listQuotes",data={"before":before,"limit":int(limit)})
+                if u.query:raise ValueError("query")
+                if u.path=="/portal-api/client/quote-options":return self.quote_reply("quoteOptions")
+                resource,action=QUOTE_PATH.fullmatch(u.path).groups()
+                if action is not None:return self.reply(405,{"code":"METHOD_NOT_ALLOWED"})
+                return self.quote_reply("getQuote",resource=resource)
             if u.path in ("/portal-api/client/overview","/portal-api/client/orders"):
                 if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") == "cross-site":
                     return self.reply(403,{"code":"FORBIDDEN"})

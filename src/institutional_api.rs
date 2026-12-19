@@ -515,6 +515,246 @@ impl App {
         }
     }
 }
+// The portal worker is a distinct private entry point. Its envelope has no
+// institutional token, tenant, role, pricing or provider fields.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PortalQuoteRequest {
+    operation: String,
+    handle: String,
+    resource: Option<String>,
+    idempotency_key: Option<String>,
+    body: Value,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PortalCursor {
+    before: String,
+    limit: i32,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PortalQuoteView {
+    quote_id: String,
+    principal: WireMoney,
+    delivery: WireMoney,
+    fee: WireMoney,
+    total: WireMoney,
+    terms_hash: String,
+    expires_at: u64,
+    wallet_ref: String,
+    fee_bps: u16,
+}
+fn portal_money(w: WireMoney) -> Result<Value> {
+    let a = w.amount().map_err(|_| UNAVAILABLE)?;
+    let network = match a.asset() {
+        Asset::Usd | Asset::Cop => "FIAT",
+        Asset::UsdcEthereum | Asset::UsdtEthereum => "ETHEREUM",
+        Asset::UsdtTron => "TRON",
+    };
+    Ok(
+        json!({"asset":a.asset().code(),"minor_units":a.units().to_string(),"network":network,"scale":a.asset().scale()}),
+    )
+}
+fn portal_quote_view(v: Value) -> Result<Value> {
+    let q: PortalQuoteView = serde_json::from_value(v).map_err(|_| UNAVAILABLE)?;
+    if !id(&q.quote_id)
+        || !id(&q.wallet_ref)
+        || !hash(&q.terms_hash)
+        || q.expires_at == 0
+        || q.expires_at > 8640000000000
+        || q.fee_bps > 10000
+        || q.principal.asset != q.fee.asset
+        || q.principal.asset != q.total.asset
+    {
+        return Err(UNAVAILABLE);
+    }
+    Ok(
+        json!({"quote_id":q.quote_id,"principal":portal_money(q.principal)?,
+        "delivery":portal_money(q.delivery)?,"fee":portal_money(q.fee)?,"total":portal_money(q.total)?,
+        "terms_hash":q.terms_hash,"expires_at":q.expires_at,"wallet_ref":q.wallet_ref,"fee_bps":q.fee_bps}),
+    )
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct QuoteListItem {
+    quote_id: String,
+    status: String,
+    expires_at: u64,
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct QuotePage {
+    items: Vec<QuoteListItem>,
+    next_before: Option<String>,
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct CaseRef {
+    case_ref: String,
+    asset: Asset,
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct WalletRef {
+    wallet_ref: String,
+    asset: Asset,
+}
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct QuoteOptions {
+    cases: Vec<CaseRef>,
+    wallets: Vec<WalletRef>,
+}
+fn portal_page(v: Value) -> Result<Value> {
+    let p: QuotePage = serde_json::from_value(v).map_err(|_| UNAVAILABLE)?;
+    if p.items.len() > 20
+        || p.items.iter().any(|x| {
+            !id(&x.quote_id)
+                || x.expires_at == 0
+                || x.expires_at > 8640000000000
+                || !matches!(
+                    x.status.as_str(),
+                    "OFFERED" | "ACCEPTED" | "APPROVED" | "EXPIRED"
+                )
+        })
+        || p.items.windows(2).any(|w| w[0].quote_id <= w[1].quote_id)
+        || p.next_before
+            .as_ref()
+            .is_some_and(|n| p.items.last().map(|x| &x.quote_id) != Some(n))
+    {
+        return Err(UNAVAILABLE);
+    }
+    serde_json::to_value(p).map_err(|_| UNAVAILABLE)
+}
+fn portal_options(v: Value) -> Result<Value> {
+    let p: QuoteOptions = serde_json::from_value(v).map_err(|_| UNAVAILABLE)?;
+    if p.cases.len() > 50
+        || p.wallets.len() > 50
+        || p.cases
+            .iter()
+            .any(|x| !id(&x.case_ref) || !matches!(x.asset, Asset::Usd | Asset::Cop))
+        || p.wallets.iter().any(|x| {
+            !id(&x.wallet_ref)
+                || !matches!(
+                    x.asset,
+                    Asset::UsdcEthereum | Asset::UsdtEthereum | Asset::UsdtTron
+                )
+        })
+    {
+        return Err(UNAVAILABLE);
+    }
+    serde_json::to_value(p).map_err(|_| UNAVAILABLE)
+}
+impl App {
+    fn handle_portal_quote(&self, r: PortalQuoteRequest) -> Result<Response> {
+        let op = r.operation.as_str();
+        // Strict shapes even for a private pipe; not a general-purpose proxy.
+        let empty = r.body.as_object().is_some_and(|m| m.is_empty());
+        let has_res = r.resource.as_deref().is_some_and(id);
+        let has_key = r.idempotency_key.as_deref().is_some_and(id);
+        let valid = match op {
+            "requestQuote" => r.resource.is_none() && has_key,
+            "getQuote" => has_res && r.idempotency_key.is_none() && empty,
+            "acceptQuote" => has_res && r.idempotency_key.is_none(),
+            "approveQuote" => has_res && has_key,
+            "listQuotes" => r.resource.is_none() && r.idempotency_key.is_none(),
+            "quoteOptions" => r.resource.is_none() && r.idempotency_key.is_none() && empty,
+            _ => false,
+        };
+        if !valid {
+            return Err(INVALID);
+        }
+        if r.handle.len() != 43 || !id(&r.handle) {
+            return Err(AUTH);
+        }
+        let s: String = self
+            .connect("lab_portal_quote_resolver")?
+            .query_one("SELECT portal.quote_session($1)", &[&r.handle])
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?;
+        if !uuid(&s) {
+            return Err(UNAVAILABLE);
+        }
+        if matches!(op, "listQuotes" | "quoteOptions") {
+            let auth = self.authority(&s)?;
+            let role = auth.role.as_str();
+            let out = if op == "listQuotes" {
+                if !matches!(role, "CLIENT_OPERATOR" | "CLIENT_APPROVER") {
+                    return Err(DENIED);
+                }
+                let cursor: PortalCursor = body(r.body)?;
+                if (!cursor.before.is_empty() && !id(&cursor.before))
+                    || !(1..=20).contains(&cursor.limit)
+                {
+                    return Err(INVALID);
+                }
+                let v = self
+                    .connect(&auth.login)?
+                    .query_one(
+                        "SELECT portal.quote_page($1::text::uuid,$2,$3,$4)",
+                        &[&s, &role, &cursor.before, &cursor.limit],
+                    )
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                portal_page(v)?
+            } else {
+                if role != "CLIENT_OPERATOR" {
+                    return Err(DENIED);
+                }
+                let v = self
+                    .connect(&auth.login)?
+                    .query_one("SELECT portal.quote_options($1::text::uuid)", &[&s])
+                    .map_err(db)?
+                    .try_get(0)
+                    .map_err(db)?;
+                portal_options(v)?
+            };
+            return Ok(Response {
+                status: 200,
+                body: out,
+            });
+        }
+        let quotation = matches!(op, "requestQuote" | "getQuote");
+        // Existing institutional authorization, source binding, model, RFQ,
+        // pricing, idempotency and order engine remain the only write path.
+        let mut out = self.handle(Request {
+            operation: r.operation,
+            token: Some(s),
+            idempotency_key: r.idempotency_key,
+            resource: r.resource,
+            body: r.body,
+        })?;
+        if quotation {
+            out.body = portal_quote_view(out.body)?;
+        }
+        Ok(out)
+    }
+}
+pub fn run_portal_quotes() {
+    let result = (|| {
+        let mut input = Vec::new();
+        io::stdin()
+            .take(4097)
+            .read_to_end(&mut input)
+            .map_err(|_| INVALID)?;
+        if input.len() > 4096 {
+            return Err(INVALID);
+        }
+        let r: PortalQuoteRequest = serde_json::from_slice(&input).map_err(|_| INVALID)?;
+        App::from_env()?.handle_portal_quote(r)
+    })();
+    let reply = result.unwrap_or_else(|Fault(status, code)| Response {
+        status,
+        body: json!({"code":code}),
+    });
+    if let Ok(s) = serde_json::to_string(&reply) {
+        println!("{s}");
+    }
+}
+
 fn simulate(
     principal: Amount,
     target: Asset,
