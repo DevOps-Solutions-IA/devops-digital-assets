@@ -16,6 +16,9 @@ import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 WORKER=ROOT/"target/release/frontend_identity"
 QUOTE_WORKER=ROOT/"target/release/portal_quote"
+WALLET_WORKER=ROOT/"target/release/portal_wallet"
+WALLET_PATH=re.compile(r"/portal-api/client/wallets/([A-Za-z0-9_-]{1,128})/(challenge|proof|revoke)")
+FUNDING_PATH=re.compile(r"/portal-api/client/orders/([1-9][0-9]{0,18})/funding")
 QUOTE_ID=re.compile(r"[A-Za-z0-9_-]{1,128}")
 QUOTE_PATH=re.compile(r"/portal-api/client/quotes/([A-Za-z0-9_-]{1,128})(?:/(accept|approve))?")
 ISSUER="http://127.0.0.1:55486"
@@ -74,11 +77,11 @@ def one(action,handle,fields=None):
         return response(p)
     except PermissionError as exc:raise OSError("web session database unavailable") from exc
     finally:terminate(p)
-def quote_worker(operation,handle,resource=None,key=None,data=None):
+def quote_worker(operation,handle,resource=None,key=None,data=None,worker=QUOTE_WORKER):
     # One bounded private pipe; the browser cannot choose operation or pass a token.
     env={"DDA_API_SOCKET":os.environ["DDA_WEB_SOCKET"],"DDA_API_PGPORT":os.environ["DDA_WEB_PGPORT"]}
     wire=json.dumps({"operation":operation,"handle":handle,"resource":resource,"idempotency_key":key,"body":data if data is not None else {}},separators=(",",":")).encode()
-    out=subprocess.run([str(QUOTE_WORKER)],input=wire,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=env,timeout=16,check=True).stdout
+    out=subprocess.run([str(worker)],input=wire,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=env,timeout=16,check=True).stdout
     if not 0<len(out)<=32768:raise OSError("quote response")
     try:r=parse_json(out)
     except (ValueError,UnicodeError) as exc:raise OSError("quote response") from exc
@@ -143,6 +146,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not handle:return self.reply(401,{"code":"UNAUTHENTICATED"})
         result=quote_worker(operation,handle,resource,key,data)
         return self.reply(result["status"],result["body"],cookies=[cookie(COOKIE,"","/portal-api",0)] if result["status"]==401 else ())
+    def wallet_reply(self,operation,resource=None,data=None):
+        if self.single("Authorization") is not None or self.single("Idempotency-Key") is not None:return self.reply(400,{"code":"INVALID_INPUT"})
+        handle=self.read_cookie(COOKIE)
+        if not handle:return self.reply(401,{"code":"UNAUTHENTICATED"})
+        result=quote_worker(operation,handle,resource,data=data,worker=WALLET_WORKER)
+        return self.reply(result["status"],result["body"],cookies=[cookie(COOKIE,"","/portal-api",0)] if result["status"]==401 else ())
     def dispatch(self):
         try:
             if self.single("Host")!="127.0.0.1:55487" or self.request_version!="HTTP/1.1" or self.single("Transfer-Encoding") or self.single("Expect") or len(self.path)>2048:raise ValueError("framing")
@@ -155,6 +164,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if n is None or not re.fullmatch(r"[1-9][0-9]{0,3}",n) or int(n)>1024:raise ValueError("length")
                 data=parse_json(self.rfile.read(int(n)))
                 if not isinstance(data,dict) or u.query:raise ValueError("body")
+                if WALLET_PATH.fullmatch(u.path):
+                    if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                    wallet,action=WALLET_PATH.fullmatch(u.path).groups()
+                    return self.wallet_reply({"challenge":"walletChallenge","proof":"walletProof","revoke":"walletRevoke"}[action],wallet,data)
                 if u.path=="/portal-api/client/quotes" or QUOTE_PATH.fullmatch(u.path):
                     if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
                     key=self.single("Idempotency-Key")
@@ -211,6 +224,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 except Exception:
                     return self.reply(303,location=WEB+"/"+locale+"/login?failed=1",cookies=[cookie(LOGIN,"","/callback",0)])
                 finally:terminate(p)
+            if u.path=="/portal-api/client/wallets" or FUNDING_PATH.fullmatch(u.path):
+                if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                if u.path=="/portal-api/client/wallets":
+                    q=urllib.parse.parse_qs(u.query,strict_parsing=True,max_num_fields=2,keep_blank_values=True)
+                    if set(q)!={"after","limit"} or any(len(v)!=1 for v in q.values()):raise ValueError("page")
+                    after,limit=q["after"][0],q["limit"][0]
+                    if (after and not QUOTE_ID.fullmatch(after)) or not re.fullmatch(r"[1-9]|1[0-9]|20",limit):raise ValueError("page")
+                    return self.wallet_reply("walletPage",data={"after":after,"limit":int(limit)})
+                if u.query:raise ValueError("query")
+                return self.wallet_reply("fundingInstruction",FUNDING_PATH.fullmatch(u.path).group(1))
             if u.path in ("/portal-api/client/quotes","/portal-api/client/quote-options") or QUOTE_PATH.fullmatch(u.path):
                 if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
                 if self.single("Idempotency-Key") is not None:raise ValueError("unexpected key")

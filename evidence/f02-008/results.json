@@ -1,0 +1,27 @@
+{
+  "browser": {
+    "U03A": "3/3 affected browser regressions",
+    "U03B": "3/3 affected browser regressions",
+    "U03C": "3/3 including actual PostgreSQL outage"
+  },
+  "dependencies_unchanged": true,
+  "external_certification": false,
+  "f01_affected_B16_B17": "PASS sequential rerun",
+  "frontend_typecheck_build_lint": "PASS",
+  "frontend_unit": "31/31",
+  "governance": "PASS 39 events, 60 historical seals",
+  "http_response_schema_checks": 46,
+  "openapi": "PASS",
+  "postgres_migrations": 23,
+  "production": false,
+  "real_funds": false,
+  "remaining": [
+    "U03C new wallet administrative admission and canonical order-specific proof",
+    "U03D history invoice reconciliation",
+    "U03E integrated acceptance",
+    "U04-U07",
+    "No real blockchain ownership; F03/F04 blocked"
+  ],
+  "rust_release_fmt_clippy": "PASS",
+  "scope": "U03C_PARTIAL laboratory pre-allowlisted key proof, revocation, funding read"
+}

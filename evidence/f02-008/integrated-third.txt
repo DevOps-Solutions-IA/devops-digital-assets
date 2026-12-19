@@ -1,0 +1,17 @@
+PASS resolver role cannot read raw sessions, quota or orders
+PASS F01 client status byte-equal before and after migration (2 existing status cases)
+PASS U03A PostgreSQL projection; snapshots are synthetic, not lifecycle acceptance
+PASS U03B separate resolver, role scope, expired/revoked handles and no raw privileges
+PASS U03C dedicated verifier has no raw reads or canonical bank/order proof grants
+PASS U03B versioned B15 model persisted through canonical PolicyStore
+PASS wallet key challenge persisted, server nonce, network binding, concurrent issuance, wrong key/session/tenant and replay
+PASS expired proof, MFA/role revocation, idempotent revoke, tenant isolation and immutable audit
+PASS approved-order exact funding projection, canonical bank reference, no browser bank event, cross-tenant denial
+PASS HTTP responses: 42
+PASS U03C laboratory wallet ownership, revocation and funding projection
+Running 2 tests using 1 worker
+  2 passed (2.6s)
+Running 3 tests using 1 worker
+  3 passed (3.6s)
+Running 3 tests using 1 worker
+  3 passed (4.6s)

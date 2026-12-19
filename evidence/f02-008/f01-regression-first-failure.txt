@@ -1,0 +1,3 @@
+local OIDC exchange failed (details suppressed)
+test institutional_oidc_http ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s

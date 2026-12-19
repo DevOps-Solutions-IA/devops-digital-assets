@@ -233,25 +233,43 @@ struct App {
     port: u16,
     secrets: Secrets,
 }
+fn lab_endpoint() -> Result<(PathBuf, u16)> {
+    let socket = PathBuf::from(env::var("DDA_API_SOCKET").map_err(|_| UNAVAILABLE)?);
+    let root = Path::new("/home/wundah/devops-digital-assets/target")
+        .canonicalize()
+        .map_err(|_| UNAVAILABLE)?;
+    let socket = socket.canonicalize().map_err(|_| UNAVAILABLE)?;
+    if !socket.starts_with(root) || socket.file_name().and_then(|n| n.to_str()) != Some("socket") {
+        return Err(UNAVAILABLE);
+    }
+    let port = env::var("DDA_API_PGPORT")
+        .map_err(|_| UNAVAILABLE)?
+        .parse()
+        .map_err(|_| UNAVAILABLE)?;
+    if port == 0 {
+        return Err(UNAVAILABLE);
+    }
+    Ok((socket, port))
+}
+fn connect_lab(socket: &Path, port: u16, login: &str) -> Result<Client> {
+    if !id(login) || !login.starts_with("lab_") {
+        return Err(UNAVAILABLE);
+    }
+    let mut c = Config::new();
+    c.host_path(socket)
+        .port(port)
+        .user(login)
+        .dbname("postgres")
+        .connect_timeout(Duration::from_secs(3))
+        .options("-c statement_timeout=5000 -c lock_timeout=3000");
+    let start = Instant::now();
+    let result = c.connect(NoTls).map_err(db);
+    trace_connection(start, result.is_ok());
+    result
+}
 impl App {
     fn from_env() -> Result<Self> {
-        let socket = PathBuf::from(env::var("DDA_API_SOCKET").map_err(|_| UNAVAILABLE)?);
-        let root = Path::new("/home/wundah/devops-digital-assets/target")
-            .canonicalize()
-            .map_err(|_| UNAVAILABLE)?;
-        let socket = socket.canonicalize().map_err(|_| UNAVAILABLE)?;
-        if !socket.starts_with(root)
-            || socket.file_name().and_then(|n| n.to_str()) != Some("socket")
-        {
-            return Err(UNAVAILABLE);
-        }
-        let port = env::var("DDA_API_PGPORT")
-            .map_err(|_| UNAVAILABLE)?
-            .parse()
-            .map_err(|_| UNAVAILABLE)?;
-        if port == 0 {
-            return Err(UNAVAILABLE);
-        }
+        let (socket, port) = lab_endpoint()?;
         let secrets = Secrets::load(&socket)?;
         Ok(Self {
             socket,
@@ -260,20 +278,7 @@ impl App {
         })
     }
     fn connect(&self, login: &str) -> Result<Client> {
-        if !id(login) || !login.starts_with("lab_") {
-            return Err(UNAVAILABLE);
-        }
-        let mut c = Config::new();
-        c.host_path(&self.socket)
-            .port(self.port)
-            .user(login)
-            .dbname("postgres")
-            .connect_timeout(Duration::from_secs(3))
-            .options("-c statement_timeout=5000 -c lock_timeout=3000");
-        let start = Instant::now();
-        let result = c.connect(NoTls).map_err(db);
-        trace_connection(start, result.is_ok());
-        result
+        connect_lab(&self.socket, self.port, login)
     }
     fn authority(&self, s: &str) -> Result<Authority> {
         let v: Value = self
@@ -752,6 +757,161 @@ pub fn run_portal_quotes() {
     });
     if let Ok(s) = serde_json::to_string(&reply) {
         println!("{s}");
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WalletPageInput {
+    after: String,
+    limit: i32,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WalletProofInput {
+    nonce: String,
+    signature: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WalletProofContext {
+    message: String,
+    public_key: String,
+}
+fn decode_wallet_hex(s: &str) -> Result<Vec<u8>> {
+    if !hash(s) {
+        return Err(UNAVAILABLE);
+    }
+    (0..s.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&s[i..i + 2], 16).map_err(|_| UNAVAILABLE))
+        .collect()
+}
+fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
+    use aws_lc_rs::{
+        rand::{SecureRandom, SystemRandom},
+        signature::{ED25519, UnparsedPublicKey},
+    };
+    if r.handle.len() != 43 || !id(&r.handle) {
+        return Err(AUTH);
+    }
+    if r.idempotency_key.is_some() {
+        return Err(INVALID);
+    }
+    let empty = r.body.as_object().is_some_and(|m| m.is_empty());
+    let resource = r.resource.as_deref().filter(|x| id(x));
+    let (socket, port) = lab_endpoint()?;
+    let mut c = connect_lab(&socket, port, "lab_portal_wallet_verifier")?;
+    let h = &r.handle;
+    let value: Value = match r.operation.as_str() {
+        "walletPage" if r.resource.is_none() => {
+            let p: WalletPageInput = body(r.body)?;
+            if (!p.after.is_empty() && !id(&p.after)) || !(1..=20).contains(&p.limit) {
+                return Err(INVALID);
+            }
+            c.query_one(
+                "SELECT portal.wallet_page($1,$2,$3)",
+                &[h, &p.after, &p.limit],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "walletChallenge" if empty => {
+            let w = resource.ok_or(INVALID)?;
+            let mut nonce = [0u8; 32];
+            SystemRandom::new()
+                .fill(&mut nonce)
+                .map_err(|_| UNAVAILABLE)?;
+            let n = URL_SAFE_NO_PAD.encode(nonce);
+            c.query_one(
+                "SELECT portal.wallet_challenge_issue($1,$2,$3)",
+                &[h, &w, &n],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "walletProof" => {
+            let w = resource.ok_or(INVALID)?;
+            let p: WalletProofInput = body(r.body)?;
+            if p.nonce.len() != 43 || !id(&p.nonce) || p.signature.len() != 86 {
+                return Err(INVALID);
+            }
+            let signature = URL_SAFE_NO_PAD.decode(&p.signature).map_err(|_| INVALID)?;
+            if signature.len() != 64 {
+                return Err(INVALID);
+            }
+            let mut tx = c.transaction().map_err(db)?;
+            let context: Value = tx
+                .query_one(
+                    "SELECT portal.wallet_challenge_context($1,$2,$3)",
+                    &[h, &w, &p.nonce],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            let ctx: WalletProofContext =
+                serde_json::from_value(context).map_err(|_| UNAVAILABLE)?;
+            let key = decode_wallet_hex(&ctx.public_key)?;
+            UnparsedPublicKey::new(&ED25519, key)
+                .verify(ctx.message.as_bytes(), &signature)
+                .map_err(|_| POLICY)?;
+            let value = tx
+                .query_one(
+                    "SELECT portal.wallet_attest($1,$2,$3,$4)",
+                    &[h, &w, &p.nonce, &signature],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            tx.commit().map_err(db)?;
+            value
+        }
+        "walletRevoke" if empty => {
+            let w = resource.ok_or(INVALID)?;
+            c.query_one("SELECT portal.wallet_revoke($1,$2)", &[h, &w])
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?
+        }
+        "fundingInstruction" if empty => {
+            let raw = resource.ok_or(INVALID)?;
+            let order = raw.parse::<i64>().map_err(|_| INVALID)?;
+            if order <= 0 || order.to_string() != raw {
+                return Err(INVALID);
+            }
+            c.query_one("SELECT portal.funding_instruction($1,$2)", &[h, &order])
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?
+        }
+        _ => return Err(INVALID),
+    };
+    Ok(Response {
+        status: 200,
+        body: value,
+    })
+}
+pub fn run_portal_wallets() {
+    let result = (|| {
+        let mut input = Vec::new();
+        io::stdin()
+            .take(4097)
+            .read_to_end(&mut input)
+            .map_err(|_| INVALID)?;
+        if input.len() > 4096 {
+            return Err(INVALID);
+        }
+        let r: PortalQuoteRequest = serde_json::from_slice(&input).map_err(|_| INVALID)?;
+        handle_portal_wallet(r)
+    })();
+    let reply = result.unwrap_or_else(|Fault(status, code)| Response {
+        status,
+        body: json!({"code":code}),
+    });
+    if let Ok(serialized) = serde_json::to_string(&reply) {
+        println!("{serialized}");
     }
 }
 

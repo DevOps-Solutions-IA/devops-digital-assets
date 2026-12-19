@@ -1,0 +1,29 @@
+PASS resolver role cannot read raw sessions, quota or orders
+PASS F01 client status byte-equal before and after migration (2 existing status cases)
+PASS U03A PostgreSQL projection; snapshots are synthetic, not lifecycle acceptance
+PASS U03B separate resolver, role scope, expired/revoked handles and no raw privileges
+PASS U03C dedicated verifier has no raw reads or canonical bank/order proof grants
+PASS U03B versioned B15 model persisted through canonical PolicyStore
+PASS wallet key challenge persisted, server nonce, network binding, concurrent issuance, wrong key/session/tenant and replay
+PASS expired proof, MFA/role revocation, idempotent revoke, pending-proof revocation, tenant isolation and immutable audit
+PASS approved-order exact funding projection, canonical bank reference, no browser bank event, cross-tenant denial
+PASS HTTP responses: 46
+PASS U03C laboratory wallet ownership, revocation and funding projection
+Running 2 tests using 1 worker
+[1/2] [chromium] › tests/portal-wallets.spec.ts:39:1 › actual OIDC and external lab signer verify ownership, distinct approver revokes and reads funding
+[chromium] › tests/portal-wallets.spec.ts:39:1 › actual OIDC and external lab signer verify ownership, distinct approver revokes and reads funding
+[2/2] [chromium] › tests/portal-wallets.spec.ts:69:1 › operator without MFA cannot request challenge and external bank data is not admitted
+  2 passed (2.8s)
+Running 3 tests using 1 worker
+[1/3] [chromium] › tests/portal.spec.ts:36:1 › operator sees only own aggregate and denies tampering; bilingual portal
+[2/3] [chromium] › tests/portal.spec.ts:56:1 › real MFA approver sees exact large amounts, tenant isolation and mobile
+[3/3] [chromium] › tests/portal.spec.ts:86:1 › approver without MFA cannot read details; viewer empty; admin denied
+  3 passed (3.3s)
+Running 3 tests using 1 worker
+[1/3] [chromium] › tests/portal-quotes.spec.ts:39:1 › actual OIDC operator quote, distinct approver, exact terms and bilingual UI
+[2/3] [chromium] › tests/portal-quotes.spec.ts:90:1 › no MFA does not expose mutation controls; foreign Origin rejected; viewer and revoked cookies denied
+[3/3] [chromium] › tests/portal-quotes.spec.ts:107:1 › alternate laboratory account rejects the primary account possession proof
+  3 passed (5.4s)
+Running 1 test using 1 worker
+[1/1] [chromium] › tests/portal-wallet-outage.spec.ts:39:1 › actual PostgreSQL outage denies wallet reads and proof issuance
+  1 passed (2.0s)

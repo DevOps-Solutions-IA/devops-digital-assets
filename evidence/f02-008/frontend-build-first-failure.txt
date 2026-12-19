@@ -1,0 +1,1 @@
+src/wallets-ui.tsx(27,210): error TS2741: Property 'placeholder' is missing in type '{ label: string; value: string; onChange: Dispatch<SetStateAction<string>>; }' but required in type '{ label: string; error?: string | undefined; value: string; onChange: (v: string) => void; placeholder: string; }'.

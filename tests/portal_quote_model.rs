@@ -7,7 +7,12 @@ fn portal_quote_model() {
         adapters::policy_store::{ModelInput, PolicyStore},
         domain::acceptance_model::Observation,
     };
-    let mut store = PolicyStore::connect_local(&path, 55495, "lab_fin_a").unwrap();
+    let port = std::env::var("PGPORT")
+        .unwrap_or_else(|_| "55495".into())
+        .parse::<u16>()
+        .unwrap();
+    assert!(matches!(port, 55495 | 55496));
+    let mut store = PolicyStore::connect_local(&path, port, "lab_fin_a").unwrap();
     let input = ModelInput {
         version: 1,
         cutoff: 30,

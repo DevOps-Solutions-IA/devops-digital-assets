@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {RefreshCw,ArrowLeft,ArrowRight} from 'lucide-react'
 import {Button,Status} from './ui'
+import {FundingPanel} from './wallets-ui'
 import type {Locale} from './i18n'
 import {IdentityError} from './identity'
 import {overview,orderPage,formatMoney} from './portal'
@@ -34,6 +35,7 @@ export function PortalDashboard({locale}:{locale:Locale}){
  {data.page?.items.length===0?<p>{t.empty}</p>:data.page?.items.map(item=><article className="portal-order" key={item.order_id} aria-label={t.order+' '+item.order_id}>
  <div className="portal-order-head"><div><strong>{t.order} #{item.order_id}</strong><p>{t.quote}: {item.quote_id}</p><p>{t.date}: {new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'}).format(new Date(item.approved_at*1000))}</p></div><Status tone={tone(item.status)}>{t[item.status]}</Status></div>
  <dl className="portal-money">{([{label:t.principal,value:item.principal},{label:t.fee,value:item.fee},{label:t.total,value:item.total},{label:t.delivery,value:item.delivery}]).map(x=><div key={x.label}><dt>{x.label}</dt><dd className="figures">{formatMoney(x.value,locale)}</dd>{x.value.network!=='FIAT'&&<small>{t.network}: {x.value.network}</small>}</div>)}</dl>
+ <FundingPanel locale={locale} order={item.order_id}/>
  </article>)}
  {(stack.length>1||data.page?.next_before)&&<nav className="portal-pagination" aria-label={t.orders}><Button disabled={stack.length<2} onClick={()=>{setData(undefined);setStack(s=>s.slice(0,-1))}}><ArrowLeft size={16} aria-hidden="true"/>{t.previous}</Button><Button disabled={!data.page?.next_before} onClick={()=>{const next=data.page?.next_before;if(next){setData(undefined);setStack(s=>[...s,next])}}}>{t.next}<ArrowRight size={16} aria-hidden="true"/></Button></nav>}
  </section>}

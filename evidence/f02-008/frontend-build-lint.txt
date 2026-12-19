@@ -1,0 +1,7 @@
+> tsc --noEmit && vite build
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Cij2ER4n.css   20.71 kB │ gzip:   5.57 kB
+dist/assets/index-BP9CcoWE.js   424.23 kB │ gzip: 134.41 kB
+✓ built in 397ms
+> oxlint --deny-warnings src
+Found 0 warnings and 0 errors.

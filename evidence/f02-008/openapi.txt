@@ -1,0 +1,2 @@
+contracts/frontend-portal-wallets-v1.json: OK
+46 HTTP responses validated against the exact OpenAPI 3.1 response schemas; command exit 0.

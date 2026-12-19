@@ -1,0 +1,8 @@
+# Attempt history (original logs retained privately in target/)
+1. Rust release compiled; 42 HTTP responses passed on the first isolated PostgreSQL run.
+2. First TypeScript build failed (missing required Field.placeholder); corrected without suppressing type checks. Raw u03c-web-build-first.log retained.
+3. Unfiltered Vitest included Playwright suites; 27 unit tests passed but 5 suites were reported as failed because wrong runner. Explicit unit selection passed; raw u03c-web-unit.log retained.
+4. First combined browser run: 2 U03C and 3 U03A passed; U03B 2/3 because omitted model fixture caused 422. Restored existing canonical PolicyStore model setup with isolated port and independently reran, 3/3. Raw u03c-test-second.log retained.
+5. First attempt to edit hardened worker and outage fixture failed Python parsing before any write; corrected quoting, build and tests executed subsequently (remote process output retained by execution session).
+6. First affected institutional F01 run overlapped the shared local OIDC/API ports, observed OIDC exchange failure. Stopped naturally; reran sequentially, test and B17 regression PASS. Raw both logs retained. Diagnosis based on shared runner ports and successful isolated rerun; not proof of every infrastructure cause.
+7. Final no-secret worker connection extraction, concurrent same-proof replay and pending challenge revocation added. Final isolated run exit 0, 46 schema-validated HTTP responses, 2 U03C browser + 1 real outage, 3 U03A and 3 U03B browser regressions. F01 B16/B17 sequential exit 0; explicit 31/31 frontend unit, typecheck/build/lint, Rust release and clippy, OpenAPI and governance PASS. No claim of full F02 acceptance.
