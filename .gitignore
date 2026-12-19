@@ -6,3 +6,8 @@
 *.key
 /private/
 __pycache__/
+
+/apps/enterprise-web/node_modules/
+/apps/enterprise-web/dist/
+/apps/enterprise-web/test-results/
+/apps/enterprise-web/playwright-report/

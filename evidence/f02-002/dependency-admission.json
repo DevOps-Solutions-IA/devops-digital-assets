@@ -1,0 +1,54 @@
+{
+  "admitted_lock": "apps/enterprise-web/package-lock.json",
+  "direct_dependencies": {
+    "@playwright/test": "1.61.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "lucide-react": "1.25.0",
+    "motion": "14.1.0",
+    "oxlint": "1.74.0",
+    "postcss": "8.5.29",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-router": "8.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "vite": "8.1.7",
+    "vitest": "5.0.3"
+  },
+  "entries_excluding_root": 142,
+  "final_audit": {
+    "critical": 0,
+    "high": 0,
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "total": 0
+  },
+  "initial_audit": {
+    "critical": 1,
+    "high": 1,
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "total": 2
+  },
+  "initial_entries_excluding_root": 142,
+  "initial_lock": "evidence/f02-002/original-lock.json",
+  "integrity": "all package entries from HTTPS registry.npmjs.org; SHA-512 npm integrity",
+  "license_counts": {
+    "0BSD": 1,
+    "Apache-2.0": 6,
+    "BSD-3-Clause": 1,
+    "ISC": 3,
+    "MIT": 107,
+    "MPL-2.0": 24
+  },
+  "limitation": "Audit is point-in-time intelligence, not external certification; historical first offline attempt failed cache miss; no backend dependency changes.",
+  "offline_reinstall": "PASS ignore-scripts",
+  "online_install": "PASS ignore-scripts",
+  "scope": "laboratory frontend only",
+  "source": "corporate testtt commit ca13bcc900f4ccd252186e9bdd0f4fedd932ca33 per DESIGN-SYSTEM.md"
+}

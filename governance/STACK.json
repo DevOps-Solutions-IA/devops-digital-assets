@@ -39,7 +39,32 @@
       "nodemailer",
       "OGL marketing effects unless justified",
       "site-specific content"
-    ]
+    ],
+    "f02_u01_lab_admission": {
+      "versions": {
+        "@playwright/test": "1.61.1",
+        "@tailwindcss/postcss": "4.3.3",
+        "@types/react": "19.2.17",
+        "@types/react-dom": "19.2.3",
+        "@vitejs/plugin-react": "6.0.3",
+        "lucide-react": "1.25.0",
+        "motion": "14.1.0",
+        "oxlint": "1.74.0",
+        "postcss": "8.5.29",
+        "react": "19.2.7",
+        "react-dom": "19.2.7",
+        "react-router": "8.5.1",
+        "tailwindcss": "4.3.3",
+        "typescript": "5.9.3",
+        "vite": "8.1.7",
+        "vitest": "5.0.3"
+      },
+      "lock": "apps/enterprise-web/package-lock.json",
+      "evidence": "evidence/f02-002/dependency-admission.json",
+      "scope": "laboratory only",
+      "graph_entries": 142,
+      "audit": "Point-in-time final npm audit 0 known findings; initial high/critical findings preserved; production not admitted"
+    }
   },
   "backend": {
     "verified_environment": {

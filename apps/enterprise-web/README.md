@@ -1,0 +1,8 @@
+# Enterprise Frontend — F02 laboratory
+U01 is the bilingual design-system foundation, not a customer portal or trading interface. The app uses the original brand tokens, system font fallbacks (Inter/Outfit local availability not established), ES/EN localized routes and persisted appearance, restrained light/dark surfaces, keyboard navigation and accessible form/status/confirmation controls. The displayed service state is obtained from the unchanged F01 institutional gateway backed by isolated PostgreSQL; no fake health or money data. No production requests, credentials or real funds.
+
+## Reproduce
+From repository root, use the admitted Node/npm environment. Run in `apps/enterprise-web`: `npm ci --offline --ignore-scripts`, `npm run lint`, `npm test`, `npm run build`. From repository root run `bash scripts/test_frontend_u01.sh` with the admitted F01 binaries/toolchain and installed Chromium. This isolates PostgreSQL, launches the local API and preview on 127.0.0.1, compares six committed image baselines and verifies the actual database outage. Do not use the baseline-generation flag for normal acceptance. Raw evidence: `evidence/f02-002/`. The preview uses a narrow health/live proxy only; authenticated application flows begin in U02.
+
+## Limits
+U01 core controls and visual regression in Chromium are implemented. Human visual review is required before domain closure by DESIGN-SYSTEM.md. Additional domain-specific controls (quote, amount/date, chart, stepper, timeline, pagination, combobox/drawer, etc.) will be implemented when their real workflows exist in U02–U05. Full WCAG and additional browser/assistive-technology acceptance are U06; not claimed here. External production and real funds are blocked.
