@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "reviewer": "/root/revision_u02",
+  "read_only": true,
+  "external_certification": false,
+  "initial_candidate": "bf5b78a9dcf3ce636d6ca65217043de291bcbd66",
+  "candidate_sha": "26b7e7fb1d355be636f7ded06fa5ef8f31e30e9c",
+  "result": "U02_LOCAL_GATE_PASS",
+  "critical_local_findings_remaining": 0,
+  "verified": "6/6 browser identity + 1/1 actual DB outage (anonymous begin and authenticated session both 503); 7/7 U01 regression, 19/19 unit, original F01 OIDC 1/1, Rust lint and release, frontend 3/3 and broker 1/1 checksums. Backend-authoritative role/MFA, hashed handles, Origin/state/nonce/PKCE, RS256 pin, scoped cookies, raw session and ledger privilege denial, expiry/revocation/logout. Original locks and U01 screenshots unchanged.",
+  "finding_disposition": "Reviewer suggestion to distinguish DB unavailable from invalid organization implemented and re-reviewed on exact corrective candidate. Invalid organization 403; unavailable database 503 without details.",
+  "limitations": "Loopback HTTP, cookies path scoped and not Secure, in-memory independent lab issuer and pending attempts, concurrency hardening and TLS/production identity onboarding deferred. U06/U07 visual/accessibility/global acceptance not certified. No financial routes or data."
+}

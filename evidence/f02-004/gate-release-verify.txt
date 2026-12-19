@@ -1,0 +1,4 @@
+dist/assets/index-BYxPJ3Mc.js: OK
+dist/assets/index-CGZgzAU-.css: OK
+dist/index.html: OK
+target/release/frontend_identity: OK

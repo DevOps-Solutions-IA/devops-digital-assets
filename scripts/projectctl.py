@@ -17,7 +17,7 @@ from phasectl import validate
 ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"^[0-9a-f]{64}$")
 GIT_SHA = re.compile(r"^[0-9a-f]{40}$")
-KINDS = {"BOOTSTRAP", "PROGRESS", "BLOCKER", "DECISION", "HANDOFF", "RECOVERY", "F01_CLOSE", "F02_OPEN", "U01_CLOSE"}
+KINDS = {"BOOTSTRAP", "PROGRESS", "BLOCKER", "DECISION", "HANDOFF", "RECOVERY", "F01_CLOSE", "F02_OPEN", "U01_CLOSE", "U02_CLOSE"}
 OPEN_PHASES = {"F00":"LOCAL_CLOSED","F01":"IN_PROGRESS","F02":"BLOCKED","F03":"BLOCKED","F04":"BLOCKED"}
 CLOSED_PHASES = {**OPEN_PHASES,"F01":"LOCAL_CLOSED"}
 F02_PHASES = {**CLOSED_PHASES,"F02":"IN_PROGRESS"}
@@ -33,6 +33,14 @@ U01_OWNER = "evidence/f02-003/owner-approval.json"
 U01_GATE = "evidence/f02-003/gate.json"
 U01_REVIEW = "evidence/f02-003/review.json"
 U01_REQUIRED = {U01_OWNER,U01_GATE,U01_REVIEW}
+U02_BASE = "444c55d4ec6502e33e93979ffc177821d29e8550"
+U02_GATE = "evidence/f02-004/gate.json"
+U02_GATE_REVIEW = "evidence/f02-004/gate-review.json"
+U02_REVIEW = "evidence/f02-004/review.json"
+U02_MANIFEST = "evidence/f02-004/manifest.json"
+U02_RESULTS = "evidence/f02-004/results.json"
+U02_REQUIRED = {U02_GATE,U02_GATE_REVIEW,U02_REVIEW,U02_MANIFEST,U02_RESULTS}
+
 
 CLOSE_OWNER = "evidence/f01-017/owner-authorization.json"
 CLOSE_GATE = "evidence/f01-017/gate.json"
@@ -247,6 +255,51 @@ def u01_closure(root, previous, state, baseline, hashes):
     manifest=json.loads(git(root,"show",U01_PUBLISHED+":evidence/f02-002/manifest.json"))
     require(bool(manifest) and all(SHA.fullmatch(v) and digest(git(root,"show",U01_CANDIDATE+":"+p))==v for p,v in manifest.items()),"U01 technical manifest invalid")
 
+def u02_transition(previous,state):
+    require(previous is not None and previous["phase_states"]==F02_PHASES and state["phase_states"]==F02_PHASES,"U02 phase scope")
+    require(previous["contract_states"]==state["contract_states"],"closed F01 immutable")
+    old=previous["frontend_contract_states"]
+    require(old["U01"]=="DOMAIN_LOCAL_PASS" and old["U02"] in {"NOT_STARTED","IN_PROGRESS","PARTIAL_LOCAL_PASS"},"U02 predecessor")
+    require(all(old[k]=="NOT_STARTED" for k in old if k not in {"U01","U02"}),"U02 ordering")
+    require(state["frontend_contract_states"]=={**old,"U02":"DOMAIN_LOCAL_PASS"},"U02 only closure")
+
+def u02_closure(root,previous,state,baseline,hashes):
+    require(previous is not None,"U02 missing predecessor")
+    u02_transition(previous["state"],state)
+    require(U02_REQUIRED<=hashes.keys(),"U02 proofs missing")
+    proofs={}
+    for p in U02_REQUIRED:
+        data=git(root,"show",baseline+":"+p)
+        require(digest(data)==hashes[p],"U02 proof not committed or changed")
+        proofs[p]=json.loads(data)
+    gate,gate_review,review,manifest,results=(proofs[x] for x in (U02_GATE,U02_GATE_REVIEW,U02_REVIEW,U02_MANIFEST,U02_RESULTS))
+    require(gate.get("schema")==1 and gate.get("result")=="U02_LOCAL_GATE_PASS" and gate.get("journal_head")==previous["digest"]
+        and gate.get("decision")=="D009" and gate.get("checked_manifest") is True and gate.get("checked_release") is True
+        and gate.get("critical_local_defects")==0 and all(gate.get(k) is False for k in ("funds","main","production","external_certification")),"U02 gate invalid/stale")
+    candidate=gate.get("technical_candidate")
+    gate_candidate=gate.get("gate_candidate")
+    require(all(isinstance(v,str) and GIT_SHA.fullmatch(v) for v in (candidate,gate_candidate)),"U02 candidate invalid")
+    require(review.get("schema")==1 and review.get("reviewer")=="/root/revision_u02" and review.get("candidate_sha")==candidate
+        and review.get("result")=="U02_LOCAL_GATE_PASS" and review.get("read_only") is True and review.get("external_certification") is False
+        and review.get("critical_local_findings_remaining")==0,"U02 separate review invalid")
+    require(gate_review.get("schema")==1 and gate_review.get("reviewer")=="/root/revision_u02_gate" and gate_review.get("candidate_sha")==gate_candidate
+        and gate_review.get("result")=="U02_LOCAL_GATE_PASS" and gate_review.get("read_only") is True and gate_review.get("external_certification") is False,"U02 gate review invalid")
+    for a,b in ((U02_BASE,candidate),(candidate,gate_candidate),(gate_candidate,baseline)):
+        require(subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",a,b],capture_output=True).returncode==0,"U02 ancestor mismatch")
+    require(set(git_text(root,"diff","--name-only",gate_candidate,baseline).splitlines())=={U02_GATE,U02_GATE_REVIEW},"U02 gate candidate modified after review")
+    allowed={"scripts/projectctl.py","tests/test_u02_gate.py",U02_REVIEW,U02_MANIFEST,"evidence/f02-004/gate-governance-tests.txt","evidence/f02-004/gate-release-verify.txt","evidence/f02-004/gate-governance.txt"}
+    require(set(git_text(root,"diff","--name-only",candidate,gate_candidate).splitlines())<=allowed,"U02 technical candidate changed after review")
+    require(bool(manifest) and all(SHA.fullmatch(v) and digest(git(root,"show",candidate+":"+p))==v for p,v in manifest.items()),"U02 technical manifest invalid")
+    require(manifest.keys()==set(git_text(root,"diff","--name-only",U02_BASE,candidate).splitlines()),"U02 manifest coverage incomplete")
+    require(json.loads(git(root,"show",candidate+":"+U02_RESULTS))==results,"U02 results mismatch")
+    require(results.get("actual_postgres_migrations")==20 and results.get("web_runtime_least_privilege")=="PASS"
+        and results.get("hashed_handle_persistence_revocation")=="PASS" and results.get("dependency_locks_unchanged") is True
+        and results.get("typescript_release")=="PASS" and results.get("rust_release")=="PASS" and results.get("clippy")=="PASS"
+        and results.get("frontend_unit",0)>=19 and results.get("oidc_f01_affected_regression")==1
+        and results.get("attempts",[])[-1]=={"attempt":"final","result":"PASS","browser_identity":6,"outage":1,"u01_regression":7}
+        and all(results.get(k) is False for k in ("real_funds","production","external_certification")),"U02 acceptance evidence incomplete")
+    require(not git_text(root,"diff","--name-only",U02_BASE,candidate,"--","Cargo.lock","apps/enterprise-web/package-lock.json","labs/oidc/package-lock.json"),"U02 dependency lock changed")
+
 def ordinary_transition(previous, state):
     require(state["phase_states"]==previous["phase_states"],"phase mutation")
     if state["phase_states"]==F02_PHASES:
@@ -289,6 +342,8 @@ def verify_chain(root, projection=True, artifacts=True):
             f02_admission(root,head,event["state"],event["baseline"],event["artifacts"])
         elif event["kind"]=="U01_CLOSE":
             u01_closure(root,head,event["state"],event["baseline"],event["artifacts"])
+        elif event["kind"]=="U02_CLOSE":
+            u02_closure(root,head,event["state"],event["baseline"],event["artifacts"])
         elif head is None:
             require(event["state"]["phase_states"]==OPEN_PHASES,"F01 bootstrap cannot close")
         else:
@@ -303,10 +358,10 @@ def verify_chain(root, projection=True, artifacts=True):
         require(read_json(root/"memory/ACTUAL.json")==head["state"],"ACTUAL projection drift")
     return head
 
-def append_event(root, expected, actor, kind, reason, baseline, state, paths, bootstrap=False, recover=False, close=False, admit=False, u01=False):
+def append_event(root, expected, actor, kind, reason, baseline, state, paths, bootstrap=False, recover=False, close=False, admit=False, u01=False, u02=False):
     require(isinstance(actor,str) and actor.strip() and len(actor)<=128,"invalid actor")
     require(isinstance(reason,str) and reason.strip() and len(reason)<=4096,"invalid reason")
-    require(kind in KINDS and (kind=="BOOTSTRAP")==bootstrap and (kind=="F01_CLOSE")==close and (kind=="F02_OPEN")==admit and (kind=="U01_CLOSE")==u01,"invalid kind")
+    require(kind in KINDS and (kind=="BOOTSTRAP")==bootstrap and (kind=="F01_CLOSE")==close and (kind=="F02_OPEN")==admit and (kind=="U01_CLOSE")==u01 and (kind=="U02_CLOSE")==u02,"invalid kind")
     require(isinstance(baseline,str) and GIT_SHA.fullmatch(baseline),"invalid baseline")
     require(git_text(root,"rev-parse",baseline+"^{commit}")==baseline,"unknown baseline")
     validate_state(root,state)
@@ -320,7 +375,7 @@ def append_event(root, expected, actor, kind, reason, baseline, state, paths, bo
     else:
         head=verify_chain(root,projection=not recover)
         require(expected==head["digest"],"stale writer")
-        if not close and not admit and not u01:
+        if not close and not admit and not u01 and not u02:
             ordinary_transition(head["state"],state)
         sequence=head["sequence"]+1
     require(isinstance(paths,list) and len(set(paths))==len(paths),"artifact paths")
@@ -336,6 +391,8 @@ def append_event(root, expected, actor, kind, reason, baseline, state, paths, bo
         f02_admission(root,head,state,baseline,hashes)
     if u01:
         u01_closure(root,head,state,baseline,hashes)
+    if u02:
+        u02_closure(root,head,state,baseline,hashes)
     body={"schema":1,"sequence":sequence,"previous":expected,"utc":dt.datetime.now(dt.timezone.utc).isoformat(),"actor":actor,"kind":kind,"reason":reason,"baseline":baseline,"state":state,"artifacts":hashes}
     event={**body,"digest":digest(canonical(body))}
     target=directory/f"{sequence:08d}.json"
@@ -391,6 +448,7 @@ def main():
     close=sub.add_parser("close-f01");close.add_argument("--input",type=Path,required=True);close.add_argument("--expect",required=True)
     admission=sub.add_parser("open-f02");admission.add_argument("--input",type=Path,required=True);admission.add_argument("--expect",required=True)
     u01=sub.add_parser("close-u01");u01.add_argument("--input",type=Path,required=True);u01.add_argument("--expect",required=True)
+    u02=sub.add_parser("close-u02");u02.add_argument("--input",type=Path,required=True);u02.add_argument("--expect",required=True)
     recovery=sub.add_parser("recover-projection");recovery.add_argument("--expect",required=True)
     b=sub.add_parser("backup");b.add_argument("--destination",type=Path,required=True)
     v=sub.add_parser("verify-backup");v.add_argument("--bundle",type=Path,required=True)
@@ -447,6 +505,20 @@ def main():
                 expected,path=line.split()
                 require(SHA.fullmatch(expected) and file_digest(safe_path(ROOT,"apps/enterprise-web/"+path))==expected,"U01 release hash mismatch")
             event=append_event(ROOT,args.expect,data["actor"],data["kind"],data["reason"],data["baseline"],data["state"],data["artifacts"],u01=True)
+            print(event["digest"])
+        elif args.cmd=="close-u02":
+            data=read_json(args.input)
+            require(set(data)=={"actor","kind","reason","baseline","state","artifacts"} and data["kind"]=="U02_CLOSE","dedicated U02 closure input")
+            require(git_text(ROOT,"branch","--show-current")=="phase/f02-enterprise-frontend","F02 central branch required")
+            require(not git_text(ROOT,"diff","--name-only") and not git_text(ROOT,"diff","--cached","--name-only"),"tracked changes before closure")
+            changed=git_text(ROOT,"ls-files","--others","--exclude-standard").splitlines()
+            require(set(changed)<=set(data["artifacts"]) and all(x.startswith("memory/checkpoints/") for x in changed),"unreviewed untracked changes")
+            verify_history(ROOT)
+            for filename,prefix in (("evidence/f02-004/frontend-release.sha256","apps/enterprise-web/"),("evidence/f02-004/broker-release.sha256","")):
+                for line in safe_path(ROOT,filename).read_text().splitlines():
+                    expected,path=line.split()
+                    require(SHA.fullmatch(expected) and file_digest(safe_path(ROOT,prefix+path))==expected,"U02 release hash mismatch")
+            event=append_event(ROOT,args.expect,data["actor"],data["kind"],data["reason"],data["baseline"],data["state"],data["artifacts"],u02=True)
             print(event["digest"])
         elif args.cmd=="recover-projection":
             h=verify_chain(ROOT,projection=False);require(h["digest"]==args.expect,"stale recovery")
