@@ -1,0 +1,19 @@
+{
+  "authority": "explicit owner instruction recorded by integrator; not cryptographic signature",
+  "base_checkpoint": "F01-017-PUBLISHED",
+  "base_sha": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+  "decision": "D009",
+  "f03": false,
+  "f04": false,
+  "force": false,
+  "main": false,
+  "owner_instruction": "Autorizo la apertura y ejecución de F02 Enterprise Frontend ES/EN de DEVOPS DIGITAL ASSETS desde F01-017-PUBLISHED, commit a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44. Ejecuta conforme a MASTER PROMPT V3, integrando el backend real local y cerrando U01–U07 progresivamente. Conserva memoria y evidencias. Sin integrar main, desplegar producción ni activar fondos reales.",
+  "production": false,
+  "publication_and_review_answer": "Sí, autorizo rama F02 y revisiones separadas",
+  "publication_ref": "refs/heads/phase/f02-enterprise-frontend",
+  "real_funds": false,
+  "schema": 1,
+  "scope": "F02_LOCAL_ONLY",
+  "separate_read_only_review": true,
+  "utc": "2026-12-19T05:13:15.064859+00:00"
+}

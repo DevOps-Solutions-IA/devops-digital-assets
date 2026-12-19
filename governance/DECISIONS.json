@@ -47,6 +47,12 @@
       "id": "D008",
       "source": "evidence/f01-017/owner-authorization.json",
       "state": "ACTIVE"
+    },
+    {
+      "decision": "Owner authorizes F02 laboratory admission from F01-017-PUBLISHED, separate read-only contract review and sanitized non-force publication exclusively on phase/f02-enterprise-frontend. F01 branch retained closed; never main, production, F03/F04 or real funds.",
+      "id": "D009",
+      "source": "evidence/f02-001/authorization.json",
+      "state": "ACTIVE"
     }
   ],
   "schema": 1

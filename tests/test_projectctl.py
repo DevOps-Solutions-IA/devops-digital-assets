@@ -21,6 +21,7 @@ class MemoryTests(unittest.TestCase):
         self.base=pc.git_text(self.root,"rev-parse","HEAD")
         self.state=pc.read_json(pc.ROOT/"memory/ACTUAL.json")
         self.state["last_checkpoint"]="memory/checkpoints/test.json"
+        self.state.pop("frontend_contract_states",None)
         self.state["phase_states"]=dict(pc.OPEN_PHASES)
         self.state["active_phase"]="F01"
         self.state["schema_version"]=2
@@ -137,4 +138,55 @@ class MemoryTests(unittest.TestCase):
         event["digest"]=pc.digest(pc.canonical({k:v for k,v in event.items() if k!="digest"}))
         pc.atomic_json(path,event)
         with self.assertRaises(pc.IntegrityError):pc.verify_chain(self.root)
+    def f02_state(self,closed):
+        return {**closed,"schema_version":3,"active_phase":"F02","phase_states":dict(pc.F02_PHASES),
+                "frontend_contract_states":{k:"NOT_STARTED" for k in sorted(pc.F02_CONTRACTS)}}
+    def test_f02_requires_closed_f01(self):
+        opened=self.f02_state(self.state)
+        with self.assertRaises(pc.IntegrityError):
+            pc.append_event(self.root,self.head["digest"],"test","F02_OPEN","synthetic",self.base,opened,["evidence/test.txt"],admit=True)
+    def test_f02_ordinary_record_cannot_open(self):
+        closed=self.close_fixture()
+        event=self.close(closed)
+        with self.assertRaises(pc.IntegrityError):self.record(expected=event["digest"],state=self.f02_state(closed))
+    def test_f02_positive_admission_and_guards(self):
+        from unittest.mock import patch
+        closed=self.close_fixture()
+        event=self.close(closed)
+        pc.git(self.root,"add",".")
+        pc.git(self.root,"-c","user.name=Test","-c","user.email=test@example.invalid","commit","-m","synthetic closed F01")
+        f01=pc.git_text(self.root,"rev-parse","HEAD")
+        auth={"schema":1,"decision":"D009","base_sha":f01,"scope":"F02_LOCAL_ONLY",
+            "publication_ref":"refs/heads/phase/f02-enterprise-frontend","publication_and_review_answer":"Sí, autorizo rama F02 y revisiones separadas",
+            "separate_read_only_review":True,"force":False,"main":False,"production":False,"real_funds":False,"f03":False,"f04":False}
+        pc.atomic_json(self.root/pc.F02_AUTH,auth)
+        project=pc.read_json(self.root/"governance/PROJECT.json")
+        project["publication"]["ref"]="refs/heads/phase/f02-enterprise-frontend"
+        pc.atomic_json(self.root/"governance/PROJECT.json",project)
+        pc.git(self.root,"add",".")
+        pc.git(self.root,"-c","user.name=Test","-c","user.email=test@example.invalid","commit","-m","synthetic F02 gate candidate")
+        candidate=pc.git_text(self.root,"rev-parse","HEAD")
+        pc.atomic_json(self.root/pc.F02_GATE,{"schema":1,"result":"F02_ADMISSION_PASS","journal_head":event["digest"],"base_sha":f01,
+            "contracts_f01":19,"contracts_f02":7,"owner_sha256":pc.file_digest(self.root/pc.F02_AUTH),"real_funds":False,"candidate_sha":candidate})
+        pc.atomic_json(self.root/pc.F02_REVIEW,{"schema":1,"reviewer":"/root/revision_f02_admission","candidate_sha":candidate,"result":"F02_ADMISSION_PASS","read_only":True,"external_certification":False})
+        pc.git(self.root,"add",pc.F02_GATE,pc.F02_REVIEW)
+        pc.git(self.root,"-c","user.name=Test","-c","user.email=test@example.invalid","commit","-m","synthetic F02 proof")
+        self.base=pc.git_text(self.root,"rev-parse","HEAD")
+        opened=self.f02_state(closed)
+        with patch.object(pc,"F02_BASE",f01):
+            def admit(state,paths,expected=event["digest"]):
+                return pc.append_event(self.root,expected,"test","F02_OPEN","synthetic",self.base,state,paths,admit=True)
+            with self.assertRaises(pc.IntegrityError):admit(opened,[pc.F02_AUTH,pc.F02_GATE])
+            with self.assertRaises(pc.IntegrityError):admit(opened,sorted(pc.F02_REQUIRED),"0"*64)
+            wrong=copy.deepcopy(opened);wrong["frontend_contract_states"]["U01"]="IN_PROGRESS"
+            with self.assertRaises(pc.IntegrityError):admit(wrong,sorted(pc.F02_REQUIRED))
+            e=admit(opened,sorted(pc.F02_REQUIRED))
+            self.assertEqual(pc.verify_chain(self.root)["state"],opened)
+            with self.assertRaises(pc.IntegrityError):admit(opened,sorted(pc.F02_REQUIRED),e["digest"])
+            wrong=copy.deepcopy(opened);wrong["frontend_contract_states"]["U01"]="DOMAIN_LOCAL_PASS"
+            with self.assertRaises(pc.IntegrityError):self.record(expected=e["digest"],state=wrong)
+            wrong=copy.deepcopy(opened);wrong["contract_states"]["B01"]="IN_PROGRESS"
+            with self.assertRaises(pc.IntegrityError):self.record(expected=e["digest"],state=wrong)
+            wrong=copy.deepcopy(opened);wrong["phase_states"]["F03"]="IN_PROGRESS"
+            with self.assertRaises(ValueError):self.record(expected=e["digest"],state=wrong)
 if __name__=="__main__":unittest.main()

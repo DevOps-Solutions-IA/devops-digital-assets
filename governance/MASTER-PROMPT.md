@@ -35,3 +35,6 @@ Un PASS parcial no cierra contrato. Estado de avance por contratos completos, no
 
 ## D006 — publicación controlada autorizada por el propietario (2026-12-17)
 LOCAL_ONLY continúa para ejecución y pruebas. La única excepción de escritura remota es publicar mediante fast-forward/no-force el candidato local validado, con código y evidencias sanitizados, en la rama indicada por governance/PROJECT.json publication.ref. Esta excepción prevalece sobre prohibiciones previas de push solo para esa rama y por el integrador. No autoriza merge a main, cambios de visibilidad, despliegue, fondos reales, F02 ni certificación independiente. Verificar memoria, build, pruebas y escaneo de historial antes de publicar, y comparar SHA remoto tras el push.
+
+## D009 — F02 laboratory admission (2026-12-19)
+Owner authorizes the dedicated open-f02 gate from F01-017-PUBLISHED, after F01 LOCAL_CLOSED and verified D008 closure. The new central branch is phase/f02-enterprise-frontend; publication extends D006 only to this branch under D009, non-force and sanitized. F01 stays LOCAL_CLOSED, all 19 B contracts immutable in state, F03/F04 BLOCKED, NO_GO_REAL_FUNDS, no main integration or production. F02 U01–U07 tracked separately; no ordinary record may mutate phase. Separate identified read-only technical review for each candidate.

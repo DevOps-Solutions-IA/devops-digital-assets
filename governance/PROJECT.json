@@ -37,7 +37,7 @@
   "publication": {
     "mode": "OWNER_AUTHORIZED_PHASE_BRANCH",
     "repository": "DevOps-Solutions-IA/devops-digital-assets",
-    "ref": "refs/heads/phase/f01-financial-backend",
+    "ref": "refs/heads/phase/f02-enterprise-frontend",
     "force": false,
     "merge_main": false,
     "deployment": false,

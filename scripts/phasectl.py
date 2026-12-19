@@ -16,8 +16,11 @@ def validate(project, plan, state, root=ROOT):
         raise ValueError("laboratory gate")
     if project.get("limits", {}).get("remote_writes", False):
         expected = {"mode":"OWNER_AUTHORIZED_PHASE_BRANCH","repository":"DevOps-Solutions-IA/devops-digital-assets","ref":"refs/heads/phase/f01-financial-backend","force":False,"merge_main":False,"deployment":False,"requires_verified_build":True,"requires_sanitized_history":True}
-        if project.get("publication") != expected:
+        f02_expected={**expected,"ref":"refs/heads/phase/f02-enterprise-frontend"}
+        if project.get("publication") not in (expected,f02_expected):
             raise ValueError("publication scope")
+        if state["active_phase"]=="F02" and project.get("publication")!=f02_expected:
+            raise ValueError("F02 publication scope")
     if state["decision"] != "NO_GO_REAL_FUNDS":
         raise ValueError("real funds forbidden")
     if any(state["phase_states"][p] != "BLOCKED" for p in ("F03", "F04")):
