@@ -9,6 +9,7 @@ import type {Dictionary} from './i18n'
 import {getHealth} from './health'
 import {Button,Field,Status,Tabs,ConfirmDialog} from './ui'
 import type {Tone} from './ui'
+import {Login,Workspace} from './identity-ui'
 import './style.css'
 
 const tokens = [
@@ -59,4 +60,4 @@ function DesignSystem(){
  </main></div></div></MotionConfig>
 }
 const root=document.getElementById('root');if(!root)throw new Error('root missing')
-createRoot(root).render(<StrictMode><BrowserRouter><Routes><Route path="/es/design-system" element={<DesignSystem/>}/><Route path="/en/design-system" element={<DesignSystem/>}/><Route path="*" element={<Navigate to={`/${preferredLocale()}/design-system`} replace/>}/></Routes></BrowserRouter></StrictMode>)
+createRoot(root).render(<StrictMode><BrowserRouter><Routes><Route path="/es/design-system" element={<DesignSystem/>}/><Route path="/en/design-system" element={<DesignSystem/>}/><Route path="/es/login" element={<Login/>}/><Route path="/en/login" element={<Login/>}/><Route path="/es/workspace/:area?" element={<Workspace/>}/><Route path="/en/workspace/:area?" element={<Workspace/>}/><Route path="*" element={<Navigate to={`/${preferredLocale()}/login`} replace/>}/></Routes></BrowserRouter></StrictMode>)

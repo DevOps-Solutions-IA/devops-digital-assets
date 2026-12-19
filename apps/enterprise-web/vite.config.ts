@@ -2,7 +2,8 @@ import {defineConfig} from 'vite'
 import react from '@vitejs/plugin-react'
 import {fileURLToPath, URL} from 'node:url'
 const healthProxy = {
-  '^/v1/(health|live)$': {target:'http://127.0.0.1:55492', changeOrigin:true}
+  '^/v1/(health|live)$': {target:'http://127.0.0.1:55492', changeOrigin:true},
+  '^/portal-api/': {target:'http://127.0.0.1:55487', changeOrigin:true}
 }
 export default defineConfig({
   plugins:[react()],

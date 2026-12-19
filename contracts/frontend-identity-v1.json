@@ -1,0 +1,367 @@
+{
+  "components": {
+    "securitySchemes": {
+      "webCookie": {
+        "in": "cookie",
+        "name": "dda_web",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Local-only same-origin BFF; no production, funds or bearer tokens in browser.",
+    "title": "DevOps Digital Assets U02 browser identity laboratory",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/callback": {
+      "get": {
+        "description": "Issuer redirect: bound correlation cookie plus exact state and one-use code, server-side PKCE exchange, pinned signed ID token, no arbitrary redirect.",
+        "operationId": "oidcCallback",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "iss",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Fixed localized workspace or failure route"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        },
+        "servers": [
+          {
+            "url": "http://127.0.0.1:55487"
+          }
+        ]
+      }
+    },
+    "/portal-api/access/admin": {
+      "get": {
+        "operationId": "authorizeAdmin",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "scope": {
+                      "const": "admin"
+                    },
+                    "tenant": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "tenant"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Authorized scope"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        },
+        "security": [
+          {
+            "webCookie": []
+          }
+        ]
+      }
+    },
+    "/portal-api/access/client": {
+      "get": {
+        "operationId": "authorizeClient",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "scope": {
+                      "const": "client"
+                    },
+                    "tenant": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "tenant"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Authorized scope"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        },
+        "security": [
+          {
+            "webCookie": []
+          }
+        ]
+      }
+    },
+    "/portal-api/login": {
+      "post": {
+        "description": "Requires trusted same-origin Origin and valid tenant code; sets correlation cookie scoped to /callback; authorization URL is issuer only.",
+        "operationId": "startWebLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "locale": {
+                    "enum": [
+                      "es",
+                      "en"
+                    ]
+                  },
+                  "tenant": {
+                    "pattern": "^[A-Za-z0-9_-]{1,128}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "locale"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "authorization_url": {
+                      "format": "uri",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "authorization_url"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OIDC authorization URL"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Logout current session first"
+          },
+          "429": {
+            "description": "Pending attempt bound"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/portal-api/logout": {
+      "post": {
+        "description": "Same-origin POST; revokes PostgreSQL session and clears browser cookie, idempotent when absent.",
+        "operationId": "logoutWebSession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "logged_out": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "logged_out"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Revoked"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        }
+      }
+    },
+    "/portal-api/session": {
+      "get": {
+        "operationId": "getWebSession",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "admin": {
+                      "type": "boolean"
+                    },
+                    "client": {
+                      "type": "boolean"
+                    },
+                    "expires_at": {
+                      "type": "integer"
+                    },
+                    "mfa": {
+                      "type": "boolean"
+                    },
+                    "role": {
+                      "enum": [
+                        "CLIENT_VIEWER",
+                        "CLIENT_OPERATOR",
+                        "CLIENT_APPROVER",
+                        "COMPLIANCE_REVIEWER",
+                        "FINANCE_OPERATOR",
+                        "PLATFORM_AUDITOR"
+                      ]
+                    },
+                    "tenant": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "tenant",
+                    "role",
+                    "mfa",
+                    "expires_at",
+                    "client",
+                    "admin"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Minimal PostgreSQL-authoritative context"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        },
+        "security": [
+          {
+            "webCookie": []
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:55502"
+    }
+  ]
+}

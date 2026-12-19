@@ -1,0 +1,4 @@
+2026-12-19 01:03:10.662 -05 [497399] LOG:  listening on Unix socket "/home/wundah/devops-digital-assets/target/pg-frontend-u02.FwiIMp/socket/.s.PGSQL.55493"
+2026-12-19 01:03:10.670 -05 [497399] LOG:  database system is ready to accept connections
+2026-12-19 01:03:21.602 -05 [497399] LOG:  received fast shutdown request
+2026-12-19 01:03:21.808 -05 [497399] LOG:  database system is shut down

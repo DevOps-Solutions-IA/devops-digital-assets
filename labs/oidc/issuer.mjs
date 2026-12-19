@@ -26,22 +26,43 @@ const provider=new Provider(issuer,{
 const handler=provider.callback();
 const pending=new Map();
 const server=createServer({maxHeaderSize:8192,headersTimeout:3000,requestTimeout:6000,keepAliveTimeout:1500,connectionsCheckingInterval:500},async(req,res)=>{
- const deny=()=>{res.writeHead(403);res.end();};
+ let language='en';
+ const deny=(reason='interaction_denied')=>{
+  if(process.env.DDA_WEB_INTERACTION==='1')console.log('DENIED_'+reason);
+  if(process.env.DDA_WEB_INTERACTION==='1'&&['password','challenge','proof'].includes(reason)&&(req.headers.accept||'').includes('text/html')){
+   const es=language==='es';res.writeHead(403,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none';frame-ancestors 'none'",'Referrer-Policy':'same-origin'});
+   return res.end(`<!doctype html><html lang="${es?'es':'en'}"><meta charset="utf-8"><title>LAB ONLY</title><h1>${es?'Acceso denegado':'Access denied'}</h1><p>${es?'Comprueba tus credenciales y vuelve a intentarlo.':'Check your credentials and try again.'}</p><a href="">${es?'Reintentar':'Retry'}</a></html>`);
+  }res.writeHead(403);res.end();
+ };
  if(req.headers.host!=='127.0.0.1:55486'||req.url.length>4096) return deny();
  if(!req.url.startsWith('/interaction/')) return handler(req,res);
  try {
   const {uid,prompt,params,session,grantId}=await provider.interactionDetails(req,res);
+  if(process.env.DDA_WEB_INTERACTION==='1')console.log('INTERACTION_'+req.method+'_'+prompt.name+'_'+(prompt.reasons||[]).join(','));
   if(req.url!=='/interaction/'+uid || params.client_id!=='dda-local-client') return deny();
+  language=params.ui_locales==='es'?'es':'en';
   res.setHeader('Cache-Control','no-store');
   if(req.method==='GET'){
    for(const [id,entry] of pending)if(entry.until<=Date.now())pending.delete(id);
    if(!pending.has(uid)&&pending.size>=64)return deny();
    const challenge=randomBytes(32).toString('hex');
    pending.set(uid,{challenge,until:Date.now()+60000});
+   // F02 opt-in HTML interaction for the independent laboratory issuer. F01 JSON contract retained.
+   if(process.env.DDA_WEB_INTERACTION==='1'&&(req.headers.accept||'').includes('text/html')){
+    const es=params.ui_locales==='es';
+    const login=prompt.name==='login';
+    if(!login&&prompt.name!=='consent')return deny();
+    const title=login?(es?'Iniciar sesión de laboratorio':'Laboratory sign-in'):(es?'Autorizar acceso':'Authorize access');
+    res.setHeader('Content-Type','text/html; charset=utf-8');
+    res.setHeader('Content-Security-Policy',"default-src 'none';style-src 'unsafe-inline';form-action 'self' http://127.0.0.1:55487/callback http://127.0.0.1:55502;frame-ancestors 'none'");
+    res.setHeader('Referrer-Policy','same-origin');
+    const credentials=login?`<label>${es?'Contraseña sintética':'Synthetic password'}<input type="password" name="password" required autocomplete="current-password"></label><details><summary>${es?'Prueba de posesión (MFA)':'Possession proof (MFA)'}</summary><p>${es?'Desafío de laboratorio':'Laboratory challenge'}: <code>${challenge}</code></p><label>${es?'Firma del desafío':'Challenge signature'}<input name="proof" autocomplete="off"></label></details>`:'';
+    return res.end(`<!doctype html><html lang="${es?'es':'en'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{background:#edeef5;color:#1a1a1a;font:16px system-ui;margin:0;display:grid;place-items:center;min-height:100vh}main{background:white;padding:2rem;border-radius:12px;width:min(90%,420px);box-sizing:border-box}label{display:grid;gap:6px;margin:16px 0}input,button{box-sizing:border-box;width:100%;padding:12px;font:inherit;border:1px solid #757b81;border-radius:8px}button{background:#9fff00;color:#1a1a1a;font-weight:700;cursor:pointer}code{overflow-wrap:anywhere}p{color:#515a67}summary{cursor:pointer}</style><main><h1>${title}</h1><p>DevOps Digital Assets · LAB ONLY</p><form method="post"><input type="hidden" name="challenge" value="${challenge}">${credentials}<button type="submit">${es?'Continuar':'Continue'}</button></form></main></html>`);
+   }
    res.setHeader('Content-Type','application/json');
    return res.end(JSON.stringify({challenge,prompt:prompt.name}));
   }
-  if(req.method!=='POST'||req.headers.origin!==issuer||req.headers['content-type']!=='application/x-www-form-urlencoded')return deny();
+  if(req.method!=='POST'||req.headers.origin!==issuer||req.headers['content-type']!=='application/x-www-form-urlencoded')return deny('form_origin_or_content');
   const chunks=[];let size=0;
   const deadline=setTimeout(()=>req.destroy(),5000);deadline.unref();
   try {
@@ -51,25 +72,30 @@ const server=createServer({maxHeaderSize:8192,headersTimeout:3000,requestTimeout
   const names=[...form.keys()];
   if(new Set(names).size!==names.length||names.some(x=>!['challenge','password','proof'].includes(x)))return deny();
   const attempt=pending.get(uid);
-  if(!attempt||attempt.until<Date.now()||attempt.challenge!==form.get('challenge'))return deny();
+  if(!attempt||attempt.until<Date.now()||attempt.challenge!==form.get('challenge'))return deny('challenge');
   pending.delete(uid);
   if(prompt.name==='login'){
    if(!form.has('password'))return deny();
    const digest=createHash('sha256').update(form.get('password')||'').digest();
-   if(!timingSafeEqual(digest,passwordDigest))return deny();
+   if(!timingSafeEqual(digest,passwordDigest))return deny('password');
    const proof=form.get('proof');
    const amr=['pwd'];
-   if(proof!==null){
+   if(proof!==null&&!(process.env.DDA_WEB_INTERACTION==='1'&&proof==='')){
     const signature=Buffer.from(proof,'base64');
-    if(signature.length!==64||signature.toString('base64')!==proof||!verify(null,Buffer.from('DDA_LAB_LOGIN_V1:'+attempt.challenge),second,signature))return deny();
+    if(signature.length!==64||signature.toString('base64')!==proof||!verify(null,Buffer.from('DDA_LAB_LOGIN_V1:'+attempt.challenge),second,signature))return deny('proof');
     amr.push('mfa','swk');
    }
    return await provider.interactionFinished(req,res,{login:{accountId:'synthetic-subject',amr}},{mergeWithLastSubmission:false});
   }
   if(prompt.name!=='consent'||session.accountId!=='synthetic-subject')return deny();
   const grant=grantId?await provider.Grant.find(grantId):new provider.Grant({accountId:session.accountId,clientId:params.client_id});
+  if(process.env.DDA_WEB_INTERACTION==='1'){
+   const details=prompt.details||{};
+   if((details.missingOIDCScope||[]).some(x=>x!=='openid')||(details.missingOIDCClaims||[]).some(x=>!['sub','amr','auth_time'].includes(x))||details.missingResourceScopes||details.rar)return deny('scope');
+   if(details.missingOIDCClaims)grant.addOIDCClaims(details.missingOIDCClaims);
+  }
   grant.addOIDCScope('openid');
   return await provider.interactionFinished(req,res,{consent:{grantId:await grant.save()}},{mergeWithLastSubmission:true});
- }catch{if(!res.headersSent)deny();else res.end();}
+ }catch{if(!res.headersSent)deny('interaction_error');else res.end();}
 }).listen(55486,'127.0.0.1',()=>console.log('READY_LOCAL_SYNTHETIC'));
 process.on('SIGTERM',()=>server.close(()=>process.exit(0)));

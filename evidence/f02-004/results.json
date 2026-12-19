@@ -1,0 +1,56 @@
+{
+  "actual_postgres_migrations": 20,
+  "attempts": [
+    {
+      "attempt": 1,
+      "cause": "form Origin/referrer compatibility",
+      "result": "FAIL_PRESERVED"
+    },
+    {
+      "attempt": 2,
+      "cause": "CSP blocked exact local cross-origin callback redirect",
+      "result": "FAIL_PRESERVED"
+    },
+    {
+      "attempt": 3,
+      "cause": "CSP callback redirect still blocked",
+      "result": "FAIL_PRESERVED"
+    },
+    {
+      "attempt": 4,
+      "cause": "Vite unmatched query SPA fallback; test expected consent again with existing issuer grant",
+      "result": "FAIL_PRESERVED"
+    },
+    {
+      "attempt": 5,
+      "browser_identity": 5,
+      "outage": 1,
+      "result": "PASS",
+      "u01_regression": 7
+    },
+    {
+      "attempt": "final",
+      "browser_identity": 6,
+      "outage": 1,
+      "result": "PASS",
+      "u01_regression": 7
+    }
+  ],
+  "baseline": "444c55d4ec6502e33e93979ffc177821d29e8550",
+  "clippy": "PASS",
+  "dependency_locks_unchanged": true,
+  "external_certification": false,
+  "fmt": "PASS",
+  "frontend_unit": 19,
+  "hashed_handle_persistence_revocation": "PASS",
+  "lint_errors": 0,
+  "lint_warnings": 0,
+  "oidc_f01_affected_regression": 1,
+  "production": false,
+  "real_funds": false,
+  "rust_release": "PASS",
+  "scope": "U02 laboratory identity and navigation",
+  "typescript_release": "PASS",
+  "visuals": "Synthetic organization/role only; original 6 U01 same baselines, U02 screenshots from successful attempt 5; global visual/accessibility acceptance U06/U07 remains open.",
+  "web_runtime_least_privilege": "PASS"
+}

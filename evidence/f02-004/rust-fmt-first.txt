@@ -1,0 +1,174 @@
+Diff in /home/wundah/devops-digital-assets/src/bin/frontend_identity.rs:6:
+ use postgres::{Client, Config, NoTls};
+ use serde::Deserialize;
+ use serde_json::{Value, json};
+[31m-use std::{env, fs, io::{self, BufRead, Write}, path::PathBuf, time::Duration};
+(B[m[32m+use std::{
+(B[m[32m+    env, fs,
+(B[m[32m+    io::{self, BufRead, Write},
+(B[m[32m+    path::PathBuf,
+(B[m[32m+    time::Duration,
+(B[m[32m+};
+(B[m 
+ const ISSUER: &str = "http://127.0.0.1:55486";
+ const CLIENT_ID: &str = "dda-local-client";
+Diff in /home/wundah/devops-digital-assets/src/bin/frontend_identity.rs:13:
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+[31m-struct Request { action: String, #[serde(default)] tenant: String, #[serde(default)] handle: String }
+(B[m[32m+struct Request {
+(B[m[32m+    action: String,
+(B[m[32m+    #[serde(default)]
+(B[m[32m+    tenant: String,
+(B[m[32m+    #[serde(default)]
+(B[m[32m+    handle: String,
+(B[m[32m+}
+(B[m #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+[31m-struct Finish { state: String, token: String, handle: String }
+(B[m[32m+struct Finish {
+(B[m[32m+    state: String,
+(B[m[32m+    token: String,
+(B[m[32m+    handle: String,
+(B[m[32m+}
+(B[m #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+[31m-struct Pin { kid: String, n: String, e: String }
+(B[m[32m+struct Pin {
+(B[m[32m+    kid: String,
+(B[m[32m+    n: String,
+(B[m[32m+    e: String,
+(B[m[32m+}
+(B[m fn checked(s: &str, min: usize, max: usize) -> bool {
+[31m-    (min..=max).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+(B[m[32m+    (min..=max).contains(&s.len())
+(B[m[32m+        && s.bytes()
+(B[m[32m+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+(B[m }
+ fn read<T: serde::de::DeserializeOwned>(input: &mut impl BufRead) -> Result<T> {
+[31m-    let mut line=Vec::new();
+(B[m[31m-    let n=io::Read::take(input, 16385).read_until(b'\n', &mut line)?;
+(B[m[31m-    if n==0 || n>16384 || !line.ends_with(b"\n") {return Err("invalid input".into());}
+(B[m[32m+    let mut line = Vec::new();
+(B[m[32m+    let n = io::Read::take(input, 16385).read_until(b'\n', &mut line)?;
+(B[m[32m+    if n == 0 || n > 16384 || !line.ends_with(b"\n") {
+(B[m[32m+        return Err("invalid input".into());
+(B[m[32m+    }
+(B[m     Ok(serde_json::from_slice(&line)?)
+ }
+ fn emit(v: &Value) -> Result<()> {
+Diff in /home/wundah/devops-digital-assets/src/bin/frontend_identity.rs:33:
+[31m-    let mut out=io::stdout().lock();
+(B[m[31m-    serde_json::to_writer(&mut out,v)?;
+(B[m[31m-    out.write_all(b"\n")?;out.flush()?;Ok(())
+(B[m[32m+    let mut out = io::stdout().lock();
+(B[m[32m+    serde_json::to_writer(&mut out, v)?;
+(B[m[32m+    out.write_all(b"\n")?;
+(B[m[32m+    out.flush()?;
+(B[m[32m+    Ok(())
+(B[m }
+ fn connection(socket: &PathBuf, port: u16, user: &str) -> Result<Client> {
+[31m-    if !socket.is_absolute() || !socket.is_dir() || port==0 {return Err("invalid socket".into())}
+(B[m[31m-    Ok(Config::new().host_path(socket).port(port).user(user).dbname("postgres").connect_timeout(Duration::from_secs(3)).options("-c statement_timeout=5000").connect(NoTls)?)
+(B[m[32m+    if !socket.is_absolute() || !socket.is_dir() || port == 0 {
+(B[m[32m+        return Err("invalid socket".into());
+(B[m[32m+    }
+(B[m[32m+    Ok(Config::new()
+(B[m[32m+        .host_path(socket)
+(B[m[32m+        .port(port)
+(B[m[32m+        .user(user)
+(B[m[32m+        .dbname("postgres")
+(B[m[32m+        .connect_timeout(Duration::from_secs(3))
+(B[m[32m+        .options("-c statement_timeout=5000")
+(B[m[32m+        .connect(NoTls)?)
+(B[m }
+ fn run() -> Result<()> {
+[31m-    let socket=PathBuf::from(env::var("DDA_WEB_SOCKET")?);
+(B[m[31m-    let port:u16=env::var("DDA_WEB_PGPORT")?.parse()?;
+(B[m[31m-    let mut input=io::stdin().lock();
+(B[m[31m-    let q:Request=read(&mut input)?;
+(B[m[32m+    let socket = PathBuf::from(env::var("DDA_WEB_SOCKET")?);
+(B[m[32m+    let port: u16 = env::var("DDA_WEB_PGPORT")?.parse()?;
+(B[m[32m+    let mut input = io::stdin().lock();
+(B[m[32m+    let q: Request = read(&mut input)?;
+(B[m     match q.action.as_str() {
+[31m-      "begin" if checked(&q.tenant,1,128) && q.handle.is_empty()=>{
+(B[m[31m-        let pin:Pin=serde_json::from_slice(&fs::read(env::var("DDA_PIN")?)?)?;
+(B[m[31m-        let issuer= PinnedIssuer::new(ISSUER,CLIENT_ID,&pin.kid,&pin.n,&pin.e).map_err(|_|"issuer pin")?;
+(B[m[31m-        let a=LoginAttempt::new().map_err(|_|"entropy")?;
+(B[m[31m-        let mut broker=SessionBroker::connect_local(&socket,"lab_oidc_broker",port).map_err(|_|"broker unavailable")?;
+(B[m[31m-        broker.begin(&a,&q.tenant,ISSUER).map_err(|_|"login denied")?;
+(B[m[31m-        emit(&json!({"state":a.state(),"nonce":a.nonce(),"verifier":a.verifier(),"challenge":a.challenge().map_err(|_|"challenge")?}))?;
+(B[m[31m-        let f:Finish=read(&mut input)?;
+(B[m[31m-        if !checked(&f.handle,43,43) || !checked(&f.state,43,43) || f.token.len()>8192 {return Err("invalid callback".into());}
+(B[m[31m-        let session=broker.finish(&a,&f.state,&f.token,&issuer).map_err(|_|"callback denied")?;
+(B[m[31m-        // Bind only a signed-token-derived session, never a tenant or role supplied by browser.
+(B[m[31m-        let mut db=connection(&socket,port,"lab_oidc_broker")?;
+(B[m[31m-        db.query_one("SELECT identity.bind_web_session($1,$2::text::uuid)",&[&f.handle,&session])?;
+(B[m[31m-        emit(&json!({"bound":true}))?;
+(B[m[31m-      }
+(B[m[31m-      "context" | "logout" if checked(&q.handle,43,43) && q.tenant.is_empty()=>{
+(B[m[31m-        let mut db=connection(&socket,port,"lab_web_runtime")?;
+(B[m[31m-        if q.action=="logout" {
+(B[m[31m-            db.query_one("SELECT identity.web_logout($1)",&[&q.handle])?;
+(B[m[31m-            emit(&json!({"logged_out":true}))?;
+(B[m[31m-        } else {
+(B[m[31m-            let row=db.query_one("SELECT identity.web_context($1)",&[&q.handle])?;
+(B[m[31m-            let context:Option<Value>=row.try_get(0)?;
+(B[m[31m-            emit(&json!({"context":context}))?;
+(B[m[32m+        "begin" if checked(&q.tenant, 1, 128) && q.handle.is_empty() => {
+(B[m[32m+            let pin: Pin = serde_json::from_slice(&fs::read(env::var("DDA_PIN")?)?)?;
+(B[m[32m+            let issuer = PinnedIssuer::new(ISSUER, CLIENT_ID, &pin.kid, &pin.n, &pin.e)
+(B[m[32m+                .map_err(|_| "issuer pin")?;
+(B[m[32m+            let a = LoginAttempt::new().map_err(|_| "entropy")?;
+(B[m[32m+            let mut broker = SessionBroker::connect_local(&socket, "lab_oidc_broker", port)
+(B[m[32m+                .map_err(|_| "broker unavailable")?;
+(B[m[32m+            broker
+(B[m[32m+                .begin(&a, &q.tenant, ISSUER)
+(B[m[32m+                .map_err(|_| "login denied")?;
+(B[m[32m+            emit(
+(B[m[32m+                &json!({"state":a.state(),"nonce":a.nonce(),"verifier":a.verifier(),"challenge":a.challenge().map_err(|_|"challenge")?}),
+(B[m[32m+            )?;
+(B[m[32m+            let f: Finish = read(&mut input)?;
+(B[m[32m+            if !checked(&f.handle, 43, 43) || !checked(&f.state, 43, 43) || f.token.len() > 8192 {
+(B[m[32m+                return Err("invalid callback".into());
+(B[m[32m+            }
+(B[m[32m+            let session = broker
+(B[m[32m+                .finish(&a, &f.state, &f.token, &issuer)
+(B[m[32m+                .map_err(|_| "callback denied")?;
+(B[m[32m+            // Bind only a signed-token-derived session, never a tenant or role supplied by browser.
+(B[m[32m+            let mut db = connection(&socket, port, "lab_oidc_broker")?;
+(B[m[32m+            db.query_one(
+(B[m[32m+                "SELECT identity.bind_web_session($1,$2::text::uuid)",
+(B[m[32m+                &[&f.handle, &session],
+(B[m[32m+            )?;
+(B[m[32m+            emit(&json!({"bound":true}))?;
+(B[m         }
+[31m-      }
+(B[m[31m-      _=>return Err("invalid operation".into()),
+(B[m[32m+        "context" | "logout" if checked(&q.handle, 43, 43) && q.tenant.is_empty() => {
+(B[m[32m+            let mut db = connection(&socket, port, "lab_web_runtime")?;
+(B[m[32m+            if q.action == "logout" {
+(B[m[32m+                db.query_one("SELECT identity.web_logout($1)", &[&q.handle])?;
+(B[m[32m+                emit(&json!({"logged_out":true}))?;
+(B[m[32m+            } else {
+(B[m[32m+                let row = db.query_one("SELECT identity.web_context($1)", &[&q.handle])?;
+(B[m[32m+                let context: Option<Value> = row.try_get(0)?;
+(B[m[32m+                emit(&json!({"context":context}))?;
+(B[m[32m+            }
+(B[m[32m+        }
+(B[m[32m+        _ => return Err("invalid operation".into()),
+(B[m     }
+     Ok(())
+ }
+Diff in /home/wundah/devops-digital-assets/src/bin/frontend_identity.rs:77:
+ fn main() {
+[31m-    if run().is_err(){// Deliberately do not emit errors containing tokens or tenant data.
+(B[m[31m-        let _=emit(&json!({"error":"DENIED_OR_UNAVAILABLE"}));
+(B[m[32m+    if run().is_err() {
+(B[m[32m+        // Deliberately do not emit errors containing tokens or tenant data.
+(B[m[32m+        let _ = emit(&json!({"error":"DENIED_OR_UNAVAILABLE"}));
+(B[m         std::process::exit(1);
+     }
+ }
