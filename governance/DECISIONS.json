@@ -53,6 +53,12 @@
       "id": "D009",
       "source": "evidence/f02-001/authorization.json",
       "state": "ACTIVE"
+    },
+    {
+      "decision": "Owner approves visual quality of exact U01 laboratory candidate and continuation under D009; dedicated reviewed U01 closure only. No main, production, F03/F04, real funds or external certification.",
+      "id": "D010",
+      "source": "evidence/f02-003/owner-approval.json",
+      "state": "ACTIVE"
     }
   ],
   "schema": 1

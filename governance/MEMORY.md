@@ -9,3 +9,6 @@ Owner authorizes the dedicated open-f02 gate from F01-017-PUBLISHED, after F01 L
 
 ## F02 U01 — corporate design foundation (laboratory, 2026-12-19)
 U01 technical candidate fd01a4119556a14d3261bfca512dfabdf0265066 builds the bilingual React/TypeScript design system and integrates genuine read-only readiness through the unchanged local backend gateway and disposable PostgreSQL 18.4. Original dependency graph audit failures, offline miss, corrected locked dependencies, initial baseline generation, comparison and post-review regression remain in evidence/f02-002. The 142-package frontend lab lock is distinct from the 102 Rust and 40 Node OIDC lab dependencies. Human visual review remains mandatory before U01 domain closure; no claim of approval or WCAG compliance. Full phase remains IN_PROGRESS with U02-U07 NOT_STARTED. No F03/F04, main, production or real funds.
+
+## D010 — U01 owner approval (2026-12-19)
+Owner explicitly approved the visual quality of the published candidate fd01a4119556a14d3261bfca512dfabdf0265066. The dedicated U01-only closure gate must preserve all 19 F01 domains, U02–U07 and phase state. D009 separate technical review and sanitized publication remain applicable; visual approval does not certify U06 accessibility, U07 acceptance or external approvals.

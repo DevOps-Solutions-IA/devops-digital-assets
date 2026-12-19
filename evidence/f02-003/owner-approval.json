@@ -1,0 +1,17 @@
+{
+  "answer": "Aprobado. Queda completamente aprobado, así que continuemos",
+  "authority": "owner instruction recorded by integrator; not cryptographic signature or external certification",
+  "candidate_sha": "fd01a4119556a14d3261bfca512dfabdf0265066",
+  "contract": "U01",
+  "decision": "D010",
+  "f03": false,
+  "f04": false,
+  "main": false,
+  "production": false,
+  "published_checkpoint": "03b4ba09734c485a00da87a22d2f29e1576f0ada",
+  "real_funds": false,
+  "schema": 1,
+  "scope": "U01_LOCAL_VISUAL_APPROVAL_ONLY",
+  "utc": "2026-12-19T05:51:34.409863+00:00",
+  "visual_approved": true
+}
