@@ -1,0 +1,50 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "5ab4538caa796f86eddbf990b2bb19e5d735d183",
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "NOT_STARTED",
+    "U03": "NOT_STARTED",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "gate": "evidence/f02-003/gate.json",
+  "gate_candidate": "30284ebad1b96b6e4ba7ec9d73860128dfb0682e",
+  "id": "F02-003-PUBLISHED",
+  "next": "U02 identity/navigation: integrate real independent local OIDC PKCE, secure server-managed browser session and PostgreSQL-authoritative organization/permissions; ES/EN routes and negative browser E2E.",
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-003",
+  "publication_receipt": "evidence/f02-003-publication/receipt.json",
+  "review": "evidence/f02-003/review.json",
+  "status": "U01_DOMAIN_LOCAL_PASS_PUBLISHED_D010",
+  "technical_candidate": "fd01a4119556a14d3261bfca512dfabdf0265066"
+}
