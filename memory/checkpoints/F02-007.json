@@ -1,0 +1,57 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "6e398264f62ac757960ff20deaa23cc0d5101e37",
+  "completed_slices": [
+    "U03A",
+    "U03B"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-007",
+  "manifest": "evidence/f02-007/manifest.json",
+  "next": "U03C backend-first: client-safe tenant-scoped wallet metadata, registration/ownership proof via existing wallet authorization and explicit network; revocation/replay negatives and lab-only funding instructions linked to approved order and exact principal/total. Never collect client private keys or accept provider status from browser; preserve KYB, MFA and dual controls. U03D/E remain open. No real funding or provider activation.",
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-006-PUBLISHED",
+  "remaining": [
+    "U03C wallet and funding",
+    "U03D orders, history, invoice and reconciliation",
+    "U03E integrated acceptance and closure"
+  ],
+  "review": "evidence/f02-007/review.json",
+  "status": "U03B_PARTIAL_LOCAL_PASS_REVIEWED",
+  "technical_candidate": "613c41d109806d26eccf9ccf92dd84f58d2f1d68"
+}

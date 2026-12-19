@@ -1,0 +1,35 @@
+{
+  "baseline": "6e398264f62ac757960ff20deaa23cc0d5101e37",
+  "candidate": "613c41d109806d26eccf9ccf92dd84f58d2f1d68",
+  "critical_local_findings_remaining": 0,
+  "external_certification": false,
+  "mode": "SEPARATE_AI_READ_ONLY",
+  "production": false,
+  "real_funds": false,
+  "result": "U03B_PARTIAL_LOCAL_PASS_APT_FOR_D009_PUBLICATION",
+  "review_limitations": [
+    "Read-only separate AI reviewer; reviewed sealed tests, did not execute them",
+    "Lab private roles and loopback; not production authentication/certification",
+    "Bounded 50 eligible case and wallet refs; no wallet ownership or funding performed",
+    "U03A history pagination residual remains; quote draft retention verified",
+    "U03C-E and U04-U07 open"
+  ],
+  "reviewer": "/root/revision_u03b",
+  "verified": {
+    "browser": "U01 7/7, U02 6/6, U03A 3/3, U03B 4/4",
+    "canonical_institutional_engine": "PASS",
+    "distinct_approval_idempotency_KYB": "PASS",
+    "exact_money_terms_expiry": "PASS",
+    "f01_affected_regressions": "PASS",
+    "frontend_unit": "27/27",
+    "governance_events": 37,
+    "historical_artifacts": 60,
+    "manifest_hashes": "36/36",
+    "outbox_without_funding": "PASS",
+    "private_handle_resolution": "PASS",
+    "real_http_schema_checks": 44,
+    "release_hashes": "6/6",
+    "same_origin_cookie_only_BFF": "PASS",
+    "tenant_roles_MFA": "PASS"
+  }
+}

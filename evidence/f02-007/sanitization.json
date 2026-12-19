@@ -1,0 +1,9 @@
+{
+  "candidate": "613c41d109806d26eccf9ccf92dd84f58d2f1d68",
+  "findings": 47,
+  "note": "Two new manifest hashes verified against exact blobs; one synthetic adverse-approval test identifier verified in exact source line and request. Original classifier errors retained locally.",
+  "scan": "gitleaks history; exact digest blob verification and exact synthetic test-only idempotency identifier review",
+  "unexplained": 0,
+  "verified_digest_false_positives": 46,
+  "verified_synthetic_test_identifier": 1
+}
