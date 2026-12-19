@@ -1,0 +1,15 @@
+{
+  "checked_manifest": true,
+  "checked_release": true,
+  "critical_local_defects": 0,
+  "decision": "D009",
+  "external_certification": false,
+  "funds": false,
+  "gate_candidate": "f50c9abfef5d3b8b2f011e018a0812b5cf6eda90",
+  "journal_head": "27104586bc944a5c02ff46b798358784c194c304dfee23f5d2ddc3281c269353",
+  "main": false,
+  "production": false,
+  "result": "U02_LOCAL_GATE_PASS",
+  "schema": 1,
+  "technical_candidate": "26b7e7fb1d355be636f7ded06fa5ef8f31e30e9c"
+}

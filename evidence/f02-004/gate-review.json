@@ -1,0 +1,11 @@
+{
+  "candidate_sha": "f50c9abfef5d3b8b2f011e018a0812b5cf6eda90",
+  "critical_local_findings_remaining": 0,
+  "external_certification": false,
+  "limitations": "Separate AI technical review, no external certification; governance suite log reviewed, not rerun by reviewer; no changes to state or files by reviewer.",
+  "read_only": true,
+  "result": "U02_LOCAL_GATE_PASS",
+  "reviewer": "/root/revision_u02_gate",
+  "schema": 1,
+  "verified": "32 journal events / 60 historical seals; 48/48 technical manifest coverage and SHA; 4/4 live release checksums; three locks unchanged; exact ancestry and seven-path allowlist; 69/69 recorded governance tests reviewed; positive U02 transition and six forbidden transitions tested in memory; 19 F01 contracts intact; browser 6/6 + 1/1 outage, U01 7/7, unit 19 and optimized build evidence."
+}
