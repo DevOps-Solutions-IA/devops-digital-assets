@@ -86,7 +86,7 @@
       "contracts": {
         "U01": "DOMAIN_LOCAL_PASS",
         "U02": "DOMAIN_LOCAL_PASS",
-        "U03": "NOT_STARTED",
+        "U03": "IN_PROGRESS",
         "U04": "NOT_STARTED",
         "U05": "NOT_STARTED",
         "U06": "NOT_STARTED",
@@ -95,7 +95,7 @@
       "last_build": "PASS",
       "name": "Enterprise Frontend ES/EN",
       "publication_receipt": "evidence/f02-002-publication/receipt.json",
-      "remaining": "U01 and U02 local closures published D009/D010; U03 client portal next. U04-U07 open. F03/F04, main, production, real funds blocked.",
+      "remaining": "U01 and U02 closed/published. U03 planning started, no functional PASS; implement U03A then U03B-E. U04-U07 not started. No external certification, funds, main or production.",
       "review": "evidence/f02-001/admission-review.json",
       "status": "IN_PROGRESS_LOCAL_ONLY_D009_PUBLISHED",
       "step": 7,
@@ -108,7 +108,9 @@
       "u02_evidence": "evidence/f02-004",
       "u02_gate": "evidence/f02-004/gate.json",
       "u02_gate_review": "evidence/f02-004/gate-review.json",
-      "u02_review": "evidence/f02-004/review.json"
+      "u02_review": "evidence/f02-004/review.json",
+      "u03_plan": "evidence/f02-005/plan.md",
+      "u03_source_inventory": "evidence/f02-005/source-inventory.json"
     }
   ]
 }

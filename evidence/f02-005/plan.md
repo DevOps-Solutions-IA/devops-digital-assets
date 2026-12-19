@@ -1,0 +1,22 @@
+# U03 — Client portal: execution plan and verified gap inventory
+Baseline: F02-004-PUBLISHED, 597874ee96c5c4a4da2b12e439b07e5a05adbd92; D009 LAB_ONLY. U01/U02 closed; 19 F01 domains immutable. This checkpoint is planning and source inspection, not a functional PASS.
+
+## Source observations
+- contracts/openapi-v1.json exposes quote request/read/accept/approve, order read/cancel and order event feed; not tenant dashboard/list, wallet list, funding instructions or client document projection.
+- scripts/frontend_identity_http.py handles only OIDC/cookie/session/access; src/bin/frontend_identity.rs resolves handle contexts in PostgreSQL; no financial worker operation currently exists.
+- database/migrations/0020_web_session.sql hashes the browser handle and grants web runtime only context/logout; raw identities/handles/ledger remain denied.
+- 0018_institutional_api.sql institutional.read_quote is limited to CLIENT_OPERATOR/CLIENT_APPROVER, the order_events feed to MFA CLIENT_APPROVER. 0017_adverse_statement.sql orders.client_status requires MFA CLIENT_APPROVER; no viewer entitlement should be assumed.
+- 0007_lab_funding_settlement.sql wallet context is restricted to a dedicated verifier, not client runtime. 0011_financial_replay_documents.sql audit documents and 0017 settlement audit are privileged; provide separate sanitized client projections rather than exposing auditor internals.
+- Existing Vite proxy exposes only health/live and portal-api; no direct institutional bearer routing to browser.
+
+## U03A — first vertical slice, backend first
+Add versioned client read contract and append-only migration for strictly scoped portal dashboard/order-list projection, with server-owned tenant derived from valid hashed handle and active identity membership; deny invalid/revoked/expired handles and nonclient roles. Explicitly define role-level field visibility, no change to existing API role policy, no raw session UUID or unrestricted SQL access. Bounded pagination, stable order, empty state; client-safe status derived from canonical lifecycle, no private route/margins or ledger account identifiers. Exact minor-unit strings with asset/network/scale contract; no browser monetary arithmetic. Test before exposing UI: two tenants, no caller tenant override, revoked/expired/MFA negative, admin denial, viewer/operator/approver scope, database unavailable, least privilege, cursor bounds, read-only and no leaks. Then implement same-origin BFF projection and ES/EN dashboard UI: loading, empty, error, stale; live PostgreSQL synthetic data.
+
+## Subsequent slices (all required, not optional)
+U03B quote request/read/accept/approve using existing exact money and pricing engines; preserve immutable terms/expiry/idempotency, role/MFA, replay/conflict, two-person authorization and KYB denial. U03C wallets / funding: client-safe verified wallet metadata and exact network, revocation, ownership/signature assertions and explicit lab-only funding instructions; never collect private keys or let client set provider status. U03D orders/history/reconciliation/invoice: scoped paging and minimal document projection, status, authorized download, provider uncertainty and compensation from existing backend; never expose auditor, routing or cost data. U03E integrated local browser E2E across client roles, two tenants and data states, affected U01/U02 regression, exact monetary/role invariants, ES/EN and responsive, build/linters/typechecks, separate read-only technical review and dedicated closure gate. No U04 until U03 closure.
+
+## Paths (proposed scope)
+New append-only migrations/database tests; versioned client contract; bounded server-side Rust worker/BFF; enterprise-web portal files and focused tests; governance/evidence only through integrator. Original F01 branch, locks, old evidence and existing U01/U02 sealed snapshots unchanged. No package additions unless independently admitted. Use fresh isolated PostgreSQL loopback with sanitized synthetic fixtures and stop it after test; do not delete original failed runs. Disk 95%: reuse existing toolchains, no host cleanup, no duplicate full worktrees. No main/production, external Cobre, funds or provider activation.
+
+## Acceptance
+U03 is NOT domain closed until all canonical acceptance elements are demonstrably implemented and tested against real local backend with independent technical review. Plan alone grants no functional credit.

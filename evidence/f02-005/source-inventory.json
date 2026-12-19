@@ -1,0 +1,57 @@
+{
+  "baseline": "597874ee96c5c4a4da2b12e439b07e5a05adbd92",
+  "gaps": [
+    "no scoped portal dashboard/list",
+    "no client wallet/funding/document projection",
+    "web cookie is not direct institutional API token",
+    "existing client status/event APIs bound to approver MFA",
+    "no direct browser financial proxy"
+  ],
+  "institutional_operations": {
+    "/v1/health": [
+      "get"
+    ],
+    "/v1/live": [
+      "get"
+    ],
+    "/v1/order-events": [
+      "get"
+    ],
+    "/v1/orders/{order_id}": [
+      "get"
+    ],
+    "/v1/orders/{order_id}/cancel": [
+      "post"
+    ],
+    "/v1/quotes": [
+      "post"
+    ],
+    "/v1/quotes/{quote_id}": [
+      "get"
+    ],
+    "/v1/quotes/{quote_id}/accept": [
+      "post"
+    ],
+    "/v1/quotes/{quote_id}/approve": [
+      "post"
+    ],
+    "/v1/webhooks/bank": [
+      "post"
+    ]
+  },
+  "production": false,
+  "real_funds": false,
+  "scope": "U03 source inventory, plan only; no runtime tests or functional closure",
+  "source_sha256": {
+    "apps/enterprise-web/vite.config.ts": "c09f1dbb16a4537942604690d2f8668daacf39daece61fb8b89482cf2087a708",
+    "contracts/frontend-identity-v1.json": "7db4cadcac44dba0c486b5d92a96907ba905e64f5be7a922f9828af41007b454",
+    "contracts/openapi-v1.json": "165ab09bc0cfb9bb528023235e614e2121c96b4b6ff7b47a29214cdccc65db9a",
+    "database/migrations/0007_lab_funding_settlement.sql": "3dc7b5fa666ef9e384c3abec8d3aeff65d533f8f514d4e5015d81a7875b9464a",
+    "database/migrations/0011_financial_replay_documents.sql": "be3f0cbdc0fac3527c7f9a7b2888e2e2fb228f53e431fd282395af77a3e83cef",
+    "database/migrations/0017_adverse_statement.sql": "4869ac204a9041082d740842bc51dfc333955243818c20882f491173281a277d",
+    "database/migrations/0018_institutional_api.sql": "dbcfeb2604300114d348a5bd6d77a659de26640013f3c3da441551abf0c97387",
+    "database/migrations/0020_web_session.sql": "a584ce05ce68a60e7ad02ff9615a19cf394ea2b32c930537a1e4688db3e72ab5",
+    "scripts/frontend_identity_http.py": "3c02f7e68ed0f81fee3b25b94ae73348bf1c7da8c60a707dae2369dfc1fb66d5",
+    "src/bin/frontend_identity.rs": "0becb10e8d316944a64ad8ff74c6c6b29ef38261524ef0ad51d8371eba2defa9"
+  }
+}
