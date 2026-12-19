@@ -1,5 +1,5 @@
 {
-  "active_phase": "F01",
+  "active_phase": "F02",
   "f01_global_gate": {
     "authorization": "evidence/f01-017/owner-authorization.json",
     "closed_backup_restore": "evidence/f01-017-publication/closed-backup-restore.json",
@@ -80,8 +80,20 @@
       "step": 6
     },
     {
+      "admission": "evidence/f02-001/admission-gate.json",
+      "authorization": "evidence/f02-001/authorization.json",
+      "contracts": {
+        "U01": "NOT_STARTED",
+        "U02": "NOT_STARTED",
+        "U03": "NOT_STARTED",
+        "U04": "NOT_STARTED",
+        "U05": "NOT_STARTED",
+        "U06": "NOT_STARTED",
+        "U07": "NOT_STARTED"
+      },
       "name": "Enterprise Frontend ES/EN",
-      "status": "BLOCKED",
+      "review": "evidence/f02-001/admission-review.json",
+      "status": "IN_PROGRESS_LOCAL_ONLY_D009",
       "step": 7
     }
   ]

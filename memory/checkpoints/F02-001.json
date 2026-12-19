@@ -1,0 +1,49 @@
+{
+  "authorization": "evidence/f02-001/authorization.json",
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "4db56e6768c10418a4c0fe902996d391bda7db75",
+  "candidate_sha": "6681ff828cd609ed33e2f3bdab27eb3e07f14c61",
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "NOT_STARTED",
+    "U02": "NOT_STARTED",
+    "U03": "NOT_STARTED",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "gate": "evidence/f02-001/admission-gate.json",
+  "id": "F02-001",
+  "next": "Develop U01 corporate design system with admitted React/Vite/Tailwind/Motion/Lucide/TypeScript, ES/EN and real local backend connection; progress U02–U07 sequentially. No funds.",
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F01-017-PUBLISHED",
+  "review": "evidence/f02-001/admission-review.json",
+  "status": "F02_ADMITTED_D009"
+}
