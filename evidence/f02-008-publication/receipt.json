@@ -1,0 +1,22 @@
+{
+  "external_certification": false,
+  "f01_after": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+  "f01_before": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+  "git_ls_remote": "PASS_MATCH",
+  "github_connector_fetch": "PASS_MATCH",
+  "main_after": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+  "main_before": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+  "previous_remote": "9be381759b8bd3868d977dc1aa2d09363d0ac73b",
+  "production": false,
+  "publication": "FAST_FORWARD_D006_D009_U03C_PARTIAL_LOCAL_PASS",
+  "published_checkpoint_commit": "d1a2c0de5f980597cb05fb4de8e44765bd25ce6b",
+  "real_funds": false,
+  "remote_branch": "refs/heads/phase/f02-enterprise-frontend",
+  "sanitization": {
+    "findings": 51,
+    "unexplained": 0,
+    "verified_digest_false_positives": 50,
+    "verified_synthetic_test_identifier": 1
+  },
+  "utc": "2026-12-19T14:00:41.246532+00:00"
+}
