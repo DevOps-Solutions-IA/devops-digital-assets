@@ -113,6 +113,7 @@
       "u03_source_inventory": "evidence/f02-005/source-inventory.json",
       "u03a_candidate": "0dd2c083399b1bcd447c6da2582eff5a3588ec39",
       "u03a_evidence": "evidence/f02-006",
+      "u03a_publication": "evidence/f02-006-publication/receipt.json",
       "u03a_review": "evidence/f02-006/review.json"
     }
   ]

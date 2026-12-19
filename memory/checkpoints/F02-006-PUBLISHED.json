@@ -1,0 +1,55 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "498d0205a966cb894a010eaa11dde5b5b5eb1944",
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-006-PUBLISHED",
+  "manifest": "evidence/f02-006/manifest.json",
+  "next": "U03B backend-first: request/read/accept/approve quotes through existing institutional and pricing engines; preserve immutable terms, expiry, idempotency, role/MFA, dual control, tenant isolation and KYB denial. Same-origin scoped BFF; no raw session UUID or browser financial authority. U03C-E after U03B; no financial activation.",
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-006",
+  "publication_receipt": "evidence/f02-006-publication/receipt.json",
+  "remaining": [
+    "U03B quote lifecycle",
+    "U03C verified wallet and funding",
+    "U03D orders, history, invoices and reconciliation",
+    "U03E integrated closure"
+  ],
+  "review": "evidence/f02-006/review.json",
+  "status": "U03A_PARTIAL_LOCAL_PASS_PUBLISHED_D009",
+  "technical_candidate": "0dd2c083399b1bcd447c6da2582eff5a3588ec39"
+}
