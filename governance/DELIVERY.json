@@ -84,7 +84,7 @@
       "authorization": "evidence/f02-001/authorization.json",
       "candidate_sha": "fd01a4119556a14d3261bfca512dfabdf0265066",
       "contracts": {
-        "U01": "PARTIAL_LOCAL_PASS",
+        "U01": "DOMAIN_LOCAL_PASS",
         "U02": "NOT_STARTED",
         "U03": "NOT_STARTED",
         "U04": "NOT_STARTED",
@@ -95,11 +95,13 @@
       "last_build": "PASS",
       "name": "Enterprise Frontend ES/EN",
       "publication_receipt": "evidence/f02-002-publication/receipt.json",
-      "remaining": "U01 technical candidate, human visual quality approval required by DESIGN-SYSTEM.md, then dedicated closure gate. U02-U07 remain not started. No F03/F04, main, production or funds.",
+      "remaining": "U01 local domain closed D010; U02 identity/navigation next. U03-U07 open. F03/F04, main, production and funds blocked.",
       "review": "evidence/f02-001/admission-review.json",
       "status": "IN_PROGRESS_LOCAL_ONLY_D009_PUBLISHED",
       "step": 7,
       "u01_evidence": "evidence/f02-002",
+      "u01_gate": "evidence/f02-003/gate.json",
+      "u01_owner_approval": "evidence/f02-003/owner-approval.json",
       "u01_review": "evidence/f02-002/review.json"
     }
   ]
