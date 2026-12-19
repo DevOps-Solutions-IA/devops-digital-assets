@@ -1,0 +1,9 @@
+{
+  "candidate_sha": "30284ebad1b96b6e4ba7ec9d73860128dfb0682e",
+  "external_certification": false,
+  "read_only": true,
+  "result": "U01_LOCAL_GATE_PASS",
+  "reviewer": "/root/revision_u01_gate",
+  "schema": 1,
+  "verified": "30 events/60 seals; 19 B immutable; U02–U07 NOT_STARTED; owner literal D010; candidate exact; 49/49 manifest, 3/3 release hashes, 59/59 governance tests; no U01 implementation drift or blocking findings"
+}

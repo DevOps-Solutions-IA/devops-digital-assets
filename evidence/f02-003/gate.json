@@ -1,0 +1,12 @@
+{
+  "candidate_sha": "fd01a4119556a14d3261bfca512dfabdf0265066",
+  "checked_manifest": true,
+  "checked_release": true,
+  "critical_local_defects": 0,
+  "funds": false,
+  "journal_head": "4d12fd99ebeebf900d66ea79d5b0c669c34902f82e603059b1225deeaa5d1295",
+  "owner_sha256": "5c45bb93fe87ea3ceb451646199c53660040dfbab434b527104e8f1eb0430c4e",
+  "result": "U01_LOCAL_GATE_PASS",
+  "schema": 1,
+  "technical_gate_candidate": "30284ebad1b96b6e4ba7ec9d73860128dfb0682e"
+}
