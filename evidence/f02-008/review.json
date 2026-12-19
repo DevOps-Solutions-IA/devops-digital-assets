@@ -1,0 +1,31 @@
+{
+  "baseline": "9be381759b8bd3868d977dc1aa2d09363d0ac73b",
+  "candidate": "e5ceddffd83143df7b50cae4ebcff758fb08e75d",
+  "critical_local_findings_remaining": 0,
+  "external_certification": false,
+  "mode": "SEPARATE_AI_READ_ONLY",
+  "production": false,
+  "real_funds": false,
+  "result": "U03C_PARTIAL_LOCAL_PASS_APT_FOR_D009_PUBLICATION",
+  "review_limitations": [
+    "Separate read-only AI reviewer inspected candidate and sealed results; did not run mutating tests or write.",
+    "FundingPanel reflects snapshot on open; proof/revocation display may remain stale until reopening. Always transfer_allowed=false; address in U03E.",
+    "Existing allowlist only; new wallet admission and canonical per-order proof remain open.",
+    "Synthetic Ed25519 not production chain ownership; no external certification."
+  ],
+  "reviewer": "/root/revision_u03c",
+  "verified": {
+    "F01_B16_B17": "PASS sequential",
+    "U03A_browser": "3/3",
+    "U03B_browser": "3/3",
+    "U03C_browser": "3/3 including actual outage",
+    "frontend_unit": "31/31",
+    "funding_read_only_and_dedicated_role": "PASS",
+    "historical_artifacts": 60,
+    "journal_events": 39,
+    "manifest_hashes": "34/34",
+    "release_hashes": "7/7",
+    "schema_http": 46,
+    "tenant_session_MFA_network_replay_revocation": "PASS"
+  }
+}

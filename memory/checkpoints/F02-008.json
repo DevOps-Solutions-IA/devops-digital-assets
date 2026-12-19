@@ -1,0 +1,61 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "9be381759b8bd3868d977dc1aa2d09363d0ac73b",
+  "completed_slices": [
+    "U03A",
+    "U03B"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-008",
+  "manifest": "evidence/f02-008/manifest.json",
+  "next": "Continue U03C residual backend-first: durable new-wallet onboarding request and independent admission preserving allowlist and KYB, canonical F01 order-specific challenge and signature linked to immutable terms, order and network; no self-allowlisting, no real chain/provider or funds. Validate and review separately before U03D.",
+  "partial_slices": [
+    "U03C"
+  ],
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-007-PUBLISHED",
+  "remaining": [
+    "U03C new wallet administrative admission and canonical order-specific wallet proof; current proof only for pre-allowlisted synthetic key",
+    "U03D orders, history, invoice and reconciliation",
+    "U03E integrated acceptance, funding snapshot freshness, history pagination and closure",
+    "U04-U07"
+  ],
+  "review": "evidence/f02-008/review.json",
+  "status": "U03C_PARTIAL_LOCAL_PASS_REVIEWED",
+  "technical_candidate": "e5ceddffd83143df7b50cae4ebcff758fb08e75d"
+}

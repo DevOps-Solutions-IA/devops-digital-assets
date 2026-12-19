@@ -1,0 +1,9 @@
+{
+  "candidate": "e5ceddffd83143df7b50cae4ebcff758fb08e75d",
+  "findings": 50,
+  "historical": 40,
+  "scan": "gitleaks git --log-opts=HEAD --redact=100; historical exact blob digest classifier",
+  "unexplained": 0,
+  "verified_digest_false_positives": 49,
+  "verified_synthetic_test_identifier": 1
+}
