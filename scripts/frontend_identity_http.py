@@ -19,6 +19,11 @@ QUOTE_WORKER=ROOT/"target/release/portal_quote"
 WALLET_WORKER=ROOT/"target/release/portal_wallet"
 WALLET_PATH=re.compile(r"/portal-api/client/wallets/([A-Za-z0-9_-]{1,128})/(challenge|proof|revoke)")
 FUNDING_PATH=re.compile(r"/portal-api/client/orders/([1-9][0-9]{0,18})/funding")
+ORDER_WALLET_PATH=re.compile(r"/portal-api/client/orders/([1-9][0-9]{0,18})/wallet/(challenge|proof)")
+REGISTRATION_CLIENT="/portal-api/client/wallet-registrations"
+REGISTRATION_ADMIN="/portal-api/admin/wallet-registrations"
+REGISTRATION_PATH=re.compile(r"/portal-api/client/wallet-registrations/([A-Za-z0-9_-]{1,128})/(challenge|proof)")
+REGISTRATION_DECISION=re.compile(r"/portal-api/admin/wallet-registrations/([A-Za-z0-9_-]{1,128})/decision")
 QUOTE_ID=re.compile(r"[A-Za-z0-9_-]{1,128}")
 QUOTE_PATH=re.compile(r"/portal-api/client/quotes/([A-Za-z0-9_-]{1,128})(?:/(accept|approve))?")
 ISSUER="http://127.0.0.1:55486"
@@ -164,6 +169,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if n is None or not re.fullmatch(r"[1-9][0-9]{0,3}",n) or int(n)>1024:raise ValueError("length")
                 data=parse_json(self.rfile.read(int(n)))
                 if not isinstance(data,dict) or u.query:raise ValueError("body")
+                if u.path==REGISTRATION_CLIENT or REGISTRATION_PATH.fullmatch(u.path) or REGISTRATION_DECISION.fullmatch(u.path):
+                    if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                    if u.path==REGISTRATION_CLIENT:return self.wallet_reply("registrationSubmit",data=data)
+                    if REGISTRATION_DECISION.fullmatch(u.path):return self.wallet_reply("registrationDecide",REGISTRATION_DECISION.fullmatch(u.path).group(1),data)
+                    wallet,action=REGISTRATION_PATH.fullmatch(u.path).groups()
+                    return self.wallet_reply({"challenge":"registrationChallenge","proof":"registrationProof"}[action],wallet,data)
+                if ORDER_WALLET_PATH.fullmatch(u.path):
+                    if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                    order,action=ORDER_WALLET_PATH.fullmatch(u.path).groups()
+                    return self.wallet_reply({"challenge":"orderWalletChallenge","proof":"orderWalletProof"}[action],order,data)
                 if WALLET_PATH.fullmatch(u.path):
                     if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
                     wallet,action=WALLET_PATH.fullmatch(u.path).groups()
@@ -224,6 +239,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 except Exception:
                     return self.reply(303,location=WEB+"/"+locale+"/login?failed=1",cookies=[cookie(LOGIN,"","/callback",0)])
                 finally:terminate(p)
+            if u.path in (REGISTRATION_CLIENT,REGISTRATION_ADMIN):
+                if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                q=urllib.parse.parse_qs(u.query,strict_parsing=True,max_num_fields=2,keep_blank_values=True)
+                if set(q)!={"after","limit"} or any(len(v)!=1 for v in q.values()):raise ValueError("page")
+                after,limit=q["after"][0],q["limit"][0]
+                if (after and not QUOTE_ID.fullmatch(after)) or not re.fullmatch(r"[1-9]|1[0-9]|20",limit):raise ValueError("page")
+                return self.wallet_reply("registrationReviewPage" if u.path==REGISTRATION_ADMIN else "registrationPage",data={"after":after,"limit":int(limit)})
             if u.path=="/portal-api/client/wallets" or FUNDING_PATH.fullmatch(u.path):
                 if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
                 if u.path=="/portal-api/client/wallets":

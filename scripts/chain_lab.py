@@ -35,7 +35,14 @@ def run(commitment):
             snapshot=rpc('evm_snapshot')
             data='0x'+hashlib.sha256(('DDA_LAB_V1:'+commitment).encode()).hexdigest()
             tx=rpc('eth_sendTransaction',{'from':sender,'to':recipient,'value':'0x0','data':data})
+            # Anvil may return the transaction hash before automining is visible.
+            # Poll only the same zero-value laboratory receipt; never resend.
+            deadline=time.monotonic()+3
             receipt=rpc('eth_getTransactionReceipt',tx)
+            while receipt is None and time.monotonic()<deadline:
+                time.sleep(.05)
+                receipt=rpc('eth_getTransactionReceipt',tx)
+            if receipt is None: raise TimeoutError('synthetic receipt not mined')
             actual=rpc('eth_getTransactionByHash',tx)
             assert actual['input']==data and actual['value']=='0x0' and actual['to']==recipient
             assert receipt['status']=='0x1' and receipt['transactionHash']==tx

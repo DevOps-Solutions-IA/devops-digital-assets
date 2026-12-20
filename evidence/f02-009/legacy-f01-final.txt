@@ -1,0 +1,19 @@
+PASS: untrusted role cannot post
+PASS: inactive membership fail closed
+PASS: persistent compliance review slice
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+PASS stored model refit and holdout feed RFQ
+PASS append-only correction retains mismatch, requires source and scoped compliance admission
+PASS separate bank and provider statement roles, missing feed denied, replay and conflict checked
+PASS stored RFQ replay and rollback on missing fiscal policy
+PASS local chain replacement removed original receipt after reconciliation
+PASS one-sided loss held for review, unilateral compensation denied
+PASS: durable signature and HMAC; reconnect replay; funding/quote gate; uncertain no retry; final receipt, atomic ledger/outbox, reorg/reversal exceptions; zero real execution
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+PASS reviewer authority refreshed, revoked session not resurrected
+PASS 01: distinct review, direct generic reversal denied, concurrent idempotent compensation, exact balances
+PASS concurrent ledger projection with historical receipt and zero duplicate
+PASS 02: cancellation, wrong tenant, premature expiry, pending funding and new funding denied
+PASS dual authorized laboratory return requires matching reversal statement and rejects premature closure
+PASS 03: concurrent outbox consume, exactly three scoped projections, zero duplicate, typed customer status
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s

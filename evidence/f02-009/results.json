@@ -1,0 +1,30 @@
+{
+  "B16_B17_institutional": "PASS",
+  "F01_unchanged": true,
+  "U03": "PARTIAL_LOCAL_PASS",
+  "U03D_U03E": "OPEN",
+  "baseline": "ca867c741ad66fd3a2d8114498ad96dc15b81c40",
+  "browser_chromium": {
+    "U03A": 3,
+    "U03B": 3,
+    "new_registration": 1,
+    "order_proof": 1,
+    "prior_U03C": 2
+  },
+  "clippy": "PASS",
+  "external_certification": false,
+  "fmt": "PASS",
+  "frontend_build": "PASS",
+  "frontend_unit": 36,
+  "funds": false,
+  "historical_artifacts": 60,
+  "journal_events": 41,
+  "legacy_settlement_lifecycle": "PASS",
+  "order_http": 38,
+  "order_schema": 27,
+  "previous_wallet_http": 46,
+  "registration_http": 50,
+  "registration_schema": 44,
+  "rust_release_build": "PASS",
+  "status": "PASS_LOCAL_TECHNICAL_CANDIDATE_PENDING_SEPARATE_REVIEW"
+}

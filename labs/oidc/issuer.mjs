@@ -16,7 +16,11 @@ const alternate=process.env.DDA_U03B_APPROVER_HASH&&process.env.DDA_U03B_APPROVE
  key:createPublicKey({key:Buffer.from(process.env.DDA_U03B_APPROVER_PUBLIC,'base64'),format:'der',type:'spki'})
 }:null;
 if(alternate&&(alternate.digest.length!==32||passwordDigest.length!==32||timingSafeEqual(alternate.digest,passwordDigest)||alternate.key.export({format:'der',type:'spki'}).equals(second.export({format:'der',type:'spki'}))))throw new Error('distinct laboratory credentials required');
-const recognized=id=>id==='synthetic-subject'||(alternate!==null&&id==='synthetic-approver');
+const reviewerEnabled=!!process.env.DDA_U03C_REVIEWER_HASH||!!process.env.DDA_U03C_REVIEWER_PUBLIC;
+if(reviewerEnabled&&(!process.env.DDA_U03C_REVIEWER_HASH||!process.env.DDA_U03C_REVIEWER_PUBLIC))throw new Error('complete reviewer fixture required');
+const reviewer=reviewerEnabled?{digest:Buffer.from(process.env.DDA_U03C_REVIEWER_HASH,'hex'),key:createPublicKey({key:Buffer.from(process.env.DDA_U03C_REVIEWER_PUBLIC,'base64'),format:'der',type:'spki'})}:null;
+if(reviewer&&(reviewer.digest.length!==32||passwordDigest.length!==32||reviewer.key.asymmetricKeyType!=='ed25519'||timingSafeEqual(reviewer.digest,passwordDigest)||reviewer.key.export({format:'der',type:'spki'}).equals(second.export({format:'der',type:'spki'}))||(alternate&&(timingSafeEqual(reviewer.digest,alternate.digest)||reviewer.key.export({format:'der',type:'spki'}).equals(alternate.key.export({format:'der',type:'spki'}))))))throw new Error('distinct reviewer credentials required');
+const recognized=id=>id==='synthetic-subject'||(alternate!==null&&id==='synthetic-approver')||(reviewer!==null&&id==='synthetic-reviewer');
 
 writeFileSync(process.env.DDA_PIN,JSON.stringify({kid:key.kid,n:key.n,e:key.e}),{flag:'wx',mode:0o600});
 const provider=new Provider(issuer,{
@@ -85,9 +89,11 @@ const server=createServer({maxHeaderSize:8192,headersTimeout:3000,requestTimeout
    if(!form.has('password'))return deny();
    const digest=createHash('sha256').update(form.get('password')||'').digest();
    const primary=timingSafeEqual(digest,passwordDigest);
-   if(!primary&&!(alternate&&timingSafeEqual(digest,alternate.digest)))return deny('password');
-   const accountId=primary?'synthetic-subject':'synthetic-approver';
-   const possessionKey=primary?second:alternate.key;
+   const approval=alternate&&timingSafeEqual(digest,alternate.digest);
+   const review=reviewer&&timingSafeEqual(digest,reviewer.digest);
+   if(!primary&&!approval&&!review)return deny('password');
+   const accountId=primary?'synthetic-subject':approval?'synthetic-approver':'synthetic-reviewer';
+   const possessionKey=primary?second:approval?alternate.key:reviewer.key;
    const proof=form.get('proof');
    const amr=['pwd'];
    if(proof!==null&&!(process.env.DDA_WEB_INTERACTION==='1'&&proof==='')){

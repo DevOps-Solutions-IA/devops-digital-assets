@@ -787,6 +787,61 @@ fn decode_wallet_hex(s: &str) -> Result<Vec<u8>> {
         .map(|i| u8::from_str_radix(&s[i..i + 2], 16).map_err(|_| UNAVAILABLE))
         .collect()
 }
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RegistrationInput {
+    wallet_ref: String,
+    asset: Asset,
+    public_key: String,
+    case_ref: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RegistrationDecision {
+    decision: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct OrderProofContext {
+    tenant: String,
+    quote: String,
+    wallet: String,
+    asset: Asset,
+    units: String,
+    terms_hash: String,
+    public_key: String,
+    nonce: String,
+    expires_at: u64,
+}
+impl OrderProofContext {
+    fn message(&self) -> Result<Vec<u8>> {
+        use crate::{adapters::settlement_store::proof_message, domain::wallet::Intent};
+        if self.nonce.len() != 43
+            || !id(&self.nonce)
+            || matches!(self.asset, Asset::Usd | Asset::Cop)
+        {
+            return Err(UNAVAILABLE);
+        }
+        let delivery = Amount::parse(self.asset, &self.units).map_err(|_| UNAVAILABLE)?;
+        let intent = Intent {
+            tenant: self.tenant.clone(),
+            quote: self.quote.clone(),
+            wallet: self.wallet.clone(),
+            nonce: self.nonce.clone(),
+            delivery,
+            expires_at: self.expires_at,
+        };
+        proof_message(&intent, &self.terms_hash).map_err(|_| UNAVAILABLE)
+    }
+}
+fn order_id(raw: Option<&str>) -> Result<i64> {
+    let raw = raw.ok_or(INVALID)?;
+    let order = raw.parse::<i64>().map_err(|_| INVALID)?;
+    if order <= 0 || order.to_string() != raw {
+        return Err(INVALID);
+    }
+    Ok(order)
+}
 fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
     use aws_lc_rs::{
         rand::{SecureRandom, SystemRandom},
@@ -801,7 +856,15 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
     let empty = r.body.as_object().is_some_and(|m| m.is_empty());
     let resource = r.resource.as_deref().filter(|x| id(x));
     let (socket, port) = lab_endpoint()?;
-    let mut c = connect_lab(&socket, port, "lab_portal_wallet_verifier")?;
+    let login = if matches!(
+        r.operation.as_str(),
+        "registrationReviewPage" | "registrationDecide"
+    ) {
+        "lab_portal_wallet_registration_reviewer"
+    } else {
+        "lab_portal_wallet_verifier"
+    };
+    let mut c = connect_lab(&socket, port, login)?;
     let h = &r.handle;
     let value: Value = match r.operation.as_str() {
         "walletPage" if r.resource.is_none() => {
@@ -875,12 +938,164 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
                 .try_get(0)
                 .map_err(db)?
         }
-        "fundingInstruction" if empty => {
-            let raw = resource.ok_or(INVALID)?;
-            let order = raw.parse::<i64>().map_err(|_| INVALID)?;
-            if order <= 0 || order.to_string() != raw {
+        "registrationPage" | "registrationReviewPage" if r.resource.is_none() => {
+            let p: WalletPageInput = body(r.body)?;
+            if (!p.after.is_empty() && !id(&p.after)) || !(1..=20).contains(&p.limit) {
                 return Err(INVALID);
             }
+            let review = r.operation == "registrationReviewPage";
+            c.query_one(
+                "SELECT portal.registration_page($1,$2,$3,$4)",
+                &[h, &p.after, &p.limit, &review],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "registrationSubmit" if r.resource.is_none() => {
+            let p: RegistrationInput = body(r.body)?;
+            if !id(&p.wallet_ref)
+                || !id(&p.case_ref)
+                || !hash(&p.public_key)
+                || matches!(p.asset, Asset::Usd | Asset::Cop)
+            {
+                return Err(INVALID);
+            }
+            let key = decode_wallet_hex(&p.public_key).map_err(|_| INVALID)?;
+            if key.iter().all(|b| *b == 0) {
+                return Err(INVALID);
+            }
+            c.query_one(
+                "SELECT portal.registration_submit($1,$2,$3,$4,$5)",
+                &[h, &p.wallet_ref, &p.asset.code(), &key, &p.case_ref],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "registrationChallenge" if empty => {
+            let w = resource.ok_or(INVALID)?;
+            let mut nonce = [0u8; 32];
+            SystemRandom::new()
+                .fill(&mut nonce)
+                .map_err(|_| UNAVAILABLE)?;
+            let n = URL_SAFE_NO_PAD.encode(nonce);
+            c.query_one(
+                "SELECT portal.registration_challenge_issue($1,$2,$3)",
+                &[h, &w, &n],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "registrationProof" => {
+            let w = resource.ok_or(INVALID)?;
+            let p: WalletProofInput = body(r.body)?;
+            if p.nonce.len() != 43 || !id(&p.nonce) || p.signature.len() != 86 {
+                return Err(INVALID);
+            }
+            let signature = URL_SAFE_NO_PAD.decode(&p.signature).map_err(|_| INVALID)?;
+            if signature.len() != 64 {
+                return Err(INVALID);
+            }
+            let mut tx = c.transaction().map_err(db)?;
+            let ctx: Value = tx
+                .query_one(
+                    "SELECT portal.registration_verify_context($1,$2,$3)",
+                    &[h, &w, &p.nonce],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            let ctx: WalletProofContext = serde_json::from_value(ctx).map_err(|_| UNAVAILABLE)?;
+            let key = decode_wallet_hex(&ctx.public_key)?;
+            UnparsedPublicKey::new(&ED25519, key)
+                .verify(ctx.message.as_bytes(), &signature)
+                .map_err(|_| POLICY)?;
+            let value = tx
+                .query_one(
+                    "SELECT portal.registration_attest($1,$2,$3,$4)",
+                    &[h, &w, &p.nonce, &signature],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            tx.commit().map_err(db)?;
+            value
+        }
+        "registrationDecide" => {
+            let w = resource.ok_or(INVALID)?;
+            let p: RegistrationDecision = body(r.body)?;
+            if !matches!(p.decision.as_str(), "APPROVE" | "REJECT") {
+                return Err(INVALID);
+            }
+            c.query_one(
+                "SELECT portal.registration_decide($1,$2,$3)",
+                &[h, &w, &p.decision],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "orderWalletChallenge" if empty => {
+            let order = order_id(resource)?;
+            let mut nonce = [0u8; 32];
+            SystemRandom::new()
+                .fill(&mut nonce)
+                .map_err(|_| UNAVAILABLE)?;
+            let n = URL_SAFE_NO_PAD.encode(nonce);
+            let ctx: Value = c
+                .query_one(
+                    "SELECT portal.order_wallet_issue($1,$2,$3)",
+                    &[h, &order, &n],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            let ctx: OrderProofContext = serde_json::from_value(ctx).map_err(|_| UNAVAILABLE)?;
+            let signing_bytes = URL_SAFE_NO_PAD.encode(ctx.message()?);
+            json!({"order_id":order.to_string(),"nonce":ctx.nonce,"expires_at":ctx.expires_at,"signing_bytes":signing_bytes,"mode":"LAB_ONLY","transfer_allowed":false})
+        }
+        "orderWalletProof" => {
+            let order = order_id(resource)?;
+            let p: WalletProofInput = body(r.body)?;
+            if p.nonce.len() != 43 || !id(&p.nonce) || p.signature.len() != 86 {
+                return Err(INVALID);
+            }
+            let signature = URL_SAFE_NO_PAD.decode(&p.signature).map_err(|_| INVALID)?;
+            if signature.len() != 64 {
+                return Err(INVALID);
+            }
+            let mut tx = c.transaction().map_err(db)?;
+            let ctx: Value = tx
+                .query_one(
+                    "SELECT portal.order_wallet_verify_context($1,$2,$3)",
+                    &[h, &order, &p.nonce],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            let ctx: OrderProofContext = serde_json::from_value(ctx).map_err(|_| UNAVAILABLE)?;
+            if ctx.nonce != p.nonce {
+                return Err(UNAVAILABLE);
+            }
+            let key = decode_wallet_hex(&ctx.public_key)?;
+            UnparsedPublicKey::new(&ED25519, key)
+                .verify(&ctx.message()?, &signature)
+                .map_err(|_| POLICY)?;
+            let value = tx
+                .query_one(
+                    "SELECT portal.order_wallet_attest($1,$2,$3,$4)",
+                    &[h, &order, &p.nonce, &signature],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            tx.commit().map_err(db)?;
+            value
+        }
+        "fundingInstruction" if empty => {
+            let order = order_id(resource)?;
             c.query_one("SELECT portal.funding_instruction($1,$2)", &[h, &order])
                 .map_err(db)?
                 .try_get(0)

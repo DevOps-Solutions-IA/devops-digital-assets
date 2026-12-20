@@ -50,3 +50,20 @@ export async function walletRevoke(wallet:string,signal:AbortSignal){
  if(v.mode!=='LAB_ONLY'||v.status!=='REVOKED')fail()
 }
 export async function fundingInstruction(order:string,signal:AbortSignal){const f=parseFunding(await request('orders/'+encodeURIComponent(order)+'/funding',signal));if(f.order_id!==order)fail();return f}
+
+export type OrderChallenge={order_id:string;nonce:string;expires_at:number;signing_bytes:string}
+export function parseOrderChallenge(v:unknown):OrderChallenge{
+ const x=exact(v,'expires_at,mode,nonce,order_id,signing_bytes,transfer_allowed'),order_id=ref(x.order_id),nonce=ref(x.nonce)
+ if(x.mode!=='LAB_ONLY'||x.transfer_allowed!==false||nonce.length!==43||!(/^[1-9][0-9]{0,18}$/).test(order_id)||BigInt(order_id)>9223372036854775807n||typeof x.signing_bytes!=='string'||!/^[A-Za-z0-9_-]{1,2048}$/.test(x.signing_bytes))fail()
+ return {order_id,nonce,expires_at:date(x.expires_at),signing_bytes:x.signing_bytes}
+}
+export async function orderWalletChallenge(order:string,signal:AbortSignal){
+ const c=parseOrderChallenge(await request('orders/'+encodeURIComponent(order)+'/wallet/challenge',signal,{}))
+ if(c.order_id!==order)fail()
+ return c
+}
+export async function orderWalletProof(order:string,challenge:OrderChallenge,signature:string,signal:AbortSignal){
+ if(challenge.order_id!==order)fail()
+ const v=exact(await request('orders/'+encodeURIComponent(order)+'/wallet/proof',signal,{nonce:challenge.nonce,signature}),'mode,status,transfer_allowed')
+ if(v.mode!=='LAB_ONLY'||v.status!=='LAB_ORDER_AUTHORIZED'||v.transfer_allowed!==false)fail()
+}

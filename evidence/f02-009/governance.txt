@@ -1,0 +1,4 @@
+{"result": "PASS", "head": "7781ffae36d09595f657ba543915856e75167fb54290e8b37a2571a74db3a20a", "events": 41, "historical_artifacts": 60}
+PASS: local gates, 37 contracts, ES/EN, brand, checkpoint; no external certification
+PASS: journal event 41; 60 historical artifact seals
+cargo fmt --check: PASS; git diff --check: PASS; both new OpenAPI 3.1 contracts: PASS.
