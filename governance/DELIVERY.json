@@ -94,6 +94,7 @@
       },
       "d011_candidate": "178eaf0a5686ef3f2ec88c81bab91a9e74e4fe6b",
       "d011_evidence": "evidence/f02-010",
+      "d011_publication": "evidence/f02-010-publication/receipt.json",
       "d011_review": "evidence/f02-010/review.json",
       "d011_rule": "D011/I12 REAL VALIDATION FIRST",
       "last_build": "PASS",
