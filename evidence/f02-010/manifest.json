@@ -1,0 +1,12 @@
+{
+  "AGENTS.md": "27fdfeb939dbc2b4a0f42e21ff78710c62a6e738f240e09fad05b5bb7ed79b1e",
+  "evidence/f02-010/native-protocol-final.txt": "5c46403ca30d3d55b2e7ccf5ee68d917c2497607b63d2389ce5545001fa09eef",
+  "evidence/f02-010/native-protocol-first-failure.txt": "b452514a2361db9e2f99d6c825cfb52377a64038b130a7e7356c5b1ce692c3dc",
+  "evidence/f02-010/results.json": "b03b53b75c4782a4b9016b7dce522583ffeba14d46452905fbf0e83980c03b17",
+  "evidence/f02-010/scope.md": "17ed5df4a75ba8739558724850673bcff12d3f619267589259e8a152738758fc",
+  "governance/ACCEPTANCE.md": "8f71666ec216c0eb80f0fa8667d14a9a323d1f7ebcb9efed7307f6731cf4ec94",
+  "governance/DECISIONS.json": "db558fd297fc77eb8e6d3663677ea9aeea715ba9b98f48aae2ac1a31620c6bc5",
+  "governance/MASTER-PROMPT.md": "6cb49ea156c534f471ff931c5a9cc2f0da37da8655f7365dfab3c8d1b8d65d3f",
+  "governance/SECURITY.md": "542104cfb9ac62ed76cbb38f076e6df6e27d77b9b5f6d49bd584e157fa4648be",
+  "scripts/test_native_wallet_protocol_feasibility.py": "15a7ce4a1169036ef9e222594a652d843492d8a40e63beb908b56de439fe77ef"
+}

@@ -1,0 +1,1 @@
+Attempt 001: KeyError address in encrypted keystore JSON (actual cast key file lacked address property). Corrected by deriving address via cast wallet address using the keystore. Original source/log retained under target/multichain-native-evidence/native-proof-001.*; no secret output. Attempt 002 PASS.

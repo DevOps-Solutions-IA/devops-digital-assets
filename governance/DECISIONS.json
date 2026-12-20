@@ -59,6 +59,12 @@
       "id": "D010",
       "source": "evidence/f02-003/owner-approval.json",
       "state": "ACTIVE"
+    },
+    {
+      "decision": "REAL VALIDATION FIRST / I12 is permanent across all contracts. Authentic protocol/component/integration proof where safely authorized; controlled valid keys and official testnets distinguished from actual customer/production. Synthetic only necessary and justified, real acceptance stays open. Native wallet network registry/adapters and renewal residual; no real funds, production, unauthorized external providers, private keys or main integration.",
+      "id": "D011",
+      "source": "Explicit owner directive 2026-12-19: test everything that can be genuinely tested, no synthetic substitute for feasible authentic tests; add immutable V3 rule.",
+      "state": "ACTIVE"
     }
   ],
   "schema": 1

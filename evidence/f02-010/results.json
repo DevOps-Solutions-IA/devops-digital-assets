@@ -1,0 +1,16 @@
+{
+  "baseline": "3cce5b28685d395037d7c12abef5877c0c811c67",
+  "decision": "D011",
+  "evm_network_identifiers": 7,
+  "external_wallet_application": false,
+  "historical_artifacts": 60,
+  "journal_events": 43,
+  "local_protocol_checks": 23,
+  "portal_integration": false,
+  "production": false,
+  "real_funds": false,
+  "rpc_or_onchain_state": false,
+  "solana": true,
+  "test_scope": "OFFLINE_NATIVE_CRYPTO_FEASIBILITY_ONLY",
+  "tron": true
+}
