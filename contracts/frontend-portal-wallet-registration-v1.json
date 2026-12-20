@@ -247,18 +247,21 @@
         "operationId": "reviewWalletRegistrations",
         "parameters": [
           {
+            "allowEmptyValue": true,
+            "description": "Required keyset cursor. Empty string selects the first page.",
             "in": "query",
             "name": "after",
-            "required": false,
+            "required": true,
             "schema": {
               "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]{0,128}$",
               "type": "string"
             }
           },
           {
             "in": "query",
             "name": "limit",
-            "required": false,
+            "required": true,
             "schema": {
               "maximum": 20,
               "minimum": 1,
@@ -483,18 +486,21 @@
         "operationId": "listWalletRegistrations",
         "parameters": [
           {
+            "allowEmptyValue": true,
+            "description": "Required keyset cursor. Empty string selects the first page.",
             "in": "query",
             "name": "after",
-            "required": false,
+            "required": true,
             "schema": {
               "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]{0,128}$",
               "type": "string"
             }
           },
           {
             "in": "query",
             "name": "limit",
-            "required": false,
+            "required": true,
             "schema": {
               "maximum": 20,
               "minimum": 1,

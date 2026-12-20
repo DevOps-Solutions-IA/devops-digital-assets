@@ -36,6 +36,10 @@ def sign(k,m):return base64.urlsafe_b64encode(k.sign(m.encode())).decode().rstri
 k=Ed25519PrivateKey.generate();other=Ed25519PrivateKey.generate()
 pub=k.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex()
 client='client/wallet-registrations';admin='admin/wallet-registrations';page='?after=&limit=20'
+call(client,'o',expected=400)
+call(admin,'j',expected=400)
+call(client+'?after=', 'o',expected=400)
+call(admin+'?after=&limit=21','j',expected=400)
 v={'wallet_ref':'registration-one','asset':'USDT_TRON','public_key':pub,'case_ref':'order-case'}
 call(client,None,v,expected=401)
 for h in ('a','n','s','t','j','f'):call(client,h,v,expected=403)

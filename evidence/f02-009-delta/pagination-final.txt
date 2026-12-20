@@ -1,0 +1,25 @@
+PASS: untrusted role cannot post
+PASS: inactive membership fail closed
+PASS: persistent compliance review slice
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+PASS resolver role cannot read raw sessions, quota or orders
+PASS F01 client status byte-equal before and after migration (2 existing status cases)
+PASS: inactive member and organization fail closed
+PASS U03A PostgreSQL projection; snapshots are synthetic, not lifecycle acceptance
+PASS U03B separate resolver, role scope, expired/revoked handles and no raw privileges
+PASS U03C dedicated verifier has no raw reads or canonical bank/order proof grants
+PASS canonical F01 helper internal only; wallet verifier cannot bypass challenge and web runtime cannot attest
+PASS independent registration reviewer, verifier and web runtime ACL; no raw allowlist or proposal writes
+PASS U03B versioned B15 model persisted through canonical PolicyStore
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+PASS wallet key challenge persisted, server nonce, network binding, concurrent issuance, wrong key/session/tenant and replay
+PASS expired proof, MFA/role revocation, idempotent revoke, pending-proof revocation, tenant isolation and immutable audit
+PASS approved-order exact funding projection, canonical bank reference, no browser bank event, cross-tenant denial
+PASS HTTP responses: 46
+PASS U03C laboratory wallet ownership, revocation and funding projection
+PASS proposal is not allowlisted until real external signature and distinct compliance review with fresh MFA; replay, network, wrong key, tenant and role negatives
+PASS rejection, adverse KYB at decision time, revocation exclusion and no new funds
+PASS wallet registration HTTP responses: 54 new schema validations: 48
+PASS approved order exact canonical F01 Ed25519 proof, binding quote/terms/amount/asset/network, concurrent replay, cross-order/tenant and MFA denial
+PASS post-issuance revocation and adverse KYB deny proof; no funding or settlement attempts
+PASS order-specific HTTP responses: 38 new schema validations: 27

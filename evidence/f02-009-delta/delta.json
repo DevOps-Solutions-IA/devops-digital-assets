@@ -1,0 +1,13 @@
+{
+  "new_http_responses": 4,
+  "new_schema_validations": 4,
+  "openapi": "PASS",
+  "order_http": 38,
+  "order_schema": 27,
+  "previous_technical_candidate": "4b50cdda86a4570839aa2c96e70473260fda462e",
+  "previous_wallet_http": 46,
+  "raw_log": "target/u03c-registration-integrated-004.log",
+  "registration_http": 54,
+  "registration_schema": 48,
+  "scope": "OpenAPI page after and limit required to match existing strict BFF, allow empty first cursor and document syntax. Four actual malformed/missing pagination requests return 400 and validate schema. No application runtime or release changes. Original manifest sealed at previous candidate."
+}
