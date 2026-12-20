@@ -1,0 +1,3 @@
+projectctl unittest: 27/27 PASS
+phasectl unittest: 9/9 PASS
+projectctl verify and verify_governance.py PASS, 43 events/60 historical seals before recording D011.

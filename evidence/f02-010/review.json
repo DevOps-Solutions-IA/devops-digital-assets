@@ -1,0 +1,20 @@
+{
+  "baseline": "3cce5b28685d395037d7c12abef5877c0c811c67",
+  "candidate": "178eaf0a5686ef3f2ec88c81bab91a9e74e4fe6b",
+  "confirmed_native_checks": 23,
+  "critical_findings": 0,
+  "external_certification": false,
+  "historical_artifacts": 60,
+  "journal_events": 43,
+  "limitations": [
+    "Reviewer did not run mutating tests or write.",
+    "No real wallet app, RPC, on-chain state, SIWE/ERC-1271/BIP322, native runtime adapter or portal acceptance.",
+    "Actual EIP-191/TRON TIP-191/Solana Ed25519 local verification with disposable keypairs; no transactions, funds or customer data."
+  ],
+  "manifest_hashes": "10/10",
+  "mode": "SEPARATE_AI_READ_ONLY",
+  "production": false,
+  "real_funds": false,
+  "result": "PASS_D011_GOVERNANCE_AND_OFFLINE_NATIVE_FEASIBILITY_APT_FOR_D009_PUBLICATION",
+  "reviewer": "/root/revision_u03c_completion"
+}

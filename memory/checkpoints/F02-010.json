@@ -1,0 +1,61 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "3cce5b28685d395037d7c12abef5877c0c811c67",
+  "completed_slices": [
+    "U03A",
+    "U03B",
+    "U03C"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-010",
+  "manifest": "evidence/f02-010/manifest.json",
+  "next": "D011 mandatory REAL VALIDATION FIRST: implement native-wallet registry and maintained, admitted per-network cryptographic adapters in Rust (prioritize TRON/EVM, Solana, Bitcoin; other networks via explicit capability gates), durable scoped challenge/proof/renewal and separate reviewer before portal acceptance. Offline feasibility 23 PASS is NOT integrated wallet acceptance. Continue U03D orders/history/reconciliation/document projection and U03E real integration closure. No real funds, production, main or unauthorized providers.",
+  "owner_decision": "D011/I12 REAL VALIDATION FIRST; no synthetic substitution for feasible authentic tests",
+  "partial_slices": [],
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-009-PUBLISHED",
+  "remaining": [
+    "U03C-NATIVE actual wallet adapters, chain-bound control proof, durable renewal and portal acceptance",
+    "U03D orders, history, invoice and reconciliation",
+    "U03E integrated acceptance, funding snapshot freshness, history pagination, recovery and closure",
+    "U04-U07"
+  ],
+  "review": "evidence/f02-010/review.json",
+  "status": "D011_ACTIVE_NATIVE_WALLET_FEASIBILITY_LOCAL_PASS_INTEGRATION_OPEN",
+  "technical_candidate": "178eaf0a5686ef3f2ec88c81bab91a9e74e4fe6b"
+}
