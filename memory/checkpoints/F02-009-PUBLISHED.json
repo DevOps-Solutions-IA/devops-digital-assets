@@ -1,0 +1,62 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "243636888b8037db339bb4fdb6d1c1ee3392ed11",
+  "completed_slices": [
+    "U03A",
+    "U03B",
+    "U03C"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-009-PUBLISHED",
+  "manifest": "evidence/f02-009-delta/manifest.json",
+  "next": "Continue U03D backend-first: tenant-scoped order history and keyset paging, minimal client reconciliation and authorized invoice/document projection using existing F01 canonical state and audit contracts; preserve exact money, provider uncertainty, compensation and separate role checks. U03E integrated closure follows; no U04 until U03 closure. No real funds.",
+  "partial_slices": [],
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-009",
+  "prior_manifest": "evidence/f02-009/manifest.json",
+  "prior_technical_candidate": "4b50cdda86a4570839aa2c96e70473260fda462e",
+  "publication_receipt": "evidence/f02-009-publication/receipt.json",
+  "remaining": [
+    "U03D orders, history, invoice and reconciliation",
+    "U03E integrated acceptance, funding snapshot freshness, history pagination, recovery and closure",
+    "U04-U07"
+  ],
+  "review": "evidence/f02-009/review.json",
+  "status": "U03C_LOCAL_PASS_PUBLISHED_D009",
+  "technical_candidate": "bb3b8c217a4b6b34cd3d6b842ec6c1028ee3742c"
+}

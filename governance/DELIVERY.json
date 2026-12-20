@@ -122,6 +122,7 @@
       "u03c_candidate": "e5ceddffd83143df7b50cae4ebcff758fb08e75d",
       "u03c_completion_candidate": "bb3b8c217a4b6b34cd3d6b842ec6c1028ee3742c",
       "u03c_completion_evidence": "evidence/f02-009-delta",
+      "u03c_completion_publication": "evidence/f02-009-publication/receipt.json",
       "u03c_completion_review": "evidence/f02-009/review.json",
       "u03c_evidence": "evidence/f02-008",
       "u03c_publication": "evidence/f02-008-publication/receipt.json",
