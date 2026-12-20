@@ -1,0 +1,37 @@
+{
+  "baseline": "ca867c741ad66fd3a2d8114498ad96dc15b81c40",
+  "candidate": "bb3b8c217a4b6b34cd3d6b842ec6c1028ee3742c",
+  "critical_local_findings_remaining": 0,
+  "external_certification": false,
+  "finding_resolved": "OpenAPI after/limit required and allow empty cursor; four actual malformed or missing query cases returned 400 and passed schema.",
+  "mode": "SEPARATE_AI_READ_ONLY",
+  "previous_technical_candidate": "4b50cdda86a4570839aa2c96e70473260fda462e",
+  "production": false,
+  "real_funds": false,
+  "result": "U03C_LOCAL_PASS_APT_FOR_D009_PUBLICATION",
+  "review_limitations": [
+    "Separate AI reviewer performed read-only checks exact commits; did not execute mutating tests or write.",
+    "Original approver only and no replacement of an expired persisted immutable order proof.",
+    "Synthetic Ed25519 key control, not real blockchain ownership or production approval.",
+    "U03D/E and integrated freshness/pagination/recovery acceptance open."
+  ],
+  "reviewer": "/root/revision_u03c_completion",
+  "verified": {
+    "F01_B16_B17": "PASS",
+    "F01_settlement_and_lifecycle": "PASS",
+    "browser_chromium": "10/10",
+    "build_lint_clippy_fmt": "PASS",
+    "frontend_unit": "36/36",
+    "historical_artifacts": 60,
+    "journal_events": 41,
+    "order_http": 38,
+    "order_schema": 27,
+    "original_manifest_hashes": "37/37",
+    "previous_wallet_http": 46,
+    "registration_http": 54,
+    "registration_schema": 48,
+    "release_hashes": "7/7",
+    "reviewer_separation_and_canonical_proof": "PASS",
+    "successor_manifest_hashes": "40/40"
+  }
+}
