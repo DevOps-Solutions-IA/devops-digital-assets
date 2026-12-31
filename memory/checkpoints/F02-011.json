@@ -1,0 +1,77 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "d35e4b52f14fb3bd1bc41eb53339ab24f6eb1607",
+  "completed_slices": [
+    "U03A",
+    "U03B",
+    "U03C"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-011",
+  "manifest": "evidence/f02-011/manifest.json",
+  "next": "D011: integrate Rust native verifier into scoped real PostgreSQL registry and API/BFF, using server-created nonce, expiry, authoritative atomic one-time consumption, renewal, revocation, distinct compliance review and re-attestation of affected historical proof records; native wallet app acceptance and Bitcoin/BIP-322 remain open. 14 native cryptographic protocols/identifiers, 131 independent signer checks, five live public testnet chain identities PASS only. Continue U03D/E, preserve Antigravity worktree. Disk 18 GiB free: check capacity before builds; no cleanup without authorization. No real funds, production, main or unauthorized providers.",
+  "owner_decision": "D011/I12 REAL VALIDATION FIRST; no synthetic substitution for feasible authentic tests",
+  "partial_slices": [
+    "U03C-NATIVE-CRYPTO",
+    "U03C-NATIVE-TESTNET-READONLY"
+  ],
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-010-PUBLISHED",
+  "remaining": [
+    "U03C-NATIVE durable PostgreSQL native-wallet registry, scoped one-time challenge/proof, renewal, reviewer, revocation, historical attestation audit and re-attestation",
+    "Actual wallet app acceptance, Bitcoin/BIP-322, contract wallets and supported additional families; chain-state validation",
+    "U03D orders, history, invoice and reconciliation",
+    "U03E integrated acceptance, funding snapshot freshness, history pagination, recovery and closure",
+    "U04-U07",
+    "Physical key acceptance"
+  ],
+  "results": {
+    "governance_tests": 36,
+    "historical_http": 147,
+    "native_interop": 131,
+    "native_networks": 14,
+    "osv_findings": 0,
+    "rust_registry_packages": 139,
+    "rust_unit": 80,
+    "testnet_endpoint_failed_attempts": 3,
+    "testnet_identity": 5
+  },
+  "review": "evidence/f02-011/review.json",
+  "status": "NATIVE_CRYPTO_LOCAL_PASS_TESTNET_IDENTITY_PASS_PARTIAL_REVIEWED_PORTAL_OPEN",
+  "technical_candidate": "45ae6d90c9f6fad8d0524e79ccbf6207f3d847ac"
+}

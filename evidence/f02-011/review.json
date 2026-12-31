@@ -1,0 +1,29 @@
+{
+  "baseline": "d35e4b52f14fb3bd1bc41eb53339ab24f6eb1607",
+  "blocking_findings_for_scoped_publication": 0,
+  "candidate": "45ae6d90c9f6fad8d0524e79ccbf6207f3d847ac",
+  "confirmed_legacy_http": 147,
+  "confirmed_native_interop": 131,
+  "confirmed_rust_unit": 80,
+  "confirmed_testnet_identities": 5,
+  "dependency_archives_verified": "139/139",
+  "f01_main_unchanged": true,
+  "limitations": [
+    "Verifier only, caller-supplied development context and time; exact replay not blocked by stateless helper. Server must derive identity/address/chain/time, generate canonical random nonce, bind and consume transactionally, persist renewal, enforce authorization/revocation and distinct review.",
+    "Historical attestations and admissions not retroactively revalidated; audit and non-destructive quarantine/re-attestation OPEN before native gate.",
+    "Native portal, PostgreSQL persistence, wallet apps, hardware, Bitcoin, SIWE, ERC-1271, EIP-712, multisig and chain-state or financial acceptance OPEN.",
+    "HTTP regressions inspected by hashes and source, not independently rerun. No external certification, funds or production."
+  ],
+  "manifest_verified": "36/36",
+  "mode": "SEPARATE_AI_READ_ONLY",
+  "new_mutating_tests_by_reviewer": false,
+  "osv_findings": 0,
+  "osv_packages_checked": 139,
+  "preserved_failed_rpc_attempts": 3,
+  "prior_historical_artifacts": 60,
+  "prior_journal_events": 45,
+  "raw_evidence_verified": "11/11",
+  "release_binary_hashes": "5/5",
+  "result": "PASS_PARTIAL_APT_FOR_D009_PUBLICATION_ONLY_CRYPTO_AND_TESTNET_IDENTITY",
+  "reviewer": "/root/revision_f02_011"
+}
