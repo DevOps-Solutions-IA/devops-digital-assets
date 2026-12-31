@@ -18,6 +18,18 @@
     },
     "/portal-api/admin/native-wallets/{wallet_ref}/decision": {
       "post": {"responses": {"200": {"description": "Distinct compliance decision"}}}
+    },
+    "/portal-api/admin/native-wallets/{wallet_ref}/revoke": {
+      "post": {"responses": {"200": {"description": "Append-only native revocation"}}}
+    },
+    "/portal-api/admin/native-wallets/historical-audit": {
+      "get": {"responses": {"200": {"description": "Historical proof classification"}}}
+    },
+    "/portal-api/client/native-wallets/{wallet_ref}/renew": {
+      "post": {"responses": {"200": {"description": "Renewal challenge"}}}
+    },
+    "/portal-api/client/native-wallets/{wallet_ref}/reattest": {
+      "post": {"responses": {"200": {"description": "Re-attestation challenge"}}}
     }
   }
 }

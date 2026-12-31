@@ -1,0 +1,9 @@
+{
+  "name": "frontend-typecheck",
+  "command": "npm run typecheck",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:16:04Z",
+  "end_utc": "2026-12-31T21:16:06Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-002/logs/frontend-typecheck.log",
+  "sha256": "493837b5439d4f3f0f1fadbcda02e24744143f9dd6f6f98d0a83a65a1d499517"
+}

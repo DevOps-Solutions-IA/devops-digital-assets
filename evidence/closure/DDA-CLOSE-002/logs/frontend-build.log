@@ -1,0 +1,21 @@
+COMMAND: npm run build
+CWD: /home/wundah/devops-digital-assets/apps/enterprise-web
+START_UTC: 2026-12-31T21:16:06Z
+GIT_HEAD: fe690430ef9a430dc22e81154181cf6d43dc4750
+----- STDOUT/STDERR -----
+
+> @dda/enterprise-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.1.7 building client environment for production...
+[2Ktransforming...✓ 2276 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Cq8wZLTH.css   20.73 kB │ gzip:   5.57 kB
+dist/assets/index-FrtI7xI2.js   451.74 kB │ gzip: 140.17 kB
+
+✓ built in 495ms
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T21:16:08Z

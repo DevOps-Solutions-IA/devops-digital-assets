@@ -85,7 +85,8 @@ with tempfile.TemporaryDirectory(prefix="dda-native-registry-", dir=root / "targ
     decided = call("admin/native-wallets/native-evm/decision", "j", {"decision": "APPROVE"})
     assert decided["status"] == "ADMITTED_NATIVE"
     listed = call(page, "o")
-    assert any(item["wallet_ref"] == "native-evm" and item["status"] == "ADMITTED_NATIVE" for item in listed["items"])
+    item = next(item for item in listed["items"] if item["wallet_ref"] == "native-evm")
+    assert item["status"] == "ADMITTED_NATIVE" and item["can_renew"] is True and item["can_reattest"] is True and listed["real_funds"] is False
     renew = call("client/native-wallets/native-evm/renew", "o", {})
     renew_sig = run_cast("wallet", "sign", "--keystore", str(key), "--password-file", str(pw), renew["message"])
     renewed = call("client/native-wallets/native-evm/proof", "o", {"nonce": renew["nonce"], "signature": renew_sig[2:]})

@@ -1,0 +1,9 @@
+{
+  "name": "test-portal-u03c-registration-browser",
+  "command": "bash scripts/test_portal_u03c_registration.sh --browser",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:17:41Z",
+  "end_utc": "2026-12-31T21:18:07Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-002/logs/test-portal-u03c-registration-browser.log",
+  "sha256": "9164664067cb322a013ba95583845508622f6a5882a885432bf93ab78c965cc7"
+}

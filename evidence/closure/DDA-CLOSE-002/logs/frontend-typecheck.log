@@ -1,0 +1,12 @@
+COMMAND: npm run typecheck
+CWD: /home/wundah/devops-digital-assets/apps/enterprise-web
+START_UTC: 2026-12-31T21:16:04Z
+GIT_HEAD: fe690430ef9a430dc22e81154181cf6d43dc4750
+----- STDOUT/STDERR -----
+
+> @dda/enterprise-frontend@0.1.0 typecheck
+> tsc --noEmit
+
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T21:16:06Z

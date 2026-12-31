@@ -1,0 +1,9 @@
+{
+  "name": "frontend-unit",
+  "command": "npx vitest run tests/unit.test.ts tests/portal.unit.test.ts tests/quotes.unit.test.ts tests/wallets.unit.test.ts tests/registrations.unit.test.ts tests/native-wallets.unit.test.ts",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:16:06Z",
+  "end_utc": "2026-12-31T21:16:06Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-002/logs/frontend-unit.log",
+  "sha256": "3c5c9baaa9df165753f0a81d3ab1e6039f5a45287e9e1d8c1cda9fc0de1e0edc"
+}

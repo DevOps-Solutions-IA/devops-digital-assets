@@ -1,0 +1,17 @@
+COMMAND: npx vitest run tests/unit.test.ts tests/portal.unit.test.ts tests/quotes.unit.test.ts tests/wallets.unit.test.ts tests/registrations.unit.test.ts tests/native-wallets.unit.test.ts
+CWD: /home/wundah/devops-digital-assets/apps/enterprise-web
+START_UTC: 2026-12-31T21:16:06Z
+GIT_HEAD: fe690430ef9a430dc22e81154181cf6d43dc4750
+----- STDOUT/STDERR -----
+
+ RUN  v5.0.3 /home/wundah/devops-digital-assets/apps/enterprise-web
+
+
+ Test Files  6 passed (6)
+      Tests  40 passed (40)
+   Start at  16:16:06
+   Duration  154ms (transform 77%, import 11%, tests 9%, worker 3%)
+
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T21:16:06Z

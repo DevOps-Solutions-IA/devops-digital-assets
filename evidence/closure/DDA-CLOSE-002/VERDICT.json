@@ -1,0 +1,20 @@
+{
+  "pack": "DDA-CLOSE-002",
+  "baseline_before_ui": "fe690430ef9a430dc22e81154181cf6d43dc4750",
+  "decision": "NO_GO_REAL_FUNDS",
+  "independent_review": false,
+  "phase_f02": "IN_PROGRESS",
+  "u03": "PARTIAL_LOCAL_PASS",
+  "scopes": {
+    "native_portal_ui_lab": "GO_LOCAL_CANDIDATE_UNREVIEWED",
+    "u02_u03a_u03b_u03c_registration_regression": "GO_LOCAL",
+    "wallet_app_bip322_chain_physical": "NO_GO_OPEN",
+    "u04_u07": "NOT_STARTED",
+    "f02_local_closed": "NO_GO",
+    "f03": "BLOCKED",
+    "f04": "BLOCKED",
+    "merge_main": "NO_GO",
+    "real_funds_production": "NO_GO",
+    "external_certification": "NO_GO"
+  }
+}

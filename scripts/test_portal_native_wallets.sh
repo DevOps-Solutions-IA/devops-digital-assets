@@ -76,4 +76,13 @@ echo
 python3 scripts/test_portal_wallets_http.py
 echo "PASS historical U03C wallet HTTP retained before native registry checks"
 python3 scripts/test_portal_native_wallets_http.py
-echo "PASS D011 native wallet registry laboratory HTTP; UI, wallet app, BIP-322 and chain state remain OPEN"
+echo "PASS D011 native wallet registry laboratory HTTP"
+if [ "${1:-}" = "--browser" ]; then
+ cd apps/enterprise-web
+ npx --no-install playwright test tests/portal-native-wallets.spec.ts --trace off
+ npx --no-install playwright test tests/portal.spec.ts --grep-invert 'actual database outage' --trace off
+ cd ../..
+ echo "PASS D011 native wallet registry laboratory browser; wallet app, BIP-322 and chain state remain OPEN"
+else
+ echo "PASS D011 native wallet registry laboratory HTTP; UI browser not requested; wallet app, BIP-322 and chain state remain OPEN"
+fi

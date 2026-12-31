@@ -1,0 +1,9 @@
+{
+  "name": "security-inventory-venv",
+  "command": "target/admission-f01-014/validator-venv/bin/python3 scripts/security_inventory.py --output evidence/closure/DDA-CLOSE-002/sbom.cdx.json",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:18:08Z",
+  "end_utc": "2026-12-31T21:18:09Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-002/logs/security-inventory-venv.log",
+  "sha256": "0689cf1419f15fa2a6498945e1323525b0ef6bc05eb140f1dfd32d7c642b2e77"
+}

@@ -225,7 +225,10 @@ BEGIN
  WITH ids AS MATERIALIZED (
   SELECT w.wallet_ref,w.chain_id,w.address,w.case_ref,portal.native_status(t,w.wallet_ref) AS status,
   (NOT p_review AND c->>'role'='CLIENT_OPERATOR' AND c->>'mfa'='true' AND c->>'subject'=w.requested_by AND portal.native_status(t,w.wallet_ref)='PENDING_PROOF') AS can_prove,
-  (p_review AND c->>'subject'<>w.requested_by AND portal.native_status(t,w.wallet_ref)='PENDING_REVIEW') AS can_review
+  (NOT p_review AND c->>'role'='CLIENT_OPERATOR' AND c->>'mfa'='true' AND c->>'subject'=w.requested_by AND portal.native_status(t,w.wallet_ref) IN ('PENDING_REVIEW','ADMITTED_NATIVE')) AS can_renew,
+  (NOT p_review AND c->>'role'='CLIENT_OPERATOR' AND c->>'mfa'='true' AND c->>'subject'=w.requested_by AND portal.native_status(t,w.wallet_ref) IN ('PENDING_REVIEW','ADMITTED_NATIVE')) AS can_reattest,
+  (p_review AND c->>'subject'<>w.requested_by AND portal.native_status(t,w.wallet_ref)='PENDING_REVIEW') AS can_review,
+  (p_review AND c->>'subject'<>w.requested_by AND portal.native_status(t,w.wallet_ref) NOT IN ('REVOKED','REJECTED')) AS can_revoke
   FROM portal.native_wallet w
   WHERE w.tenant_id=t AND w.wallet_ref COLLATE "C">p_after COLLATE "C" ORDER BY w.wallet_ref COLLATE "C" LIMIT p_limit+1
  ), page AS (SELECT * FROM ids ORDER BY wallet_ref COLLATE "C" LIMIT p_limit)

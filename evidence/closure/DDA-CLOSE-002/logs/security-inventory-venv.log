@@ -1,0 +1,12 @@
+COMMAND: target/admission-f01-014/validator-venv/bin/python3 scripts/security_inventory.py --output evidence/closure/DDA-CLOSE-002/sbom.cdx.json
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T21:18:08Z
+GIT_HEAD: fe690430ef9a430dc22e81154181cf6d43dc4750
+----- STDOUT/STDERR -----
+Rust lock archives and extracted files verified: 139 9818
+OIDC lock archives and extracted files verified: 40 484
+Python tool wheels, original wheel RECORD and installed RECORD verified: 29 1230 1273
+PASS SBOM components: 208
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T21:18:09Z
