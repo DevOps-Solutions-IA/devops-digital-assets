@@ -11,3 +11,11 @@ serde_json = "=1.0.157"
 jsonwebtoken = {version="=10.3.0",default-features=false,features=["aws_lc_rs"]}
 aws-lc-rs = "=1.20.0"
 base64 = "=0.22.1"
+
+secp256k1 = {version="=0.31.1", default-features=false, features=["recovery","std"]}
+sha3 = "=0.10.9"
+bs58 = {version="=0.5.1",features=["check"]}
+
+ed25519-dalek = {version="=3.0.0", default-features=false, features=[]}
+
+curve25519-dalek = {version="=5.1.0", default-features=false}

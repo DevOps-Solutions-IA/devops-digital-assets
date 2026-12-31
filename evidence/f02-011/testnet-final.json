@@ -1,0 +1,23 @@
+{
+  "production": false,
+  "real_funds": false,
+  "results": [
+    {
+      "endpoint": "https://ethereum-sepolia-rpc.publicnode.com",
+      "expected": "0xaa36a7",
+      "http_status": 200,
+      "method": "eth_chainId",
+      "network": "Sepolia public RPC",
+      "observed_utc": "2026-12-31T19:38:21.355422+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "0xaa36a7"
+      },
+      "status": "PASS_CHAIN_ID"
+    }
+  ],
+  "scope": "PUBLIC_TESTNET_READ_ONLY_NETWORK_IDENTITY",
+  "transaction_broadcast": false,
+  "wallet_account_data": false
+}

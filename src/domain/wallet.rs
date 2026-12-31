@@ -1,6 +1,6 @@
 //! B06 laboratory authorization. Ed25519 keys represent synthetic wallets, not chain addresses.
+use super::key_control::{valid_ed25519_key, verify_ed25519};
 use super::money::{Amount, Asset};
-use aws_lc_rs::signature::{ED25519, UnparsedPublicKey};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -99,7 +99,10 @@ impl Registry {
         asset: Asset,
         key: [u8; 32],
     ) -> Result<(), WalletError> {
-        if !id(tenant) || !id(wallet) || matches!(asset, Asset::Usd | Asset::Cop) || key == [0; 32]
+        if !id(tenant)
+            || !id(wallet)
+            || matches!(asset, Asset::Usd | Asset::Cop)
+            || !valid_ed25519_key(&key)
         {
             return Err(WalletError::Invalid);
         }
@@ -164,9 +167,9 @@ impl Registry {
         if self.used.contains(&key) {
             return Err(WalletError::Replay);
         }
-        UnparsedPublicKey::new(&ED25519, wallet.key)
-            .verify(&bytes, signature)
-            .map_err(|_| WalletError::Signature)?;
+        if !verify_ed25519(&wallet.key, &bytes, signature) {
+            return Err(WalletError::Signature);
+        }
         self.used.insert(key);
         Ok(Authorization { intent })
     }

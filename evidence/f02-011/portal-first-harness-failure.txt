@@ -1,0 +1,4 @@
+First added regression reached HTTP rejection, but SQL assertion referenced a nonexistent column; corrected by joining challenge nonce. Original raw remains local.
+ERROR:  column "wallet_ref" does not exist
+LINE 1: ...ECT count(*) FROM portal.wallet_attestation WHERE wallet_ref...
+server stopped

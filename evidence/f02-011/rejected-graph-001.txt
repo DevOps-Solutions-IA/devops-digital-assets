@@ -1,0 +1,4 @@
+packages 129 new 27 removed 0 findings 1
+[{"name": "crypto-bigint", "version": "0.5.5", "vulns": [{"id": "RUSTSEC-2026-0387", "modified": "2026-12-04T13:45:02.302441Z"}]}]
+NEW LICENSES ['Apache-2.0 OR MIT', 'BSD-3-Clause', 'MIT', 'MIT OR Apache-2.0', 'MIT/Apache-2.0']
+NEW CRATES [('base16ct', '0.2.0'), ('base64ct', '1.8.3'), ('block-buffer', '0.10.4'), ('bs58', '0.5.1'), ('const-oid', '0.9.6'), ('cpufeatures', '0.2.17'), ('crypto-bigint', '0.5.5'), ('crypto-common', '0.1.6'), ('der', '0.7.10'), ('digest', '0.10.7'), ('ecdsa', '0.16.9'), ('elliptic-curve', '0.13.8'), ('ff', '0.13.1'), ('generic-array', '0.14.9'), ('group', '0.13.0'), ('hmac', '0.12.1'), ('k256', '0.13.4'), ('keccak', '0.1.6'), ('once_cell', '1.21.4'), ('pkcs8', '0.10.2'), ('rfc6979', '0.4.0'), ('sec1', '0.7.3'), ('sha2', '0.10.9'), ('sha3', '0.10.8'), ('spki', '0.7.3'), ('subtle', '2.6.1'), ('version_check', '0.9.5')]

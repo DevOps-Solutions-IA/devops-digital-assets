@@ -45,6 +45,10 @@ call(client,None,v,expected=401)
 for h in ('a','n','s','t','j','f'):call(client,h,v,expected=403)
 call(client,'o',{**v,'private_key':'not-a-key'},expected=400)
 call(client,'o',{**v,'public_key':'00'*32},expected=400)
+# Real crafted low-order and noncanonical public points are denied at admission.
+call(client,'o',{**v,'public_key':'01'+'00'*31},expected=400)
+call(client,'o',{**v,'public_key':'ee'+'ff'*30+'7f'},expected=400)
+
 call(client,'o',{**v,'asset':'USD'},expected=400)
 call(client,'o',{**v,'case_ref':'case-adverse'},expected=403)
 call(client,'o',v,expected=403,extra={'Sec-Fetch-Site':'cross-site'})
@@ -54,6 +58,19 @@ assert first==second=={'wallet_ref':'registration-one','status':'PENDING_PROOF',
 assert sql("SELECT count(*) FROM portal.wallet_registration WHERE wallet_ref='registration-one'")=='1'
 call(client,'o',{**v,'asset':'USDT_ETHEREUM'},expected=409)
 assert sql("SELECT count(*) FROM settlement.wallet WHERE wallet_ref='registration-one'")=='0'
+# Reproduce an already-persisted pending weak-key registration in the isolated
+# fixture to verify that the upgraded proof route itself fails closed.
+sql("INSERT INTO portal.wallet_registration(tenant_id,wallet_ref,asset,public_key,case_ref,requested_by,assessment_id) SELECT tenant_id,'registration-weak-legacy',asset,decode('01'||repeat('00',31),'hex'),case_ref,requested_by,assessment_id FROM portal.wallet_registration WHERE wallet_ref='registration-one'")
+weak=client+'/registration-weak-legacy/'
+wc=call(weak+'challenge','o',{})
+forged=base64.urlsafe_b64encode(bytes.fromhex('01'+'00'*63)).decode().rstrip('=')
+call(weak+'proof','o',{'nonce':wc['nonce'],'signature':forged},expected=422)
+assert sql("SELECT count(*) FROM portal.wallet_registration_proof WHERE wallet_ref='registration-weak-legacy'")=='0'
+call(admin+'/registration-weak-legacy/decision','j',{'decision':'APPROVE'},expected=403)
+call(admin+'/registration-weak-legacy/decision','j',{'decision':'REJECT'})
+assert sql("SELECT count(*) FROM settlement.wallet WHERE wallet_ref='registration-weak-legacy'")=='0'
+print('PASS weak and noncanonical keys rejected by admission and historical weak key proof rejected over HTTP',flush=True)
+
 decision=admin+'/registration-one/decision'
 for h in ('a','o','f','k','m'):call(decision,h,{'decision':'APPROVE'},expected=403)
 call(decision,'j',{'decision':'APPROVE'},expected=403)

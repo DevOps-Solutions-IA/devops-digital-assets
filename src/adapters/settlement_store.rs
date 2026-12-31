@@ -1,12 +1,10 @@
 //! Trusted local-only attestation adapters. No blockchain or bank network access.
+use crate::domain::key_control::verify_ed25519;
 use crate::domain::{
     fiat::{BankState, Observation, wire},
     wallet::Intent,
 };
-use aws_lc_rs::{
-    hmac,
-    signature::{ED25519, UnparsedPublicKey},
-};
+use aws_lc_rs::hmac;
 use postgres::{Client, Config, NoTls};
 use std::{path::Path, time::Duration};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -73,9 +71,9 @@ impl WalletStore {
             return Err(Error::Invalid);
         }
         let key: Vec<u8> = row.try_get(6).map_err(|_| Error::Database)?;
-        UnparsedPublicKey::new(&ED25519, key)
-            .verify(&proof_message(intent, hash)?, signature)
-            .map_err(|_| Error::Signature)?;
+        if !verify_ed25519(&key, &proof_message(intent, hash)?, signature) {
+            return Err(Error::Signature);
+        }
         let exp = i64::try_from(intent.expires_at).map_err(|_| Error::Invalid)?;
         self.client
             .query_one(

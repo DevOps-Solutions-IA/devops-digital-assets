@@ -843,10 +843,8 @@ fn order_id(raw: Option<&str>) -> Result<i64> {
     Ok(order)
 }
 fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
-    use aws_lc_rs::{
-        rand::{SecureRandom, SystemRandom},
-        signature::{ED25519, UnparsedPublicKey},
-    };
+    use crate::domain::key_control::{valid_ed25519_key, verify_ed25519};
+    use aws_lc_rs::rand::{SecureRandom, SystemRandom};
     if r.handle.len() != 43 || !id(&r.handle) {
         return Err(AUTH);
     }
@@ -917,9 +915,9 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
             let ctx: WalletProofContext =
                 serde_json::from_value(context).map_err(|_| UNAVAILABLE)?;
             let key = decode_wallet_hex(&ctx.public_key)?;
-            UnparsedPublicKey::new(&ED25519, key)
-                .verify(ctx.message.as_bytes(), &signature)
-                .map_err(|_| POLICY)?;
+            if !verify_ed25519(&key, ctx.message.as_bytes(), &signature) {
+                return Err(POLICY);
+            }
             let value = tx
                 .query_one(
                     "SELECT portal.wallet_attest($1,$2,$3,$4)",
@@ -962,7 +960,7 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
                 return Err(INVALID);
             }
             let key = decode_wallet_hex(&p.public_key).map_err(|_| INVALID)?;
-            if key.iter().all(|b| *b == 0) {
+            if !valid_ed25519_key(&key) {
                 return Err(INVALID);
             }
             c.query_one(
@@ -1009,9 +1007,9 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
                 .map_err(db)?;
             let ctx: WalletProofContext = serde_json::from_value(ctx).map_err(|_| UNAVAILABLE)?;
             let key = decode_wallet_hex(&ctx.public_key)?;
-            UnparsedPublicKey::new(&ED25519, key)
-                .verify(ctx.message.as_bytes(), &signature)
-                .map_err(|_| POLICY)?;
+            if !verify_ed25519(&key, ctx.message.as_bytes(), &signature) {
+                return Err(POLICY);
+            }
             let value = tx
                 .query_one(
                     "SELECT portal.registration_attest($1,$2,$3,$4)",
@@ -1080,9 +1078,9 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
                 return Err(UNAVAILABLE);
             }
             let key = decode_wallet_hex(&ctx.public_key)?;
-            UnparsedPublicKey::new(&ED25519, key)
-                .verify(&ctx.message()?, &signature)
-                .map_err(|_| POLICY)?;
+            if !verify_ed25519(&key, &ctx.message()?, &signature) {
+                return Err(POLICY);
+            }
             let value = tx
                 .query_one(
                     "SELECT portal.order_wallet_attest($1,$2,$3,$4)",

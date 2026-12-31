@@ -1,0 +1,35 @@
+   Compiling version_check v0.9.5
+   Compiling secp256k1-sys v0.11.0
+   Compiling cpufeatures v0.2.17
+   Compiling keccak v0.1.6
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling bs58 v0.5.1
+   Compiling secp256k1 v0.31.1
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.84s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-92deadab8304d6a3)
+
+running 5 tests
+
+thread 'adapters::native_wallet::tests::small_order_solana_key_signature_denied' (1047280) panicked at src/adapters/native_wallet.rs:487:9:
+assertion failed: verify_control(&c, &sig, 850).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test adapters::native_wallet::tests::small_order_solana_key_signature_denied ... FAILED
+test adapters::native_wallet::tests::reject_bad_address_and_signature ... ok
+test adapters::native_wallet::tests::solana_real_ed25519_and_wrong_cluster ... ok
+test adapters::native_wallet::tests::bind_chain_and_tenant_and_nonce_and_expiry ... ok
+test adapters::native_wallet::tests::all_explicit_evm_and_tron_capabilities ... ok
+
+failures:
+
+failures:
+    adapters::native_wallet::tests::small_order_solana_key_signature_denied
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--lib`

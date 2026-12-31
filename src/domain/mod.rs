@@ -4,6 +4,7 @@ pub mod compliance;
 pub mod fiat;
 pub mod financial_policy;
 pub mod identity;
+pub mod key_control;
 pub mod money;
 pub mod quote;
 pub mod routing;

@@ -1,0 +1,27 @@
+{
+  "production": false,
+  "real_funds": false,
+  "results": [
+    {
+      "endpoint": "https://rpc.sepolia.org",
+      "expected": "0xaa36a7",
+      "http_status": 404,
+      "method": "eth_chainId",
+      "network": "Sepolia fallback",
+      "observed_utc": "2026-12-31T19:37:53.946285+00:00",
+      "status": "OPEN_HTTP_ERROR"
+    },
+    {
+      "endpoint": "https://rpc2.sepolia.org",
+      "error_type": "TimeoutError",
+      "expected": "0xaa36a7",
+      "method": "eth_chainId",
+      "network": "Sepolia fallback 2",
+      "observed_utc": "2026-12-31T19:37:53.946811+00:00",
+      "status": "OPEN_CONNECTION_ERROR"
+    }
+  ],
+  "scope": "PUBLIC_TESTNET_READ_ONLY_NETWORK_IDENTITY",
+  "transaction_broadcast": false,
+  "wallet_account_data": false
+}

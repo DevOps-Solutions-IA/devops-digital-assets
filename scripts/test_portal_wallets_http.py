@@ -68,6 +68,17 @@ call(path+'proof','o',proof,expected=409)
 call(path+'challenge','o',{},expected=409)
 assert sql('SELECT count(*) FROM portal.wallet_attestation')=='1'
 assert any(x['status']=='LAB_KEY_VERIFIED' and x['wallet_ref']=='u03c-verified' for x in call(page,'a')['items'])
+# Historical allowlist rows can contain weak points because the previous SQL
+# only excluded an all-zero key. Exercise the real verifier without editing history.
+identity='01'+'00'*31
+sql("INSERT INTO settlement.wallet VALUES ('a','u03c-weak-legacy','USDT_TRON',decode('%s','hex'))"%identity)
+weak='wallets/u03c-weak-legacy/'
+wc=call(weak+'challenge','o',{})
+forged=base64.urlsafe_b64encode(bytes.fromhex('01'+'00'*63)).decode().rstrip('=')
+call(weak+'proof','o',{'nonce':wc['nonce'],'signature':forged},expected=422)
+assert sql("SELECT count(*) FROM portal.wallet_attestation a JOIN portal.wallet_challenge c USING(nonce) WHERE c.wallet_ref='u03c-weak-legacy'")=='0'
+call(weak+'revoke','a',{})
+print('PASS historical weak public key cannot authorize a proof over HTTP; no attestation persisted',flush=True)
 print('PASS wallet key challenge persisted, server nonce, network binding, concurrent issuance, wrong key/session/tenant and replay',flush=True)
 expiry='wallets/u03c-expired/'
 # Create an already-expired challenge in the isolated fixture; immutable history remains intact.

@@ -1,0 +1,74 @@
+{
+  "production": false,
+  "real_funds": false,
+  "results": [
+    {
+      "endpoint": "https://rpc.sepolia.dev",
+      "error_type": "URLError",
+      "expected": "0xaa36a7",
+      "method": "eth_chainId",
+      "network": "Sepolia",
+      "observed_utc": "2026-12-31T19:37:36.153890+00:00",
+      "status": "OPEN_CONNECTION_ERROR"
+    },
+    {
+      "endpoint": "https://api.shasta.trongrid.io/jsonrpc",
+      "expected": "0x94a9059e",
+      "http_status": 200,
+      "method": "eth_chainId",
+      "network": "TRON Shasta",
+      "observed_utc": "2026-12-31T19:37:36.154677+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "0x94a9059e"
+      },
+      "status": "PASS_CHAIN_ID"
+    },
+    {
+      "endpoint": "https://nile.trongrid.io/jsonrpc",
+      "expected": "0xcd8690dc",
+      "http_status": 200,
+      "method": "eth_chainId",
+      "network": "TRON Nile",
+      "observed_utc": "2026-12-31T19:37:36.155719+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "0xcd8690dc"
+      },
+      "status": "PASS_CHAIN_ID"
+    },
+    {
+      "endpoint": "https://api.devnet.solana.com",
+      "expected": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "http_status": 200,
+      "method": "getGenesisHash",
+      "network": "Solana Devnet",
+      "observed_utc": "2026-12-31T19:37:36.156209+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+      },
+      "status": "PASS_CHAIN_ID"
+    },
+    {
+      "endpoint": "https://api.testnet.solana.com",
+      "expected": "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z",
+      "http_status": 200,
+      "method": "getGenesisHash",
+      "network": "Solana Testnet",
+      "observed_utc": "2026-12-31T19:37:36.159376+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY"
+      },
+      "status": "PASS_CHAIN_ID"
+    }
+  ],
+  "scope": "PUBLIC_TESTNET_READ_ONLY_NETWORK_IDENTITY",
+  "transaction_broadcast": false,
+  "wallet_account_data": false
+}
