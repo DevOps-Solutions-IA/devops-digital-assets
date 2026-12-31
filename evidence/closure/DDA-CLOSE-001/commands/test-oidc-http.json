@@ -1,0 +1,9 @@
+{
+  "name": "test-oidc-http",
+  "command": "bash scripts/test_oidc_http.sh",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:04:18Z",
+  "end_utc": "2026-12-31T21:04:21Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-oidc-http.log",
+  "sha256": "5ad86de3e60943ee892b17508d05f9876a41cd5b1d3bc4657e23ab2fc511ca92"
+}

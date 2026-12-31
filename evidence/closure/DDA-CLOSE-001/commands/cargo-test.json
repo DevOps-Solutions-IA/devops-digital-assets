@@ -1,0 +1,9 @@
+{
+  "name": "cargo-test",
+  "command": "cargo test --locked --offline",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:01:47Z",
+  "end_utc": "2026-12-31T21:01:48Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/cargo-test.log",
+  "sha256": "78edcdd7b5bae0f925fa8400d62eee29c434886f5fc54775cf3375145e076a45"
+}

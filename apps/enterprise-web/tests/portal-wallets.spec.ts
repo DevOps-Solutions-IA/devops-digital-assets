@@ -53,6 +53,7 @@ test('actual OIDC and external lab signer verify ownership, distinct approver re
  await expect(wallet.getByText('Clave de laboratorio verificada',{exact:true})).toBeVisible()
  await expect(wallet.getByRole('button',{name:'Revocar',exact:true})).toHaveCount(0)
  await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click()
+ await expect(page).toHaveURL(root+'/es/login')
  await login(page,'a',true,'en',true)
  await page.getByRole('link',{name:'Client portal'}).click()
  await wallet.getByRole('button',{name:'Revoke',exact:true}).click()

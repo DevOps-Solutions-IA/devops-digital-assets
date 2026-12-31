@@ -33,6 +33,18 @@ async function login(page:Page,tenant:string,elevated=false,locale:'es'|'en'='es
  }
  await expect(page).toHaveURL(root+'/'+locale+'/workspace')
 }
+async function quoteOptions(page:Page){
+ // institutional.authorize admits 30 requests per tenant+subject per UTC minute.
+ let body:unknown
+ await expect.poll(async()=>{
+  const r=await page.request.get('/portal-api/client/quote-options')
+  if(r.status()===429)return 429
+  expect(r.status()).toBe(200)
+  body=await r.json()
+  return 200
+ },{timeout:70000}).toBe(200)
+ return body as {wallets:{wallet_ref:string}[]}
+}
 
 
 test('actual OIDC separate operator and reviewer admit externally signed laboratory wallet',async({page})=>{
@@ -52,8 +64,9 @@ test('actual OIDC separate operator and reviewer admit externally signed laborat
  await row.getByLabel('Registration signature (unpadded base64url)').fill(sign(null,Buffer.from(msg),k.privateKey).toString('base64url'))
  await row.getByRole('button',{name:'Verify registration proof'}).click()
  await expect(row.getByText('Pending review',{exact:true})).toBeVisible()
- expect((await (await page.request.get('/portal-api/client/quote-options')).json()).wallets.some((w:{wallet_ref:string})=>w.wallet_ref==='browser-registration')).toBe(false)
+ expect((await quoteOptions(page)).wallets.some(w=>w.wallet_ref==='browser-registration')).toBe(false)
  await page.getByRole('button',{name:'Sign out',exact:true}).click()
+ await expect(page).toHaveURL(root+'/en/login')
  await login(page,'a',true,'en',true)
  await page.getByRole('link',{name:'Operations center'}).click()
  const review=page.getByRole('region',{name:'Wallet review',exact:true})
@@ -65,8 +78,9 @@ test('actual OIDC separate operator and reviewer admit externally signed laborat
  await page.setViewportSize({width:360,height:900})
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
  await page.getByRole('button',{name:'Sign out',exact:true}).click()
+ await expect(page).toHaveURL(root+'/en/login')
  await login(page,'a',true,'en')
  await page.getByRole('link',{name:'Client portal'}).click()
  await expect(page.getByRole('region',{name:'Wallets',exact:true}).getByRole('article',{name:'browser-registration',exact:true}).getByText('Laboratory key verified')).toBeVisible()
- expect((await (await page.request.get('/portal-api/client/quote-options')).json()).wallets.some((w:{wallet_ref:string})=>w.wallet_ref==='browser-registration')).toBe(true)
+ expect((await quoteOptions(page)).wallets.some(w=>w.wallet_ref==='browser-registration')).toBe(true)
 })

@@ -5,7 +5,7 @@ from jsonschema import Draft202012Validator
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat
 root=Path.cwd()
-assert root==Path('/home/wundah/devops-digital-assets')
+assert (root/'scripts/projectctl.py').is_file() and (root/'governance/PROJECT.json').is_file()
 assert Path(os.environ['PGHOST']).resolve().is_relative_to(root/'target')
 url='http://127.0.0.1:55502'
 opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))

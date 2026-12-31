@@ -1,0 +1,23 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DDA laboratory native wallet registry",
+    "version": "1.0.0",
+    "description": "LAB_ONLY native chain-account control. Not custody, chain-state, settlement or funds."
+  },
+  "paths": {
+    "/portal-api/client/native-wallets": {
+      "get": {"responses": {"200": {"description": "Scoped native wallet page"}, "401": {"description": "Unauthenticated"}, "403": {"description": "Forbidden"}}},
+      "post": {"responses": {"200": {"description": "Submitted"}, "400": {"description": "Invalid"}, "401": {"description": "Unauthenticated"}, "403": {"description": "Forbidden"}, "409": {"description": "Conflict"}}}
+    },
+    "/portal-api/client/native-wallets/{wallet_ref}/challenge": {
+      "post": {"responses": {"200": {"description": "Server nonce and reconstructed message"}}}
+    },
+    "/portal-api/client/native-wallets/{wallet_ref}/proof": {
+      "post": {"responses": {"200": {"description": "Verified native proof"}, "409": {"description": "Replay"}, "422": {"description": "Policy"}}}
+    },
+    "/portal-api/admin/native-wallets/{wallet_ref}/decision": {
+      "post": {"responses": {"200": {"description": "Distinct compliance decision"}}}
+    }
+  }
+}

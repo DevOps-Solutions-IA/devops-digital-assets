@@ -3,7 +3,7 @@ import concurrent.futures,json,urllib.request,urllib.error,subprocess,os
 from pathlib import Path
 from jsonschema import Draft202012Validator
 root=Path.cwd()
-assert root==Path("/home/wundah/devops-digital-assets")
+assert (root/"scripts/projectctl.py").is_file() and (root/"governance/PROJECT.json").is_file()
 assert Path(os.environ["PGHOST"]).resolve().is_relative_to(root/"target")
 URL="http://127.0.0.1:55502"
 SPEC=json.loads((root/"contracts/frontend-portal-quotes-v1.json").read_text())

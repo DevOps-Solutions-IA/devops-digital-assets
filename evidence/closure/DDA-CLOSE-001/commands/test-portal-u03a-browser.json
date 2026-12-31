@@ -1,0 +1,9 @@
+{
+  "name": "test-portal-u03a-browser",
+  "command": "bash scripts/test_portal_u03a.sh --browser",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:02:12Z",
+  "end_utc": "2026-12-31T21:02:30Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-portal-u03a-browser.log",
+  "sha256": "73724c92b9abb58341a8212dc9aaed4a3caa56ec4ac91896e5477a8dbc9e86bd"
+}

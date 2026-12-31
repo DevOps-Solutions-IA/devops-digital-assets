@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # F02 U01: exact real backend read-only readiness and outage, no funds or financial calls.
-cd "$(dirname "$0")/.."
-test "$PWD" = /home/wundah/devops-digital-assets
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+test -e "$ROOT/.git"
+test -f "$ROOT/scripts/projectctl.py"
+test -f "$ROOT/governance/PROJECT.json"
 PG=/usr/lib/postgresql/18/bin
 TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
 test -x "$TOOLS/python3"

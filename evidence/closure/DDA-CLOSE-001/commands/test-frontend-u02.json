@@ -1,0 +1,9 @@
+{
+  "name": "test-frontend-u02",
+  "command": "bash scripts/test_frontend_u02.sh",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:01:52Z",
+  "end_utc": "2026-12-31T21:02:08Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-frontend-u02.log",
+  "sha256": "55b90f3a144d40590f90a90d538f02577684803819021a10a5e442913358eba7"
+}

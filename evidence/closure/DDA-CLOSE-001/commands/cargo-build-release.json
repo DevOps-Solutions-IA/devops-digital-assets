@@ -1,0 +1,9 @@
+{
+  "name": "cargo-build-release",
+  "command": "cargo build --release --locked --offline --bins --examples",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:01:27Z",
+  "end_utc": "2026-12-31T21:01:28Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/cargo-build-release.log",
+  "sha256": "bc7851555f36536d91b5289e0e89916f9dbb941a4183d619d9a6a607e0d9adf0"
+}

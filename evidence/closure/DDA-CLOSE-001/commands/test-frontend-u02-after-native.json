@@ -1,0 +1,9 @@
+{
+  "name": "test-frontend-u02-after-native",
+  "command": "bash scripts/test_frontend_u02.sh",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:10:31Z",
+  "end_utc": "2026-12-31T21:10:50Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-frontend-u02-after-native.log",
+  "sha256": "73d85b49af798ab41a521f74adc6d5ea3858fb3f9d0fec6884edc3b764ba63ec"
+}

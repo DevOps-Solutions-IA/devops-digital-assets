@@ -233,13 +233,26 @@ struct App {
     port: u16,
     secrets: Secrets,
 }
+fn lab_target() -> Result<PathBuf> {
+    // Bind laboratory sockets to this checkout's target/, independent of host path.
+    let exe = env::current_exe()
+        .and_then(|path| path.canonicalize())
+        .map_err(|_| UNAVAILABLE)?;
+    let target = exe
+        .parent()
+        .and_then(Path::parent)
+        .ok_or(UNAVAILABLE)?
+        .to_path_buf();
+    if target.file_name().and_then(|n| n.to_str()) != Some("target") {
+        return Err(UNAVAILABLE);
+    }
+    Ok(target)
+}
 fn lab_endpoint() -> Result<(PathBuf, u16)> {
     let socket = PathBuf::from(env::var("DDA_API_SOCKET").map_err(|_| UNAVAILABLE)?);
-    let root = Path::new("/home/wundah/devops-digital-assets/target")
-        .canonicalize()
-        .map_err(|_| UNAVAILABLE)?;
+    let root = lab_target()?;
     let socket = socket.canonicalize().map_err(|_| UNAVAILABLE)?;
-    if !socket.starts_with(root) || socket.file_name().and_then(|n| n.to_str()) != Some("socket") {
+    if !socket.starts_with(&root) || socket.file_name().and_then(|n| n.to_str()) != Some("socket") {
         return Err(UNAVAILABLE);
     }
     let port = env::var("DDA_API_PGPORT")
@@ -263,7 +276,9 @@ fn connect_lab(socket: &Path, port: u16, login: &str) -> Result<Client> {
         .connect_timeout(Duration::from_secs(3))
         .options("-c statement_timeout=5000 -c lock_timeout=3000");
     let start = Instant::now();
-    let result = c.connect(NoTls).map_err(db);
+    // Connection failure is infrastructure unavailability, including SQLSTATE 28000
+    // from a missing lab role or peer-map rejection. Query-time 28000 stays AUTH via db().
+    let result = c.connect(NoTls).map_err(|_| UNAVAILABLE);
     trace_connection(start, result.is_ok());
     result
 }
@@ -802,6 +817,54 @@ struct RegistrationDecision {
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct NativeSubmitInput {
+    wallet_ref: String,
+    chain_id: String,
+    address: String,
+    case_ref: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NativeProofInput {
+    nonce: String,
+    signature: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NativeChallengeContext {
+    tenant: String,
+    wallet_ref: String,
+    case_ref: String,
+    chain_id: String,
+    address: String,
+    nonce: String,
+    expires_at: u64,
+    purpose: String,
+}
+fn decode_native_signature(hex: &str) -> Result<Vec<u8>> {
+    if !(hex.len() == 128 || hex.len() == 130) || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Err(INVALID);
+    }
+    (0..hex.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).map_err(|_| INVALID))
+        .collect()
+}
+fn native_challenge(
+    ctx: &NativeChallengeContext,
+) -> crate::adapters::native_wallet::NativeChallenge {
+    crate::adapters::native_wallet::NativeChallenge {
+        tenant: ctx.tenant.clone(),
+        wallet_ref: ctx.wallet_ref.clone(),
+        case_ref: ctx.case_ref.clone(),
+        chain_id: ctx.chain_id.clone(),
+        address: ctx.address.clone(),
+        nonce: ctx.nonce.clone(),
+        expires_at: ctx.expires_at,
+    }
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct OrderProofContext {
     tenant: String,
     quote: String,
@@ -856,7 +919,12 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
     let (socket, port) = lab_endpoint()?;
     let login = if matches!(
         r.operation.as_str(),
-        "registrationReviewPage" | "registrationDecide"
+        "registrationReviewPage"
+            | "registrationDecide"
+            | "nativeReviewPage"
+            | "nativeDecide"
+            | "nativeRevoke"
+            | "nativeHistoricalAudit"
     ) {
         "lab_portal_wallet_registration_reviewer"
     } else {
@@ -1099,6 +1167,120 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
                 .try_get(0)
                 .map_err(db)?
         }
+        "nativePage" | "nativeReviewPage" if r.resource.is_none() => {
+            let p: WalletPageInput = body(r.body)?;
+            if (!p.after.is_empty() && !id(&p.after)) || !(1..=20).contains(&p.limit) {
+                return Err(INVALID);
+            }
+            let review = r.operation == "nativeReviewPage";
+            c.query_one(
+                "SELECT portal.native_page($1,$2,$3,$4)",
+                &[h, &p.after, &p.limit, &review],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "nativeSubmit" if r.resource.is_none() => {
+            use crate::adapters::native_wallet::canonical_address;
+            let p: NativeSubmitInput = body(r.body)?;
+            if !id(&p.wallet_ref) || !id(&p.case_ref) {
+                return Err(INVALID);
+            }
+            let address = canonical_address(&p.chain_id, &p.address).map_err(|_| INVALID)?;
+            c.query_one(
+                "SELECT portal.native_submit($1,$2,$3,$4,$5)",
+                &[h, &p.wallet_ref, &p.chain_id, &address, &p.case_ref],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "nativeChallenge" | "nativeRenew" | "nativeReattest" if empty => {
+            let w = resource.ok_or(INVALID)?;
+            let purpose = match r.operation.as_str() {
+                "nativeRenew" => "RENEWAL",
+                "nativeReattest" => "REATTEST",
+                _ => "PROOF",
+            };
+            let mut nonce = [0u8; 32];
+            SystemRandom::new()
+                .fill(&mut nonce)
+                .map_err(|_| UNAVAILABLE)?;
+            let n = URL_SAFE_NO_PAD.encode(nonce);
+            let ctx: NativeChallengeContext = serde_json::from_value(
+                c.query_one(
+                    "SELECT portal.native_issue($1,$2,$3,$4)",
+                    &[h, &w, &n, &purpose],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?,
+            )
+            .map_err(|_| UNAVAILABLE)?;
+            let message = native_challenge(&ctx).message().map_err(|_| UNAVAILABLE)?;
+            json!({"nonce":ctx.nonce,"expires_at":ctx.expires_at,"message":message,"purpose":ctx.purpose,"mode":"LAB_ONLY","real_funds":false})
+        }
+        "nativeProof" => {
+            use crate::adapters::native_wallet::verify_control;
+            let w = resource.ok_or(INVALID)?;
+            let p: NativeProofInput = body(r.body)?;
+            if p.nonce.len() != 43 || !id(&p.nonce) {
+                return Err(INVALID);
+            }
+            let signature = decode_native_signature(&p.signature)?;
+            let mut tx = c.transaction().map_err(db)?;
+            let ctx: NativeChallengeContext = serde_json::from_value(
+                tx.query_one(
+                    "SELECT portal.native_verify_context($1,$2,$3)",
+                    &[h, &w, &p.nonce],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?,
+            )
+            .map_err(|_| UNAVAILABLE)?;
+            if ctx.nonce != p.nonce || ctx.wallet_ref != w {
+                return Err(UNAVAILABLE);
+            }
+            verify_control(&native_challenge(&ctx), &signature, now()?).map_err(|_| POLICY)?;
+            let value = tx
+                .query_one(
+                    "SELECT portal.native_attest($1,$2,$3,$4)",
+                    &[h, &w, &p.nonce, &signature],
+                )
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?;
+            tx.commit().map_err(db)?;
+            value
+        }
+        "nativeDecide" => {
+            let w = resource.ok_or(INVALID)?;
+            let p: RegistrationDecision = body(r.body)?;
+            if !matches!(p.decision.as_str(), "APPROVE" | "REJECT") {
+                return Err(INVALID);
+            }
+            c.query_one(
+                "SELECT portal.native_decide($1,$2,$3)",
+                &[h, &w, &p.decision],
+            )
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?
+        }
+        "nativeRevoke" if empty => {
+            let w = resource.ok_or(INVALID)?;
+            c.query_one("SELECT portal.native_revoke($1,$2)", &[h, &w])
+                .map_err(db)?
+                .try_get(0)
+                .map_err(db)?
+        }
+        "nativeHistoricalAudit" if r.resource.is_none() && empty => c
+            .query_one("SELECT portal.native_historical_audit($1)", &[h])
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?,
         _ => return Err(INVALID),
     };
     Ok(Response {

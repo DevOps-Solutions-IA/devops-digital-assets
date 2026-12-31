@@ -4,7 +4,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat
 from cryptography.exceptions import InvalidSignature
 root=Path.cwd()
-assert root==Path('/home/wundah/devops-digital-assets')
+assert (root/'scripts/projectctl.py').is_file() and (root/'governance/PROJECT.json').is_file()
 cast='/home/wundah/.foundry/bin/cast'
 alphabet='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
 def base58(data):

@@ -1,0 +1,132 @@
+2026-12-31 16:09:30.631 -05 [2098977] LOG:  starting PostgreSQL 18.4 (Debian 18.4-1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 15.2.0-17) 15.2.0, 64-bit
+2026-12-31 16:09:30.633 -05 [2098977] LOG:  listening on Unix socket "/home/wundah/devops-digital-assets/target/pg-portal-native.cbK9Qu/socket/.s.PGSQL.55497"
+2026-12-31 16:09:30.638 -05 [2098983] LOG:  database system was shut down at 2026-12-31 16:09:30 -05
+2026-12-31 16:09:30.642 -05 [2098977] LOG:  database system is ready to accept connections
+2026-12-31 16:09:32.105 -05 [2099387] ERROR:  scope denied
+2026-12-31 16:09:32.105 -05 [2099387] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_page(text,text,integer) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.105 -05 [2099387] STATEMENT:  SELECT portal.wallet_page($1,$2,$3)
+2026-12-31 16:09:32.112 -05 [2099390] ERROR:  unauthenticated
+2026-12-31 16:09:32.112 -05 [2099390] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 4 at RAISE
+	PL/pgSQL function portal.wallet_page(text,text,integer) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.112 -05 [2099390] STATEMENT:  SELECT portal.wallet_page($1,$2,$3)
+2026-12-31 16:09:32.118 -05 [2099392] LOG:  could not receive data from client: Connection reset by peer
+2026-12-31 16:09:32.126 -05 [2099395] ERROR:  unauthenticated
+2026-12-31 16:09:32.126 -05 [2099395] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 4 at RAISE
+	PL/pgSQL function portal.wallet_page(text,text,integer) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.126 -05 [2099395] STATEMENT:  SELECT portal.wallet_page($1,$2,$3)
+2026-12-31 16:09:32.131 -05 [2099397] LOG:  could not receive data from client: Connection reset by peer
+2026-12-31 16:09:32.182 -05 [2099413] ERROR:  scope denied
+2026-12-31 16:09:32.182 -05 [2099413] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.wallet_challenge_issue(text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.182 -05 [2099413] STATEMENT:  SELECT portal.wallet_challenge_issue($1,$2,$3)
+2026-12-31 16:09:32.206 -05 [2099416] ERROR:  scope denied
+2026-12-31 16:09:32.206 -05 [2099416] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.wallet_challenge_issue(text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.206 -05 [2099416] STATEMENT:  SELECT portal.wallet_challenge_issue($1,$2,$3)
+2026-12-31 16:09:32.231 -05 [2099419] ERROR:  scope denied
+2026-12-31 16:09:32.231 -05 [2099419] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.wallet_challenge_issue(text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.231 -05 [2099419] STATEMENT:  SELECT portal.wallet_challenge_issue($1,$2,$3)
+2026-12-31 16:09:32.255 -05 [2099422] ERROR:  scope denied
+2026-12-31 16:09:32.255 -05 [2099422] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.wallet_challenge_issue(text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.255 -05 [2099422] STATEMENT:  SELECT portal.wallet_challenge_issue($1,$2,$3)
+2026-12-31 16:09:32.285 -05 [2099429] ERROR:  wallet denied
+2026-12-31 16:09:32.285 -05 [2099429] CONTEXT:  PL/pgSQL function portal.wallet_lock(text,text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_challenge_issue(text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.285 -05 [2099429] STATEMENT:  SELECT portal.wallet_challenge_issue($1,$2,$3)
+2026-12-31 16:09:32.323 -05 [2099440] ERROR:  challenge denied
+2026-12-31 16:09:32.323 -05 [2099440] CONTEXT:  PL/pgSQL function portal.wallet_challenge_context(text,text,text) line 8 at RAISE
+2026-12-31 16:09:32.323 -05 [2099440] STATEMENT:  SELECT portal.wallet_challenge_context($1,$2,$3)
+2026-12-31 16:09:32.330 -05 [2099443] ERROR:  challenge denied
+2026-12-31 16:09:32.330 -05 [2099443] CONTEXT:  PL/pgSQL function portal.wallet_challenge_context(text,text,text) line 8 at RAISE
+2026-12-31 16:09:32.330 -05 [2099443] STATEMENT:  SELECT portal.wallet_challenge_context($1,$2,$3)
+2026-12-31 16:09:32.362 -05 [2099458] ERROR:  proof replay
+2026-12-31 16:09:32.362 -05 [2099458] CONTEXT:  PL/pgSQL function portal.wallet_challenge_context(text,text,text) line 9 at RAISE
+2026-12-31 16:09:32.362 -05 [2099458] STATEMENT:  SELECT portal.wallet_challenge_context($1,$2,$3)
+2026-12-31 16:09:32.369 -05 [2099462] ERROR:  proof replay
+2026-12-31 16:09:32.369 -05 [2099462] CONTEXT:  PL/pgSQL function portal.wallet_challenge_context(text,text,text) line 9 at RAISE
+2026-12-31 16:09:32.369 -05 [2099462] STATEMENT:  SELECT portal.wallet_challenge_context($1,$2,$3)
+2026-12-31 16:09:32.394 -05 [2099465] ERROR:  already verified
+2026-12-31 16:09:32.394 -05 [2099465] CONTEXT:  PL/pgSQL function portal.wallet_challenge_issue(text,text,text) line 9 at RAISE
+2026-12-31 16:09:32.394 -05 [2099465] STATEMENT:  SELECT portal.wallet_challenge_issue($1,$2,$3)
+2026-12-31 16:09:32.479 -05 [2099488] ERROR:  challenge denied
+2026-12-31 16:09:32.479 -05 [2099488] CONTEXT:  PL/pgSQL function portal.wallet_challenge_context(text,text,text) line 8 at RAISE
+2026-12-31 16:09:32.479 -05 [2099488] STATEMENT:  SELECT portal.wallet_challenge_context($1,$2,$3)
+2026-12-31 16:09:32.487 -05 [2099491] ERROR:  scope denied
+2026-12-31 16:09:32.487 -05 [2099491] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.wallet_revoke(text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.487 -05 [2099491] STATEMENT:  SELECT portal.wallet_revoke($1,$2)
+2026-12-31 16:09:32.494 -05 [2099494] ERROR:  scope denied
+2026-12-31 16:09:32.494 -05 [2099494] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.wallet_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.wallet_revoke(text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.494 -05 [2099494] STATEMENT:  SELECT portal.wallet_revoke($1,$2)
+2026-12-31 16:09:32.538 -05 [2099539] ERROR:  revoked
+2026-12-31 16:09:32.538 -05 [2099539] CONTEXT:  PL/pgSQL function portal.wallet_challenge_issue(text,text,text) line 4 at RAISE
+2026-12-31 16:09:32.538 -05 [2099539] STATEMENT:  SELECT portal.wallet_challenge_issue($1,$2,$3)
+2026-12-31 16:09:32.604 -05 [2099568] ERROR:  revoked
+2026-12-31 16:09:32.604 -05 [2099568] CONTEXT:  PL/pgSQL function portal.wallet_challenge_context(text,text,text) line 4 at RAISE
+2026-12-31 16:09:32.604 -05 [2099568] STATEMENT:  SELECT portal.wallet_challenge_context($1,$2,$3)
+2026-12-31 16:09:32.617 -05 [2099573] ERROR:  scope denied
+2026-12-31 16:09:32.617 -05 [2099573] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.funding_instruction(text,bigint) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.617 -05 [2099573] STATEMENT:  SELECT portal.funding_instruction($1,$2)
+2026-12-31 16:09:32.624 -05 [2099576] ERROR:  scope denied
+2026-12-31 16:09:32.624 -05 [2099576] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.funding_instruction(text,bigint) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.624 -05 [2099576] STATEMENT:  SELECT portal.funding_instruction($1,$2)
+2026-12-31 16:09:32.631 -05 [2099579] ERROR:  scope denied
+2026-12-31 16:09:32.631 -05 [2099579] CONTEXT:  PL/pgSQL function portal.wallet_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.funding_instruction(text,bigint) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.631 -05 [2099579] STATEMENT:  SELECT portal.funding_instruction($1,$2)
+2026-12-31 16:09:32.641 -05 [2099582] ERROR:  order denied
+2026-12-31 16:09:32.641 -05 [2099582] CONTEXT:  PL/pgSQL function portal.funding_instruction(text,bigint) line 16 at RAISE
+2026-12-31 16:09:32.641 -05 [2099582] STATEMENT:  SELECT portal.funding_instruction($1,$2)
+2026-12-31 16:09:32.745 -05 [2099603] ERROR:  scope denied
+2026-12-31 16:09:32.745 -05 [2099603] CONTEXT:  PL/pgSQL function portal.native_actor(text,text) line 6 at RAISE
+	PL/pgSQL function portal.native_page(text,text,integer,boolean) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.745 -05 [2099603] STATEMENT:  SELECT portal.native_page($1,$2,$3,$4)
+2026-12-31 16:09:32.752 -05 [2099606] ERROR:  unauthenticated
+2026-12-31 16:09:32.752 -05 [2099606] CONTEXT:  PL/pgSQL function portal.native_actor(text,text) line 4 at RAISE
+	PL/pgSQL function portal.native_page(text,text,integer,boolean) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.752 -05 [2099606] STATEMENT:  SELECT portal.native_page($1,$2,$3,$4)
+2026-12-31 16:09:32.756 -05 [2099608] LOG:  could not receive data from client: Connection reset by peer
+2026-12-31 16:09:32.764 -05 [2099613] ERROR:  scope denied
+2026-12-31 16:09:32.764 -05 [2099613] CONTEXT:  PL/pgSQL function portal.native_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.native_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.native_submit(text,text,text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.764 -05 [2099613] STATEMENT:  SELECT portal.native_submit($1,$2,$3,$4,$5)
+2026-12-31 16:09:32.771 -05 [2099616] ERROR:  scope denied
+2026-12-31 16:09:32.771 -05 [2099616] CONTEXT:  PL/pgSQL function portal.native_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.native_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.native_submit(text,text,text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.771 -05 [2099616] STATEMENT:  SELECT portal.native_submit($1,$2,$3,$4,$5)
+2026-12-31 16:09:32.777 -05 [2099619] ERROR:  scope denied
+2026-12-31 16:09:32.777 -05 [2099619] CONTEXT:  PL/pgSQL function portal.native_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.native_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.native_submit(text,text,text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.777 -05 [2099619] STATEMENT:  SELECT portal.native_submit($1,$2,$3,$4,$5)
+2026-12-31 16:09:32.783 -05 [2099622] ERROR:  scope denied
+2026-12-31 16:09:32.783 -05 [2099622] CONTEXT:  PL/pgSQL function portal.native_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.native_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.native_submit(text,text,text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.783 -05 [2099622] STATEMENT:  SELECT portal.native_submit($1,$2,$3,$4,$5)
+2026-12-31 16:09:32.789 -05 [2099625] ERROR:  scope denied
+2026-12-31 16:09:32.789 -05 [2099625] CONTEXT:  PL/pgSQL function portal.native_actor(text,text) line 8 at RAISE
+	PL/pgSQL function portal.native_lock(text,text,text) line 2 during statement block local variable initialization
+	PL/pgSQL function portal.native_submit(text,text,text,text,text) line 2 during statement block local variable initialization
+2026-12-31 16:09:32.789 -05 [2099625] STATEMENT:  SELECT portal.native_submit($1,$2,$3,$4,$5)
+2026-12-31 16:09:32.903 -05 [2098977] LOG:  received fast shutdown request
+2026-12-31 16:09:32.905 -05 [2098977] LOG:  aborting any active transactions
+2026-12-31 16:09:32.906 -05 [2098977] LOG:  background worker "logical replication launcher" (PID 2098986) exited with exit code 1
+2026-12-31 16:09:32.907 -05 [2098981] LOG:  shutting down
+2026-12-31 16:09:32.908 -05 [2098981] LOG:  checkpoint starting: shutdown immediate
+2026-12-31 16:09:33.131 -05 [2098981] LOG:  checkpoint complete: wrote 573 buffers (3.5%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.208 s, total=0.225 s; sync files=409, longest=0.002 s, average=0.001 s; distance=4075 kB, estimate=4075 kB; lsn=0/1B9F2D0, redo lsn=0/1B9F2D0
+2026-12-31 16:09:33.142 -05 [2098977] LOG:  database system is shut down

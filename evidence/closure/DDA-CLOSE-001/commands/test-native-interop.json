@@ -1,0 +1,8 @@
+{
+  "name": "test-native-interop",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:07:28Z",
+  "end_utc": "2026-12-31T21:07:28Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-native-interop.log",
+  "sha256": "d806c0fba90caa0b9bd0198275fd11c3ff071a97f401885e69a451f242f87c07"
+}

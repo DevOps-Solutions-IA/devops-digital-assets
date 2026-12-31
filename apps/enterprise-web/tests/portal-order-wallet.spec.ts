@@ -47,6 +47,7 @@ test('actual OIDC approved order signs canonical bytes and observes persisted pr
  expect(quote.status()).toBe(201);const q=await quote.json()
  expect((await page.request.post('/portal-api/client/quotes/'+q.quote_id+'/accept',{headers:{Origin:root},data:{terms_hash:q.terms_hash}})).status()).toBe(200)
  await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click()
+ await expect(page).toHaveURL(root+'/es/login')
  await login(page,'a',true,'en',true)
  const approved=await page.request.post('/portal-api/client/quotes/'+q.quote_id+'/approve',{headers:{Origin:root,'Idempotency-Key':'browser-order-wallet-approval'},data:{terms_hash:q.terms_hash}})
  expect(approved.status()).toBe(201);const {order_id}=await approved.json()

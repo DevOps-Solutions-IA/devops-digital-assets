@@ -1,0 +1,9 @@
+{
+  "name": "cargo-fmt-native",
+  "command": "cargo fmt --check",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:09:22Z",
+  "end_utc": "2026-12-31T21:09:22Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/cargo-fmt-native.log",
+  "sha256": "ee6d84bbdb6ee222d4364d33687f3de8c5fc9c7df7e03d9e547c2a63f33a4009"
+}

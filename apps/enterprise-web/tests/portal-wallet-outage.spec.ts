@@ -38,7 +38,7 @@ async function login(page:Page,tenant:string,elevated=false,locale:'es'|'en'='es
 
 test('actual PostgreSQL outage denies wallet reads and proof issuance',async({page})=>{
  const db=process.env.DDA_U03C_DATA
- if(!db||!/^\/home\/wundah\/devops-digital-assets\/target\/pg-portal-u03c\.[A-Za-z0-9]+\/data$/.test(db))throw new Error('isolated U03C laboratory required')
+ if(!db||!/^\/.+\/target\/pg-portal-u03c\.[A-Za-z0-9]+\/data$/.test(db))throw new Error('isolated U03C laboratory required')
  await login(page,'a',true,'en')
  await page.getByRole('link',{name:'Client portal'}).click()
  await expect(page.getByRole('article',{name:'lab-wallet',exact:true})).toBeVisible()

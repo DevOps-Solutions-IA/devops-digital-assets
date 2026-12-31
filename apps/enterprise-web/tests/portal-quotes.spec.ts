@@ -120,7 +120,7 @@ test('alternate laboratory account rejects the primary account possession proof'
 })
 test('actual quote database outage hides rows and rejects reads and writes',async({page})=>{
  const path=process.env.DDA_U03_DATA
- if(!path||!/^\/home\/wundah\/devops-digital-assets\/target\/pg-portal-u03b\.[A-Za-z0-9]+\/data$/.test(path))throw new Error('isolated quote lab required')
+ if(!path||!/^\/.+\/target\/pg-portal-u03b\.[A-Za-z0-9]+\/data$/.test(path))throw new Error('isolated quote lab required')
  await login(page,'a',true,'en')
  await page.getByRole('link',{name:'Client portal'}).click()
  await expect(page.getByRole('heading',{name:'Organization quotes'})).toBeVisible()

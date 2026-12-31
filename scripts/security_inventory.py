@@ -51,7 +51,22 @@ def add(ecosystem,name,version,license_name,ref,hashes,scope):
         "hashes":hashes,"licenses":[{"license":{"name":license_name}}],"properties":[{"name":"dda:scope","value":scope}]})
     edges[ref]=[]
 rust=[p for p in tomllib.load(open(ROOT/"Cargo.lock","rb"))["package"] if p.get("source")]
-licenses={(x["name"],x["version"]):x["license"] for x in json.load(open(ROOT/"evidence/f01-003/jwt-aws-licenses.json"))}
+inventory=json.load(open(ROOT/"evidence/f02-011/dependency-inventory.json"))
+assert isinstance(inventory,list)
+licenses={}
+for item in inventory:
+    assert isinstance(item,dict)
+    name,version,license_name=item.get("name"),item.get("version"),item.get("license")
+    assert isinstance(name,str) and name and isinstance(version,str) and version
+    assert isinstance(license_name,str) and license_name.strip(),(name,version)
+    key=(name,version)
+    assert key not in licenses,key
+    licenses[key]=license_name
+lock_keys={(p["name"],p["version"]) for p in rust}
+assert len(lock_keys)==len(rust)
+assert len(rust)==len(inventory)==139
+assert lock_keys==set(licenses)
+assert all((p["name"],p["version"]) in licenses and licenses[p["name"],p["version"]] for p in rust)
 refs={(p["name"],p["version"]):f"cargo:{p['name']}@{p['version']}" for p in rust}
 def cargo_ref(dep):
     parts=dep.split()
@@ -66,9 +81,12 @@ for p in rust:
     assert digest(archive[0])==p["checksum"]
     files+=archive_contents(archive[0],source,stem)
     ref=refs[name,v]
-    add("cargo",name,v,licenses[name,v],ref,[{"alg":"SHA-256","content":p["checksum"]}],"backend-lock")
+    license_name=licenses[name,v]
+    assert isinstance(license_name,str) and license_name.strip(),(name,v)
+    add("cargo",name,v,license_name,ref,[{"alg":"SHA-256","content":p["checksum"]}],"backend-lock")
     edges[ref]=sorted(cargo_ref(d) for d in p.get("dependencies",[]))
-assert len(rust)==102
+assert len(rust)==len(inventory)==139
+assert {(p["name"],p["version"]) for p in rust}==set(licenses)
 print("Rust lock archives and extracted files verified:",len(rust),files)
 lock=json.load(open(ROOT/"labs/oidc/package-lock.json"))["packages"]
 nodefiles=0

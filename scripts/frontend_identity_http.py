@@ -24,6 +24,11 @@ REGISTRATION_CLIENT="/portal-api/client/wallet-registrations"
 REGISTRATION_ADMIN="/portal-api/admin/wallet-registrations"
 REGISTRATION_PATH=re.compile(r"/portal-api/client/wallet-registrations/([A-Za-z0-9_-]{1,128})/(challenge|proof)")
 REGISTRATION_DECISION=re.compile(r"/portal-api/admin/wallet-registrations/([A-Za-z0-9_-]{1,128})/decision")
+NATIVE_CLIENT="/portal-api/client/native-wallets"
+NATIVE_ADMIN="/portal-api/admin/native-wallets"
+NATIVE_AUDIT="/portal-api/admin/native-wallets/historical-audit"
+NATIVE_PATH=re.compile(r"/portal-api/client/native-wallets/([A-Za-z0-9_-]{1,128})/(challenge|proof|renew|reattest)")
+NATIVE_DECISION=re.compile(r"/portal-api/admin/native-wallets/([A-Za-z0-9_-]{1,128})/(decision|revoke)")
 QUOTE_ID=re.compile(r"[A-Za-z0-9_-]{1,128}")
 QUOTE_PATH=re.compile(r"/portal-api/client/quotes/([A-Za-z0-9_-]{1,128})(?:/(accept|approve))?")
 ISSUER="http://127.0.0.1:55486"
@@ -150,13 +155,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
         handle=self.read_cookie(COOKIE)
         if not handle:return self.reply(401,{"code":"UNAUTHENTICATED"})
         result=quote_worker(operation,handle,resource,key,data)
-        return self.reply(result["status"],result["body"],cookies=[cookie(COOKIE,"","/portal-api",0)] if result["status"]==401 else ())
+        return self.capability_reply(handle,result)
     def wallet_reply(self,operation,resource=None,data=None):
         if self.single("Authorization") is not None or self.single("Idempotency-Key") is not None:return self.reply(400,{"code":"INVALID_INPUT"})
         handle=self.read_cookie(COOKIE)
         if not handle:return self.reply(401,{"code":"UNAUTHENTICATED"})
         result=quote_worker(operation,handle,resource,data=data,worker=WALLET_WORKER)
-        return self.reply(result["status"],result["body"],cookies=[cookie(COOKIE,"","/portal-api",0)] if result["status"]==401 else ())
+        return self.capability_reply(handle,result)
+    def capability_reply(self,handle,result):
+        # Capability workers must not destroy a still-valid identity session.
+        # Clear the cookie only when the identity broker confirms the handle is gone.
+        if result["status"]!=401:
+            return self.reply(result["status"],result["body"])
+        try:
+            context=one("context",handle).get("context")
+        except OSError:
+            return self.reply(503,{"code":"UNAVAILABLE"})
+        if context is None:
+            return self.reply(401,{"code":"UNAUTHENTICATED"},cookies=[cookie(COOKIE,"","/portal-api",0)])
+        return self.reply(503,{"code":"UNAVAILABLE"})
     def dispatch(self):
         try:
             if self.single("Host")!="127.0.0.1:55487" or self.request_version!="HTTP/1.1" or self.single("Transfer-Encoding") or self.single("Expect") or len(self.path)>2048:raise ValueError("framing")
@@ -175,6 +192,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     if REGISTRATION_DECISION.fullmatch(u.path):return self.wallet_reply("registrationDecide",REGISTRATION_DECISION.fullmatch(u.path).group(1),data)
                     wallet,action=REGISTRATION_PATH.fullmatch(u.path).groups()
                     return self.wallet_reply({"challenge":"registrationChallenge","proof":"registrationProof"}[action],wallet,data)
+                if u.path==NATIVE_CLIENT or NATIVE_PATH.fullmatch(u.path) or NATIVE_DECISION.fullmatch(u.path):
+                    if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                    if u.path==NATIVE_CLIENT:return self.wallet_reply("nativeSubmit",data=data)
+                    if NATIVE_DECISION.fullmatch(u.path):
+                        wallet,action=NATIVE_DECISION.fullmatch(u.path).groups()
+                        return self.wallet_reply("nativeDecide" if action=="decision" else "nativeRevoke",wallet,data)
+                    wallet,action=NATIVE_PATH.fullmatch(u.path).groups()
+                    return self.wallet_reply({"challenge":"nativeChallenge","proof":"nativeProof","renew":"nativeRenew","reattest":"nativeReattest"}[action],wallet,data)
                 if ORDER_WALLET_PATH.fullmatch(u.path):
                     if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
                     order,action=ORDER_WALLET_PATH.fullmatch(u.path).groups()
@@ -239,6 +264,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 except Exception:
                     return self.reply(303,location=WEB+"/"+locale+"/login?failed=1",cookies=[cookie(LOGIN,"","/callback",0)])
                 finally:terminate(p)
+            if u.path==NATIVE_AUDIT:
+                if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                if u.query:raise ValueError("query")
+                return self.wallet_reply("nativeHistoricalAudit")
+            if u.path in (NATIVE_CLIENT,NATIVE_ADMIN):
+                if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                q=urllib.parse.parse_qs(u.query,strict_parsing=True,max_num_fields=2,keep_blank_values=True)
+                if set(q)!={"after","limit"} or any(len(v)!=1 for v in q.values()):raise ValueError("page")
+                after,limit=q["after"][0],q["limit"][0]
+                if (after and not QUOTE_ID.fullmatch(after)) or not re.fullmatch(r"[1-9]|1[0-9]|20",limit):raise ValueError("page")
+                return self.wallet_reply("nativeReviewPage" if u.path==NATIVE_ADMIN else "nativePage",data={"after":after,"limit":int(limit)})
             if u.path in (REGISTRATION_CLIENT,REGISTRATION_ADMIN):
                 if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
                 q=urllib.parse.parse_qs(u.query,strict_parsing=True,max_num_fields=2,keep_blank_values=True)

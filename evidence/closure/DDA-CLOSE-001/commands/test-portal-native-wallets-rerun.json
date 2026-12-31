@@ -1,0 +1,9 @@
+{
+  "name": "test-portal-native-wallets-rerun",
+  "command": "bash scripts/test_portal_native_wallets.sh",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:10:17Z",
+  "end_utc": "2026-12-31T21:10:23Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-portal-native-wallets-rerun.log",
+  "sha256": "0fcf13fb4acaf4f8b958b5abbb40033208f04f9ddce4bb444581e9aac82ae0a5"
+}

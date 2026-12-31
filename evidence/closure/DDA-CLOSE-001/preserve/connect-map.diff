@@ -1,0 +1,15 @@
+diff --git a/src/institutional_api.rs b/src/institutional_api.rs
+index 0dffeed..759d85d 100644
+--- a/src/institutional_api.rs
++++ b/src/institutional_api.rs
+@@ -263,7 +263,9 @@ fn connect_lab(socket: &Path, port: u16, login: &str) -> Result<Client> {
+         .connect_timeout(Duration::from_secs(3))
+         .options("-c statement_timeout=5000 -c lock_timeout=3000");
+     let start = Instant::now();
+-    let result = c.connect(NoTls).map_err(db);
++    // Connection failure is infrastructure unavailability, including SQLSTATE 28000
++    // from a missing lab role or peer-map rejection. Query-time 28000 stays AUTH via db().
++    let result = c.connect(NoTls).map_err(|_| UNAVAILABLE);
+     trace_connection(start, result.is_ok());
+     result
+ }

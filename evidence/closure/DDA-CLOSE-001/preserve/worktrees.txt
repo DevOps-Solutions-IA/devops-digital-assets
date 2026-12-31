@@ -1,0 +1,4 @@
+/home/wundah/devops-digital-assets                                         79dea44 [phase/f02-enterprise-frontend]
+/home/wundah/devops-digital-assets/target/worktrees/f02-fix-connect-map    79dea44 (detached HEAD)
+/home/wundah/devops-digital-assets/target/worktrees/f02-fix-inventory-labs 79dea44 (detached HEAD)
+/home/wundah/devops-digital-assets/target/worktrees/f02-u03d-agy-20261226  d35e4b5 (detached HEAD)

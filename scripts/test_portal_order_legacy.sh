@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/.."
-test "$PWD" = /home/wundah/devops-digital-assets
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+test -e "$ROOT/.git"
+test -f "$ROOT/scripts/projectctl.py"
+test -f "$ROOT/governance/PROJECT.json"
 test -x /home/wundah/.foundry/bin/anvil
 export PATH="/home/wundah/.foundry/bin:$PATH"
 PG=/usr/lib/postgresql/18/bin

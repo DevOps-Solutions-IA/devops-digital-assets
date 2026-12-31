@@ -1,0 +1,20 @@
+COMMAND: python3 scripts/security_inventory.py
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T21:01:29Z
+GIT_HEAD: 79dea44ba5a3f2587f32f103f14f99d8bce04f23
+----- STDOUT/STDERR -----
+/home/wundah/devops-digital-assets/scripts/security_inventory.py:132: DeprecationWarning: Implicit None on return values is deprecated and will raise KeyErrors.
+  py={canonicalize_name(d.metadata["Name"]):d for d in metadata.distributions()}
+Rust lock archives and extracted files verified: 139 9818
+OIDC lock archives and extracted files verified: 40 484
+Traceback (most recent call last):
+  File "/home/wundah/devops-digital-assets/scripts/security_inventory.py", line 132, in <module>
+    py={canonicalize_name(d.metadata["Name"]):d for d in metadata.distributions()}
+        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/pip/_vendor/packaging/utils.py", line 120, in canonicalize_name
+    value = name.lower().replace("_", "-").replace(".", "-")
+            ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'lower'
+----- END -----
+EXIT: 1
+END_UTC: 2026-12-31T21:01:31Z

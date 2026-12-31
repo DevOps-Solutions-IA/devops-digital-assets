@@ -1,0 +1,35 @@
+ M apps/enterprise-web/tests/identity.spec.ts
+ M apps/enterprise-web/tests/portal-quotes.spec.ts
+ M apps/enterprise-web/tests/portal-wallet-outage.spec.ts
+ M apps/enterprise-web/tests/portal.spec.ts
+ M scripts/frontend_identity_http.py
+ M scripts/security_inventory.py
+ M scripts/test_compliance_intent.sh
+ M scripts/test_financial_closure.sh
+ M scripts/test_frontend_u01.sh
+ M scripts/test_frontend_u02.sh
+ M scripts/test_institutional_api.sh
+ M scripts/test_lifecycle_integrated.sh
+ M scripts/test_native_wallet_interoperability.py
+ M scripts/test_native_wallet_protocol_feasibility.py
+ M scripts/test_oidc_binding.sh
+ M scripts/test_oidc_http.sh
+ M scripts/test_order_approval.sh
+ M scripts/test_policy_registry.sh
+ M scripts/test_portal_order_legacy.sh
+ M scripts/test_portal_order_wallet_http.py
+ M scripts/test_portal_quotes_http.py
+ M scripts/test_portal_u03a.sh
+ M scripts/test_portal_u03b.sh
+ M scripts/test_portal_u03c.sh
+ M scripts/test_portal_u03c_order.sh
+ M scripts/test_portal_u03c_registration.sh
+ M scripts/test_portal_wallet_registration_http.py
+ M scripts/test_portal_wallets_http.py
+ M scripts/test_postgres_lab.sh
+ M scripts/test_postgres_residual.sh
+ M scripts/test_rust_postgres.sh
+ M scripts/test_settlement.sh
+ M src/institutional_api.rs
+?? evidence/closure/
+?? labs/oidc/node_modules/

@@ -1,0 +1,9 @@
+{
+  "name": "cargo-clippy-native",
+  "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:09:22Z",
+  "end_utc": "2026-12-31T21:09:22Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/cargo-clippy-native.log",
+  "sha256": "3513cb4ed19f77984432a77b06f6f75670f715cc535880ae3b7966038f6a200f"
+}

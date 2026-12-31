@@ -1,0 +1,9 @@
+{
+  "name": "security-inventory",
+  "command": "python3 scripts/security_inventory.py",
+  "exit": 1,
+  "start_utc": "2026-12-31T21:01:29Z",
+  "end_utc": "2026-12-31T21:01:31Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/security-inventory.log",
+  "sha256": "f42ffb802aa960e0270e210919a0d2baed75a0232144ccfa6db1c09a49d29059"
+}

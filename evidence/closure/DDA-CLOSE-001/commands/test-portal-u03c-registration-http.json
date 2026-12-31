@@ -1,0 +1,9 @@
+{
+  "name": "test-portal-u03c-registration-http",
+  "command": "bash scripts/test_portal_u03c_registration.sh",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:05:21Z",
+  "end_utc": "2026-12-31T21:05:27Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-portal-u03c-registration-http.log",
+  "sha256": "9a1ebbebacd39e5f689017fa9bde5326f7bde27b61662ba5addbe1d3900f793e"
+}

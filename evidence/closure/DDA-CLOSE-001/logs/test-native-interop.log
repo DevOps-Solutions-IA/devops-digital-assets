@@ -1,0 +1,141 @@
+COMMAND: python3 scripts/test_native_wallet_interoperability.py
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T21:07:28Z
+----- STDOUT/STDERR -----
+PASS exact explicit capability registry
+cast Version: 1.5.1-stable
+PASS eip155:1 independent real signature accepted
+PASS eip155:1 cross-network replay rejected
+PASS eip155:1 unsupported recovery identifier rejected
+PASS eip155:1 changed nonce rejected
+PASS eip155:1 changed tenant rejected
+PASS eip155:1 changed wallet_ref rejected
+PASS eip155:1 changed case_ref rejected
+PASS eip155:1 expired rejected
+PASS eip155:1 malformed signature rejected
+PASS eip155:137 independent real signature accepted
+PASS eip155:137 cross-network replay rejected
+PASS eip155:137 unsupported recovery identifier rejected
+PASS eip155:137 changed nonce rejected
+PASS eip155:137 changed tenant rejected
+PASS eip155:137 changed wallet_ref rejected
+PASS eip155:137 changed case_ref rejected
+PASS eip155:137 expired rejected
+PASS eip155:137 malformed signature rejected
+PASS eip155:56 independent real signature accepted
+PASS eip155:56 cross-network replay rejected
+PASS eip155:56 unsupported recovery identifier rejected
+PASS eip155:56 changed nonce rejected
+PASS eip155:56 changed tenant rejected
+PASS eip155:56 changed wallet_ref rejected
+PASS eip155:56 changed case_ref rejected
+PASS eip155:56 expired rejected
+PASS eip155:56 malformed signature rejected
+PASS eip155:42161 independent real signature accepted
+PASS eip155:42161 cross-network replay rejected
+PASS eip155:42161 unsupported recovery identifier rejected
+PASS eip155:42161 changed nonce rejected
+PASS eip155:42161 changed tenant rejected
+PASS eip155:42161 changed wallet_ref rejected
+PASS eip155:42161 changed case_ref rejected
+PASS eip155:42161 expired rejected
+PASS eip155:42161 malformed signature rejected
+PASS eip155:10 independent real signature accepted
+PASS eip155:10 cross-network replay rejected
+PASS eip155:10 unsupported recovery identifier rejected
+PASS eip155:10 changed nonce rejected
+PASS eip155:10 changed tenant rejected
+PASS eip155:10 changed wallet_ref rejected
+PASS eip155:10 changed case_ref rejected
+PASS eip155:10 expired rejected
+PASS eip155:10 malformed signature rejected
+PASS eip155:8453 independent real signature accepted
+PASS eip155:8453 cross-network replay rejected
+PASS eip155:8453 unsupported recovery identifier rejected
+PASS eip155:8453 changed nonce rejected
+PASS eip155:8453 changed tenant rejected
+PASS eip155:8453 changed wallet_ref rejected
+PASS eip155:8453 changed case_ref rejected
+PASS eip155:8453 expired rejected
+PASS eip155:8453 malformed signature rejected
+PASS eip155:43114 independent real signature accepted
+PASS eip155:43114 cross-network replay rejected
+PASS eip155:43114 unsupported recovery identifier rejected
+PASS eip155:43114 changed nonce rejected
+PASS eip155:43114 changed tenant rejected
+PASS eip155:43114 changed wallet_ref rejected
+PASS eip155:43114 changed case_ref rejected
+PASS eip155:43114 expired rejected
+PASS eip155:43114 malformed signature rejected
+PASS eip155:11155111 independent real signature accepted
+PASS eip155:11155111 cross-network replay rejected
+PASS eip155:11155111 unsupported recovery identifier rejected
+PASS eip155:11155111 changed nonce rejected
+PASS eip155:11155111 changed tenant rejected
+PASS eip155:11155111 changed wallet_ref rejected
+PASS eip155:11155111 changed case_ref rejected
+PASS eip155:11155111 expired rejected
+PASS eip155:11155111 malformed signature rejected
+PASS tron:0x2b6653dc independent real signature accepted
+PASS tron:0x2b6653dc cross-network replay rejected
+PASS tron:0x2b6653dc unsupported recovery identifier rejected
+PASS tron:0x2b6653dc changed nonce rejected
+PASS tron:0x2b6653dc changed tenant rejected
+PASS tron:0x2b6653dc changed wallet_ref rejected
+PASS tron:0x2b6653dc changed case_ref rejected
+PASS tron:0x2b6653dc expired rejected
+PASS tron:0x2b6653dc malformed signature rejected
+PASS tron:0x94a9059e independent real signature accepted
+PASS tron:0x94a9059e cross-network replay rejected
+PASS tron:0x94a9059e unsupported recovery identifier rejected
+PASS tron:0x94a9059e changed nonce rejected
+PASS tron:0x94a9059e changed tenant rejected
+PASS tron:0x94a9059e changed wallet_ref rejected
+PASS tron:0x94a9059e changed case_ref rejected
+PASS tron:0x94a9059e expired rejected
+PASS tron:0x94a9059e malformed signature rejected
+PASS tron:0xcd8690dc independent real signature accepted
+PASS tron:0xcd8690dc cross-network replay rejected
+PASS tron:0xcd8690dc unsupported recovery identifier rejected
+PASS tron:0xcd8690dc changed nonce rejected
+PASS tron:0xcd8690dc changed tenant rejected
+PASS tron:0xcd8690dc changed wallet_ref rejected
+PASS tron:0xcd8690dc changed case_ref rejected
+PASS tron:0xcd8690dc expired rejected
+PASS tron:0xcd8690dc malformed signature rejected
+PASS unknown network rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp independent real signature accepted
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp cross-cluster replay rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp changed nonce rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp changed tenant rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp changed wallet_ref rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp changed case_ref rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp expired rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp malformed signature rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp wrong address rejected
+PASS solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp small-order key forgery rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 independent real signature accepted
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 cross-cluster replay rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 changed nonce rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 changed tenant rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 changed wallet_ref rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 changed case_ref rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 expired rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 malformed signature rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 wrong address rejected
+PASS solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1 small-order key forgery rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z independent real signature accepted
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z cross-cluster replay rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z changed nonce rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z changed tenant rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z changed wallet_ref rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z changed case_ref rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z expired rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z malformed signature rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z wrong address rejected
+PASS solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z small-order key forgery rejected
+TOTAL_NATIVE_INTEROPERABILITY_CHECKS 131
+No private keys, addresses, or signatures retained. Offline control only; no chain state, transaction or funds.
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T21:07:28Z

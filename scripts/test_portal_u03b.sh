@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # U03B isolated actual quote lifecycle; preserve U03A read projection regressions.
-cd "$(dirname "$0")/.."
-test "$PWD" = /home/wundah/devops-digital-assets
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+test -e "$ROOT/.git"
+test -f "$ROOT/scripts/projectctl.py"
+test -f "$ROOT/governance/PROJECT.json"
 PG=/usr/lib/postgresql/18/bin
 TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
 test -x "$TOOLS/python3"
@@ -32,7 +35,7 @@ echo "Isolated laboratory retained: $LAB"
 
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0022_portal_quotes.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03b_fixture.sql
-CARGO_HOME=/home/wundah/devops-digital-assets/target/admission-f01-003/cargo-home cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
+CARGO_HOME="$PWD/target/admission-f01-003/cargo-home" cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
 
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
 export DDA_API_SOCKET="$LAB/socket" DDA_API_PGPORT=55495 DDA_API_PORT=55492

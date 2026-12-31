@@ -1,0 +1,9 @@
+{
+  "name": "test-portal-u03b-rerun",
+  "command": "bash scripts/test_portal_u03b.sh",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:03:46Z",
+  "end_utc": "2026-12-31T21:04:02Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-portal-u03b-rerun.log",
+  "sha256": "4ce31746ffc4f731658b418e6cee4287d5cb4bc68c75d35d205751ed78efae20"
+}

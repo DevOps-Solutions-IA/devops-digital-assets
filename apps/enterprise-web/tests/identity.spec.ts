@@ -67,6 +67,7 @@ test('MFA is enforced for admin permission; real revocation invalidates browser 
  await expect(page.getByText('Finance operator',{exact:true})).toBeVisible()
  expect((await page.request.get('/portal-api/access/admin')).status()).toBe(403)
  await page.getByRole('button',{name:'Sign out'}).click()
+ await expect(page).toHaveURL(root+'/en/login')
  await login(page,'b',true,'en')
  await expect(page.getByRole('link',{name:'Operations center'})).toBeVisible()
  if(process.env.DDA_U02_SCREENSHOTS){await page.setViewportSize({width:360,height:900});await page.screenshot({path:process.env.DDA_U02_SCREENSHOTS+'/u02-admin-mobile.png',fullPage:true})}
@@ -106,7 +107,7 @@ test('wrong password rejected by real issuer',async({page})=>{
 })
 test('database outage fails closed with authenticated browser',async({page})=>{
  const data=process.env.DDA_U02_DATA
- if(!data||!/^\/home\/wundah\/devops-digital-assets\/target\/pg-frontend-u02\.[A-Za-z0-9]+\/data$/.test(data))throw new Error('isolated lab required')
+ if(!data||!/^\/.+\/target\/pg-frontend-u02\.[A-Za-z0-9]+\/data$/.test(data))throw new Error('isolated lab required')
  await login(page,'a')
  execFileSync('/usr/lib/postgresql/18/bin/pg_ctl',['-D',data,'-m','fast','-w','stop'],{stdio:'ignore'})
  expect((await page.request.get('/portal-api/session')).status()).toBe(503)

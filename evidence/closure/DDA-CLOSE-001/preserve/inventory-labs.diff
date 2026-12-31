@@ -1,0 +1,427 @@
+diff --git a/scripts/security_inventory.py b/scripts/security_inventory.py
+index 2f83dfc..6897655 100644
+--- a/scripts/security_inventory.py
++++ b/scripts/security_inventory.py
+@@ -51,7 +51,22 @@ def add(ecosystem,name,version,license_name,ref,hashes,scope):
+         "hashes":hashes,"licenses":[{"license":{"name":license_name}}],"properties":[{"name":"dda:scope","value":scope}]})
+     edges[ref]=[]
+ rust=[p for p in tomllib.load(open(ROOT/"Cargo.lock","rb"))["package"] if p.get("source")]
+-licenses={(x["name"],x["version"]):x["license"] for x in json.load(open(ROOT/"evidence/f01-003/jwt-aws-licenses.json"))}
++inventory=json.load(open(ROOT/"evidence/f02-011/dependency-inventory.json"))
++assert isinstance(inventory,list)
++licenses={}
++for item in inventory:
++    assert isinstance(item,dict)
++    name,version,license_name=item.get("name"),item.get("version"),item.get("license")
++    assert isinstance(name,str) and name and isinstance(version,str) and version
++    assert isinstance(license_name,str) and license_name.strip(),(name,version)
++    key=(name,version)
++    assert key not in licenses,key
++    licenses[key]=license_name
++lock_keys={(p["name"],p["version"]) for p in rust}
++assert len(lock_keys)==len(rust)
++assert len(rust)==len(inventory)==139
++assert lock_keys==set(licenses)
++assert all((p["name"],p["version"]) in licenses and licenses[p["name"],p["version"]] for p in rust)
+ refs={(p["name"],p["version"]):f"cargo:{p['name']}@{p['version']}" for p in rust}
+ def cargo_ref(dep):
+     parts=dep.split()
+@@ -66,9 +81,12 @@ for p in rust:
+     assert digest(archive[0])==p["checksum"]
+     files+=archive_contents(archive[0],source,stem)
+     ref=refs[name,v]
+-    add("cargo",name,v,licenses[name,v],ref,[{"alg":"SHA-256","content":p["checksum"]}],"backend-lock")
++    license_name=licenses[name,v]
++    assert isinstance(license_name,str) and license_name.strip(),(name,v)
++    add("cargo",name,v,license_name,ref,[{"alg":"SHA-256","content":p["checksum"]}],"backend-lock")
+     edges[ref]=sorted(cargo_ref(d) for d in p.get("dependencies",[]))
+-assert len(rust)==102
++assert len(rust)==len(inventory)==139
++assert {(p["name"],p["version"]) for p in rust}==set(licenses)
+ print("Rust lock archives and extracted files verified:",len(rust),files)
+ lock=json.load(open(ROOT/"labs/oidc/package-lock.json"))["packages"]
+ nodefiles=0
+diff --git a/scripts/test_compliance_intent.sh b/scripts/test_compliance_intent.sh
+index f5be7a5..10c1ae4 100755
+--- a/scripts/test_compliance_intent.sh
++++ b/scripts/test_compliance_intent.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-intent.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_financial_closure.sh b/scripts/test_financial_closure.sh
+index 6b9834c..4cd548f 100755
+--- a/scripts/test_financial_closure.sh
++++ b/scripts/test_financial_closure.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-financial-closure.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_frontend_u01.sh b/scripts/test_frontend_u01.sh
+index 8c6cd44..c37c36d 100755
+--- a/scripts/test_frontend_u01.sh
++++ b/scripts/test_frontend_u01.sh
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ # F02 U01: exact real backend read-only readiness and outage, no funds or financial calls.
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+diff --git a/scripts/test_frontend_u02.sh b/scripts/test_frontend_u02.sh
+index ae52862..83a4ada 100755
+--- a/scripts/test_frontend_u02.sh
++++ b/scripts/test_frontend_u02.sh
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ # F02 U02: real OIDC issuer, PKCE, Rust broker and PostgreSQL; no financial calls.
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+diff --git a/scripts/test_institutional_api.sh b/scripts/test_institutional_api.sh
+index d5c35aa..8e0c39c 100644
+--- a/scripts/test_institutional_api.sh
++++ b/scripts/test_institutional_api.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+diff --git a/scripts/test_lifecycle_integrated.sh b/scripts/test_lifecycle_integrated.sh
+index 14af9d3..4ec997a 100755
+--- a/scripts/test_lifecycle_integrated.sh
++++ b/scripts/test_lifecycle_integrated.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-lifecycle-integrated.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_oidc_binding.sh b/scripts/test_oidc_binding.sh
+index 14f0825..e000006 100755
+--- a/scripts/test_oidc_binding.sh
++++ b/scripts/test_oidc_binding.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-oidc.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_oidc_http.sh b/scripts/test_oidc_http.sh
+index 85a4613..a08728c 100755
+--- a/scripts/test_oidc_http.sh
++++ b/scripts/test_oidc_http.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+diff --git a/scripts/test_order_approval.sh b/scripts/test_order_approval.sh
+index d283f99..6179021 100755
+--- a/scripts/test_order_approval.sh
++++ b/scripts/test_order_approval.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-order.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_policy_registry.sh b/scripts/test_policy_registry.sh
+index 5c75e74..fc68356 100755
+--- a/scripts/test_policy_registry.sh
++++ b/scripts/test_policy_registry.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-policy.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_portal_order_legacy.sh b/scripts/test_portal_order_legacy.sh
+index 4a075de..5435e49 100644
+--- a/scripts/test_portal_order_legacy.sh
++++ b/scripts/test_portal_order_legacy.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ test -x /home/wundah/.foundry/bin/anvil
+ export PATH="/home/wundah/.foundry/bin:$PATH"
+ PG=/usr/lib/postgresql/18/bin
+diff --git a/scripts/test_portal_u03a.sh b/scripts/test_portal_u03a.sh
+index 69818d8..156ae95 100644
+--- a/scripts/test_portal_u03a.sh
++++ b/scripts/test_portal_u03a.sh
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ # U03A isolated PostgreSQL read projection with synthetic snapshot fixtures.
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+diff --git a/scripts/test_portal_u03b.sh b/scripts/test_portal_u03b.sh
+index 1ac788d..a326687 100755
+--- a/scripts/test_portal_u03b.sh
++++ b/scripts/test_portal_u03b.sh
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ # U03B isolated actual quote lifecycle; preserve U03A read projection regressions.
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+@@ -32,7 +35,7 @@ echo "Isolated laboratory retained: $LAB"
+ 
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0022_portal_quotes.sql
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03b_fixture.sql
+-CARGO_HOME=/home/wundah/devops-digital-assets/target/admission-f01-003/cargo-home cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
++CARGO_HOME="$PWD/target/admission-f01-003/cargo-home" cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
+ 
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
+ export DDA_API_SOCKET="$LAB/socket" DDA_API_PGPORT=55495 DDA_API_PORT=55492
+diff --git a/scripts/test_portal_u03c.sh b/scripts/test_portal_u03c.sh
+index 85e64ec..0afc32a 100644
+--- a/scripts/test_portal_u03c.sh
++++ b/scripts/test_portal_u03c.sh
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ # U03B isolated actual quote lifecycle; preserve U03A read projection regressions.
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+@@ -34,7 +37,7 @@ echo "Isolated laboratory retained: $LAB"
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03b_fixture.sql
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0023_portal_wallets.sql
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03c_fixture.sql
+-CARGO_HOME=/home/wundah/devops-digital-assets/target/admission-f01-003/cargo-home cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
++CARGO_HOME="$PWD/target/admission-f01-003/cargo-home" cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
+ 
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
+ export DDA_API_SOCKET="$LAB/socket" DDA_API_PGPORT=55496 DDA_API_PORT=55492
+diff --git a/scripts/test_portal_u03c_order.sh b/scripts/test_portal_u03c_order.sh
+index 3486bad..21bdffc 100644
+--- a/scripts/test_portal_u03c_order.sh
++++ b/scripts/test_portal_u03c_order.sh
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ # U03B isolated actual quote lifecycle; preserve U03A read projection regressions.
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+@@ -36,7 +39,7 @@ echo "Isolated laboratory retained: $LAB"
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03c_fixture.sql
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0024_portal_order_wallet_proof.sql
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03c_order_fixture.sql
+-CARGO_HOME=/home/wundah/devops-digital-assets/target/admission-f01-003/cargo-home cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
++CARGO_HOME="$PWD/target/admission-f01-003/cargo-home" cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
+ 
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
+ export DDA_API_SOCKET="$LAB/socket" DDA_API_PGPORT=55496 DDA_API_PORT=55492
+diff --git a/scripts/test_portal_u03c_registration.sh b/scripts/test_portal_u03c_registration.sh
+index 8cdb453..73274a7 100644
+--- a/scripts/test_portal_u03c_registration.sh
++++ b/scripts/test_portal_u03c_registration.sh
+@@ -1,8 +1,11 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ # U03B isolated actual quote lifecycle; preserve U03A read projection regressions.
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ TOOLS="$PWD/target/admission-f01-014/validator-venv/bin"
+ test -x "$TOOLS/python3"
+@@ -38,7 +41,7 @@ echo "Isolated laboratory retained: $LAB"
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03c_order_fixture.sql
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0025_portal_wallet_registration.sql
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03c_registration_fixture.sql
+-CARGO_HOME=/home/wundah/devops-digital-assets/target/admission-f01-003/cargo-home cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
++CARGO_HOME="$PWD/target/admission-f01-003/cargo-home" cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
+ 
+ "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
+ export DDA_API_SOCKET="$LAB/socket" DDA_API_PGPORT=55496 DDA_API_PORT=55492
+diff --git a/scripts/test_postgres_lab.sh b/scripts/test_postgres_lab.sh
+index 6dfc098..e2e2d32 100755
+--- a/scripts/test_postgres_lab.sh
++++ b/scripts/test_postgres_lab.sh
+@@ -1,8 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-ROOT="$PWD"
+-test "$ROOT" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$ROOT/target/pg-f01.XXXXXX")
+ chmod 700 "$LAB"
+diff --git a/scripts/test_postgres_residual.sh b/scripts/test_postgres_residual.sh
+index 1a464d4..7a600ad 100755
+--- a/scripts/test_postgres_residual.sh
++++ b/scripts/test_postgres_residual.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-residual.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_rust_postgres.sh b/scripts/test_rust_postgres.sh
+index 853ec8f..8f4e4ff 100755
+--- a/scripts/test_rust_postgres.sh
++++ b/scripts/test_rust_postgres.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-rust.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"
+diff --git a/scripts/test_settlement.sh b/scripts/test_settlement.sh
+index e8de71f..34341dc 100755
+--- a/scripts/test_settlement.sh
++++ b/scripts/test_settlement.sh
+@@ -1,7 +1,10 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-cd "$(dirname "$0")/.."
+-test "$PWD" = /home/wundah/devops-digital-assets
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++cd "$ROOT"
++test -e "$ROOT/.git"
++test -f "$ROOT/scripts/projectctl.py"
++test -f "$ROOT/governance/PROJECT.json"
+ PG=/usr/lib/postgresql/18/bin
+ LAB=$(mktemp -d "$PWD/target/pg-settlement.XXXXXX")
+ chmod 700 "$LAB"; mkdir "$LAB/socket"

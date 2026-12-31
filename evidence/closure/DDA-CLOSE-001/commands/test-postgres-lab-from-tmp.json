@@ -1,0 +1,9 @@
+{
+  "name": "test-postgres-lab-from-tmp",
+  "command": "cd /tmp && bash /home/wundah/devops-digital-assets/scripts/test_postgres_lab.sh",
+  "exit": 0,
+  "start_utc": "2026-12-31T21:07:26Z",
+  "end_utc": "2026-12-31T21:07:28Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/closure/DDA-CLOSE-001/logs/test-postgres-lab-from-tmp.log",
+  "sha256": "f64f3f0e67363482763d1fbc834924020286a7ba24f10a2c4ee84b9bd99b33ec"
+}

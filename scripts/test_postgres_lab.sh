@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/.."
-ROOT="$PWD"
-test "$ROOT" = /home/wundah/devops-digital-assets
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+test -e "$ROOT/.git"
+test -f "$ROOT/scripts/projectctl.py"
+test -f "$ROOT/governance/PROJECT.json"
 PG=/usr/lib/postgresql/18/bin
 LAB=$(mktemp -d "$ROOT/target/pg-f01.XXXXXX")
 chmod 700 "$LAB"
