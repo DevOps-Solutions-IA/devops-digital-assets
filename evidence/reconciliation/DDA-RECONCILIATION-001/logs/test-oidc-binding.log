@@ -1,0 +1,163 @@
+COMMAND: bash scripts/test_oidc_binding.sh
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:28:56Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+waiting for server to start.... done
+server started
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+REVOKE
+COMMIT
+INSERT 0 6
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+DO
+CREATE ROLE
+SET
+DO
+RESET
+PASS: untrusted role cannot post
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 7
+SET
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+DO
+RESET
+SET
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+DO
+RESET
+UPDATE 1
+SET
+DO
+RESET
+UPDATE 1
+PASS: inactive membership fail closed
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+COMMIT
+BEGIN
+GRANT
+CREATE FUNCTION
+COMMIT
+CREATE ROLE
+INSERT 0 1
+SET
+DO
+RESET
+SET
+DO
+RESET
+PASS: broker and finance roles segregated
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/oidc_session_binding.rs (target/debug/deps/oidc_session_binding-5208ce16351dcffb)
+
+running 1 test
+
+thread 'signed_identity_to_persistent_session' (1770822) panicked at tests/oidc_session_binding.rs:20:5:
+assertion failed: output.status.success()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test signed_identity_to_persistent_session ... FAILED
+
+failures:
+
+failures:
+    signed_identity_to_persistent_session
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `--test oidc_session_binding`
+waiting for server to shut down.... done
+server stopped
+----- END -----
+EXIT: 101
+END_UTC: 2026-12-31T20:29:00Z

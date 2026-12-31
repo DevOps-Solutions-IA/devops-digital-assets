@@ -1,0 +1,13 @@
+{
+  "name": "frontend-unit",
+  "command": [
+    "bash",
+    "-lc",
+    "cd apps/enterprise-web && npm test"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:26:58Z",
+  "end_utc": "2026-12-31T20:27:02Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-unit.log",
+  "log_sha256": "609834986fc135836cbc9b88c243ba253be422dcedf022f67e9ec665c4e47e5b"
+}

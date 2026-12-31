@@ -1,0 +1,7 @@
+64f4a9184918d25bb45ab8d1828ba32f47fb9a09	HEAD
+64f4a9184918d25bb45ab8d1828ba32f47fb9a09	refs/heads/main
+16844b438afa7c0aa160458f5e59fc7c0b7e0833	refs/heads/phase/f00-foundation
+a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44	refs/heads/phase/f01-financial-backend
+9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a	refs/heads/phase/f02-enterprise-frontend
+16844b438afa7c0aa160458f5e59fc7c0b7e0833	refs/pull/1/head
+19042d5402e2f63a7a2691698690a6f451d38109	refs/pull/1/merge

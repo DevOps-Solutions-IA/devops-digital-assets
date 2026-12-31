@@ -1,0 +1,13 @@
+{
+  "name": "clean-postgres-migrations",
+  "command": [
+    "bash",
+    "-lc",
+    "\nset -euo pipefail\nPG=/usr/lib/postgresql/18/bin\nLAB=$(mktemp -d /tmp/dda-clean-pg.XXXXXX)\nchmod 700 \"$LAB\"\nmkdir \"$LAB/socket\"\n\"$PG/initdb\" -D \"$LAB/data\" --auth-local=peer --auth-host=reject --no-locale --encoding=UTF8 > \"$LAB/initdb.log\" 2>&1\n\"$PG/pg_ctl\" -D \"$LAB/data\" -l \"$LAB/postgres.log\" -o \"-k $LAB/socket -h '' -p 55471\" -w start\nexport PGHOST=\"$LAB/socket\" PGPORT=55471 PGDATABASE=postgres\n\"$PG/psql\" -X -v ON_ERROR_STOP=1 -Atc \"select version()\"\nfor f in database/migrations/*.sql; do\n  echo APPLY \"$f\"\n  \"$PG/psql\" -X -v ON_ERROR_STOP=1 -f \"$f\" >/dev/null\ndone\necho MIGRATIONS_APPLIED $(ls database/migrations/*.sql | wc -l)\n\"$PG/psql\" -X -Atc \"select count(*) from information_schema.tables where table_schema not in ('pg_catalog','information_schema')\"\n\"$PG/pg_ctl\" -D \"$LAB/data\" -m fast -w stop\necho LAB_PRESERVED \"$LAB\"\n"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:35:42Z",
+  "end_utc": "2026-12-31T20:35:44Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-postgres-migrations.log",
+  "log_sha256": "a259d10fafca5d986b69c662a7c23f082b91ff37d1d8853d6d7e25d1fb5a692e"
+}

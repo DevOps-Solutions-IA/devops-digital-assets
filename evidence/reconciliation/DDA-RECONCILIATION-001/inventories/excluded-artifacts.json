@@ -1,0 +1,51 @@
+{
+  "gitignored_or_local_only": [
+    {
+      "path": "target/",
+      "reason": "builds, laboratorios PostgreSQL, caches, worktrees"
+    },
+    {
+      "path": "apps/enterprise-web/node_modules/",
+      "reason": "dependencias npm"
+    },
+    {
+      "path": "apps/enterprise-web/dist/",
+      "reason": "build frontend"
+    },
+    {
+      "path": "apps/enterprise-web/test-results/",
+      "reason": "salidas Playwright"
+    },
+    {
+      "path": "labs/oidc/node_modules/",
+      "reason": "instalación local OIDC; issuer usa target/admission-f01-005"
+    },
+    {
+      "path": "**/__pycache__/",
+      "reason": "bytecode Python"
+    }
+  ],
+  "off_repo_preserved": [
+    {
+      "path": "/home/wundah/devops-digital-assets-backups/",
+      "reason": "bundles Git F01; no secretos listados"
+    },
+    {
+      "path": "/home/wundah/.local/share/devops-digital-assets-backups/",
+      "reason": "bundle Git temprano"
+    },
+    {
+      "path": "/home/wundah/devops-remote-control-artifacts-f02/",
+      "reason": "artefactos 2026-12-14 ajenos al árbol Git actual; no inspeccionar contenido sensible"
+    },
+    {
+      "path": "/home/wundah/dda-reconciliation-clean-001/",
+      "reason": "clon limpio de recuperación de esta misión"
+    },
+    {
+      "path": "/tmp/dda-clean-pg.akOt7J",
+      "reason": "cluster PostgreSQL aislado de recuperación; detenido"
+    }
+  ],
+  "secrets_policy": "No se hallaron .env, *.pem, *.key ni /private/ en la raíz. No se divulgan secretos de laboratorio."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "oidc-npm-ci-admitted-cache",
+  "command": [
+    "bash",
+    "-lc",
+    "cd labs/oidc && npm ci --offline --ignore-scripts --cache /home/wundah/devops-digital-assets/target/admission-f01-005/npm-cache"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:27:53Z",
+  "end_utc": "2026-12-31T20:27:54Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/oidc-npm-ci-admitted-cache.log",
+  "log_sha256": "d118d779e5fcda596fcfff6be2b4718344fba6ca588d9822d363a9b2d0191229"
+}

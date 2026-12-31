@@ -1,0 +1,19 @@
+COMMAND: bash -lc sha256sum target/release/institutional_api target/release/portal_wallet target/release/portal_quote target/release/frontend_identity target/release/examples/native_wallet_probe; echo --- recorded ---; cat evidence/f02-011/release.sha256
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:26:36Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+4d71468c8650a614009238a3d77d094b5a6d2c03d02fb505d30762c53c285a54  target/release/institutional_api
+20b2620b66da5188e8090c0aff682642e8110c133e27a77f28ddd7a250338298  target/release/portal_wallet
+00aad5f24e47546f5bc891840e0ad1e88d0e678c571fe90fdb8a1dec0c80369f  target/release/portal_quote
+0aeac0d2433c53e11cbb9c7a0ae809b8115197bae40b6dcfc3411ac0f24adeb3  target/release/frontend_identity
+5ec11e64c384e9a18a2cc45660946b887f82daaea1206755c68172f97d88d86b  target/release/examples/native_wallet_probe
+--- recorded ---
+4d71468c8650a614009238a3d77d094b5a6d2c03d02fb505d30762c53c285a54  target/release/institutional_api
+20b2620b66da5188e8090c0aff682642e8110c133e27a77f28ddd7a250338298  target/release/portal_wallet
+00aad5f24e47546f5bc891840e0ad1e88d0e678c571fe90fdb8a1dec0c80369f  target/release/portal_quote
+0aeac0d2433c53e11cbb9c7a0ae809b8115197bae40b6dcfc3411ac0f24adeb3  target/release/frontend_identity
+5ec11e64c384e9a18a2cc45660946b887f82daaea1206755c68172f97d88d86b  target/release/examples/native_wallet_probe
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:26:37Z

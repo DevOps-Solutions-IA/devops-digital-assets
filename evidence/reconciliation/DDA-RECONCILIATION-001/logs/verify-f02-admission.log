@@ -1,0 +1,10 @@
+COMMAND: python3 scripts/verify_f02_admission.py
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:34:57Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+usage: verify_f02_admission.py [-h] --candidate CANDIDATE
+verify_f02_admission.py: error: the following arguments are required: --candidate
+----- END -----
+EXIT: 2
+END_UTC: 2026-12-31T20:34:57Z

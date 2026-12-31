@@ -1,0 +1,13 @@
+{
+  "name": "env-versions",
+  "command": [
+    "bash",
+    "-lc",
+    "echo HOST=$(hostname); uname -a; cat /etc/os-release | head -5; echo RUSTC=$(rustc --version); echo CARGO=$(cargo --version); echo NODE=$(node --version); echo NPM=$(npm --version); echo PYTHON=$(python3 --version); echo PSQL=$(psql --version); echo PG18=$(/usr/lib/postgresql/18/bin/postgres --version); echo CHROMIUM=$(chromium --version); echo CAST=$(/home/wundah/.foundry/bin/cast --version); echo ANVIL=$(anvil --version | head -1); df -h / | tail -1"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:24:39Z",
+  "end_utc": "2026-12-31T20:24:41Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/env-versions.log",
+  "log_sha256": "7cef13684fc55368fed250d47c008024c738cb3177b348706a463705cf1f6455"
+}

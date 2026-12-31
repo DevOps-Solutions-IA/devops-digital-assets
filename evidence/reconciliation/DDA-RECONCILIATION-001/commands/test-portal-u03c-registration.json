@@ -1,0 +1,12 @@
+{
+  "name": "test-portal-u03c-registration",
+  "command": [
+    "bash",
+    "scripts/test_portal_u03c_registration.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:32:16Z",
+  "end_utc": "2026-12-31T20:32:21Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-registration.log",
+  "log_sha256": "98e2e54d131060b464e568428a83c90408ddedc365564950da3708865445fd21"
+}

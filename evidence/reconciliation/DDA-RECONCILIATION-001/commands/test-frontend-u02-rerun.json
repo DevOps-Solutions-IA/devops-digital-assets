@@ -1,0 +1,12 @@
+{
+  "name": "test-frontend-u02-rerun",
+  "command": [
+    "bash",
+    "scripts/test_frontend_u02.sh"
+  ],
+  "exit": 1,
+  "start_utc": "2026-12-31T20:31:42Z",
+  "end_utc": "2026-12-31T20:31:49Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-frontend-u02-rerun.log",
+  "log_sha256": "e14a4b0422f0f531dd66933507880681cbcd431cf93e4b2933036fcbb5ffcf8e"
+}

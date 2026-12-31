@@ -1,0 +1,12 @@
+{
+  "name": "test-settlement",
+  "command": [
+    "bash",
+    "scripts/test_settlement.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:28:48Z",
+  "end_utc": "2026-12-31T20:28:56Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-settlement.log",
+  "log_sha256": "e6ed53acee4b72463e6283eaa3ab49fccf0908f08cee3faf67b1f9163be5b3c5"
+}

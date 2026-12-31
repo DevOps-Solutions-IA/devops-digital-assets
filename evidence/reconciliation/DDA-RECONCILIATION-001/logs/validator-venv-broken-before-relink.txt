@@ -1,0 +1,16 @@
+UTC 2026-12-31T20:30:00Z
+CAUSE: /usr/bin/python3 now points to python3.14; venv was created for 3.13.12
+lrwxrwxrwx 1 wundah wundah  7 Dec 18 16:32 target/admission-f01-014/validator-venv/bin/python -> python3
+lrwxrwxrwx 1 wundah wundah 16 Dec 18 16:32 target/admission-f01-014/validator-venv/bin/python3 -> /usr/bin/python3
+lrwxrwxrwx 1 wundah wundah  7 Dec 18 16:32 target/admission-f01-014/validator-venv/bin/python3.13 -> python3
+--- pyvenv.cfg ---
+home = /usr/bin
+include-system-site-packages = false
+version = 3.13.12
+executable = /usr/bin/python3.13
+command = /usr/bin/python3 -m venv --without-pip /home/wundah/devops-digital-assets/target/admission-f01-014/validator-venv
+--- broken import ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import cryptography
+ModuleNotFoundError: No module named 'cryptography'

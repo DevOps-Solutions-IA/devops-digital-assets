@@ -1,0 +1,12 @@
+{
+  "name": "test-native-interop",
+  "command": [
+    "python3",
+    "scripts/test_native_wallet_interoperability.py"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:32:21Z",
+  "end_utc": "2026-12-31T20:32:22Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-native-interop.log",
+  "log_sha256": "afc053858629852c498b1391830f000b8c4e0d1d90c1e2aa86fcb4f03b7e1a41"
+}

@@ -1,0 +1,9 @@
+  main                                         64f4a91 [origin/main] F00: isolated financial lab governance and corporate design tokens
+  phase/f00-foundation                         0826cce [origin/phase/f00-foundation: ahead 1] F00: enterprise local master prompt, bilingual corporate stack and phase gates
+  phase/f01-financial-backend                  a2e7f82 F01 publish final local closure receipt with F02 blocked
+* phase/f02-enterprise-frontend                9e1a409 F02 checkpoint 011 D009 publication receipt
+  remotes/origin/HEAD                          -> origin/main
+  remotes/origin/main                          64f4a91 F00: isolated financial lab governance and corporate design tokens
+  remotes/origin/phase/f00-foundation          16844b4 F00: exact-money and balanced-journal laboratory proof with evidence
+  remotes/origin/phase/f01-financial-backend   a2e7f82 F01 publish final local closure receipt with F02 blocked
+  remotes/origin/phase/f02-enterprise-frontend 9e1a409 F02 checkpoint 011 D009 publication receipt

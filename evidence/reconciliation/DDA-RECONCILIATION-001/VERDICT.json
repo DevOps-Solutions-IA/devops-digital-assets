@@ -1,0 +1,40 @@
+{
+  "mission": "DDA-RECONCILIATION-001",
+  "utc": "2026-12-31T20:36:00Z",
+  "host": {
+    "hostname": "DESKTOP-TRKDQC9",
+    "os": "Kali GNU/Linux Rolling 2026.2",
+    "kernel": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "original_kali_wsl_host": true,
+    "local_remote_pending_for_missing_host": false
+  },
+  "candidate_sha": "9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a",
+  "journal_head": "ee964ca9c6213dd9b7e8722d3ba0a042b7a5d4ce16362418fbc0255e682950f7",
+  "decision": "NO_GO_REAL_FUNDS",
+  "reconciliation_finished": false,
+  "scopes": {
+    "git_parity_main": "GO",
+    "git_parity_f01": "GO",
+    "git_parity_f02": "GO",
+    "git_parity_f00_branch": "NO-GO",
+    "working_tree_versionable_f02": "GO",
+    "journal_checkpoint_integrity": "GO",
+    "backend_compile_and_unit": "GO",
+    "frontend_compile_and_unit": "GO",
+    "postgres_migrations_lab": "GO",
+    "f01_backend_suites_executed": "GO",
+    "u01_visual_e2e": "GO",
+    "u02_browser_current_tip": "NO-GO",
+    "u03c_full_schema_http_browser": "GO",
+    "u03b_historical_browser": "NO-GO",
+    "security_inventory_sbom_script": "NO-GO",
+    "native_crypto_offline": "GO",
+    "testnet_readonly_identity": "PARTIAL",
+    "clean_clone_compile_migrate": "GO",
+    "clean_clone_hardcoded_lab_scripts": "NO-GO",
+    "f02_phase_closure": "NO-GO",
+    "merge_main": "NO-GO",
+    "real_funds_production": "NO-GO",
+    "independent_external_certification": "NO-GO"
+  }
+}

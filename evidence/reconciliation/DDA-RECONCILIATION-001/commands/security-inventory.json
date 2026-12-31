@@ -1,0 +1,12 @@
+{
+  "name": "security-inventory",
+  "command": [
+    "python3",
+    "scripts/security_inventory.py"
+  ],
+  "exit": 1,
+  "start_utc": "2026-12-31T20:34:38Z",
+  "end_utc": "2026-12-31T20:34:38Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/security-inventory.log",
+  "log_sha256": "253c2b5b56e02dc19e7ad6608dedf4d148b747510c5e19531c86c13b101978d3"
+}

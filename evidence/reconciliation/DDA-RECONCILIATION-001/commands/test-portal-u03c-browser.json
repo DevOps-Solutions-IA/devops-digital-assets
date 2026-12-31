@@ -1,0 +1,13 @@
+{
+  "name": "test-portal-u03c-browser",
+  "command": [
+    "bash",
+    "scripts/test_portal_u03c.sh",
+    "--browser"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:33:09Z",
+  "end_utc": "2026-12-31T20:33:27Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-browser.log",
+  "log_sha256": "0112d3106e4d908d4506cb3744398ed982dafc5edfe6f93be7d9fbe6742b9a75"
+}

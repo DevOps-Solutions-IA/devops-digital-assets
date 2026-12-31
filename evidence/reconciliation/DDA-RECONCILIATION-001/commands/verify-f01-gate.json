@@ -1,0 +1,12 @@
+{
+  "name": "verify-f01-gate",
+  "command": [
+    "python3",
+    "scripts/verify_f01_gate.py"
+  ],
+  "exit": 2,
+  "start_utc": "2026-12-31T20:34:57Z",
+  "end_utc": "2026-12-31T20:34:57Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/verify-f01-gate.log",
+  "log_sha256": "e97d4fd04f3a49de9a7802acbc876de3463c4f252aebe7838650a85e7c49ff22"
+}

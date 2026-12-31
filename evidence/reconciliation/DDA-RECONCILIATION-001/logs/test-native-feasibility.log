@@ -1,0 +1,35 @@
+COMMAND: python3 scripts/test_native_wallet_protocol_feasibility.py
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:32:22Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+LAB ONLY; generated disposable keypairs; offline; NO funds, transactions, RPC or providers
+cast Version: 1.5.1-stable
+PASS Ethereum EIP-191 message signature bound to chain identifier
+PASS Ethereum altered chain denied
+PASS Polygon EIP-191 message signature bound to chain identifier
+PASS Polygon altered chain denied
+PASS BNB Smart Chain EIP-191 message signature bound to chain identifier
+PASS BNB Smart Chain altered chain denied
+PASS Arbitrum One EIP-191 message signature bound to chain identifier
+PASS Arbitrum One altered chain denied
+PASS Optimism EIP-191 message signature bound to chain identifier
+PASS Optimism altered chain denied
+PASS Base EIP-191 message signature bound to chain identifier
+PASS Base altered chain denied
+PASS Avalanche C-Chain EIP-191 message signature bound to chain identifier
+PASS Avalanche C-Chain altered chain denied
+PASS TRON native Base58Check address derived and checksum verified
+PASS TRON TIP-191 V2 recoverable signature (native prefix and digest)
+PASS TRON network substitution denied
+PASS TRON signature cannot pass Ethereum EIP-191 message validation
+PASS TRON altered challenge denied
+PASS Solana native Base58 public-address round trip
+PASS Solana actual Ed25519 signature verified using decoded native address
+PASS Solana tampered challenge denied
+PASS Solana different cluster denied
+TOTAL_NATIVE_PROTOCOL_CHECKS 23
+No user keys or addresses retained; no transaction signed; no funds broadcast. Offline protocol feasibility only; not portal or chain-state acceptance.
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:32:22Z

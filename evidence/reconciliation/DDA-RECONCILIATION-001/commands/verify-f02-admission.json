@@ -1,0 +1,12 @@
+{
+  "name": "verify-f02-admission",
+  "command": [
+    "python3",
+    "scripts/verify_f02_admission.py"
+  ],
+  "exit": 2,
+  "start_utc": "2026-12-31T20:34:57Z",
+  "end_utc": "2026-12-31T20:34:57Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/verify-f02-admission.log",
+  "log_sha256": "733f2d59628d263d8c4d1f8df42bf22c10add9e9e04e4a03e0d774f2be6ea3b3"
+}

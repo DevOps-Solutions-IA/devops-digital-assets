@@ -1,0 +1,13 @@
+{
+  "name": "frontend-unit-all",
+  "command": [
+    "bash",
+    "-lc",
+    "cd apps/enterprise-web && npx vitest run tests/unit.test.ts tests/portal.unit.test.ts tests/quotes.unit.test.ts tests/wallets.unit.test.ts tests/registrations.unit.test.ts"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:28:02Z",
+  "end_utc": "2026-12-31T20:28:03Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-unit-all.log",
+  "log_sha256": "91ba5a9c43c77ad8b9f844f59d72d5221ef8ba0238b59daf86783c606c6bdc05"
+}

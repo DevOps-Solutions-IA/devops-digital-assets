@@ -1,0 +1,14 @@
+{
+  "name": "cargo-test",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:24:56Z",
+  "end_utc": "2026-12-31T20:25:10Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-test.log",
+  "log_sha256": "28be74dd1d55510dcf8c973e5e9ddc4f5a1a198c3379fc26b049bad8ea72972d"
+}

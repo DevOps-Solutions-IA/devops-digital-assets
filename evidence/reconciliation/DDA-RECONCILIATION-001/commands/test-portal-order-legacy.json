@@ -1,0 +1,12 @@
+{
+  "name": "test-portal-order-legacy",
+  "command": [
+    "bash",
+    "scripts/test_portal_order_legacy.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:31:18Z",
+  "end_utc": "2026-12-31T20:31:21Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-order-legacy.log",
+  "log_sha256": "2e1dbbb7a8ecae4eb3d15807f7f8aeb58a15423150ddc3fd333a2b9522bcb66b"
+}

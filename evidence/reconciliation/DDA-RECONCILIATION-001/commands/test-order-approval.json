@@ -1,0 +1,12 @@
+{
+  "name": "test-order-approval",
+  "command": [
+    "bash",
+    "scripts/test_order_approval.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:29:04Z",
+  "end_utc": "2026-12-31T20:29:11Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-order-approval.log",
+  "log_sha256": "5ef88cb3286dc6f5118d7f7c838467200295fb1b72c3044e4b9ac313e5bec0ab"
+}

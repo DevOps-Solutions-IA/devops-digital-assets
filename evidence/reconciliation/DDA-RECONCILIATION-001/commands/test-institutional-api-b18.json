@@ -1,0 +1,14 @@
+{
+  "name": "test-institutional-api-b18",
+  "command": [
+    "env",
+    "DDA_B18_RECOVERY=1",
+    "bash",
+    "scripts/test_institutional_api.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:34:13Z",
+  "end_utc": "2026-12-31T20:34:38Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-institutional-api-b18.log",
+  "log_sha256": "0703eb3dfd9a053921b2a5953438613b7b8d30e2798890eebffe13b21c817e03"
+}

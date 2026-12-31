@@ -1,0 +1,59 @@
+COMMAND: bash -lc 
+set -euo pipefail
+PG=/usr/lib/postgresql/18/bin
+LAB=$(mktemp -d /tmp/dda-clean-pg.XXXXXX)
+chmod 700 "$LAB"
+mkdir "$LAB/socket"
+"$PG/initdb" -D "$LAB/data" --auth-local=peer --auth-host=reject --no-locale --encoding=UTF8 > "$LAB/initdb.log" 2>&1
+"$PG/pg_ctl" -D "$LAB/data" -l "$LAB/postgres.log" -o "-k $LAB/socket -h '' -p 55471" -w start
+export PGHOST="$LAB/socket" PGPORT=55471 PGDATABASE=postgres
+"$PG/psql" -X -v ON_ERROR_STOP=1 -Atc "select version()"
+for f in database/migrations/*.sql; do
+  echo APPLY "$f"
+  "$PG/psql" -X -v ON_ERROR_STOP=1 -f "$f" >/dev/null
+done
+echo MIGRATIONS_APPLIED $(ls database/migrations/*.sql | wc -l)
+"$PG/psql" -X -Atc "select count(*) from information_schema.tables where table_schema not in ('pg_catalog','information_schema')"
+"$PG/pg_ctl" -D "$LAB/data" -m fast -w stop
+echo LAB_PRESERVED "$LAB"
+
+CWD: /home/wundah/dda-reconciliation-clean-001
+START_UTC: 2026-12-31T20:35:42Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+waiting for server to start.... done
+server started
+PostgreSQL 18.4 (Debian 18.4-1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 15.2.0-17) 15.2.0, 64-bit
+APPLY database/migrations/0001_ledger.sql
+APPLY database/migrations/0002_restricted_ledger.sql
+APPLY database/migrations/0003_compliance_review.sql
+APPLY database/migrations/0004_oidc_session_binding.sql
+APPLY database/migrations/0005_compliance_intent.sql
+APPLY database/migrations/0006_order_approval.sql
+APPLY database/migrations/0007_lab_funding_settlement.sql
+APPLY database/migrations/0008_lab_lifecycle.sql
+APPLY database/migrations/0009_lab_policy_registry.sql
+APPLY database/migrations/0010_financial_audit.sql
+APPLY database/migrations/0011_financial_replay_documents.sql
+APPLY database/migrations/0012_local_controls.sql
+APPLY database/migrations/0013_statements.sql
+APPLY database/migrations/0014_statement_review.sql
+APPLY database/migrations/0015_refresh_authority.sql
+APPLY database/migrations/0016_login_wait.sql
+APPLY database/migrations/0017_adverse_statement.sql
+APPLY database/migrations/0018_institutional_api.sql
+APPLY database/migrations/0019_observability.sql
+APPLY database/migrations/0020_web_session.sql
+APPLY database/migrations/0021_portal_read.sql
+APPLY database/migrations/0022_portal_quotes.sql
+APPLY database/migrations/0023_portal_wallets.sql
+APPLY database/migrations/0024_portal_order_wallet_proof.sql
+APPLY database/migrations/0025_portal_wallet_registration.sql
+MIGRATIONS_APPLIED 25
+63
+waiting for server to shut down.... done
+server stopped
+LAB_PRESERVED /tmp/dda-clean-pg.akOt7J
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:35:44Z

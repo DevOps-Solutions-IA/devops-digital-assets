@@ -1,0 +1,31 @@
+{
+  "observed_utc": "2026-12-31T20:36:06.903455+00:00",
+  "refs": {
+    "main": {
+      "local": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+      "remote": "64f4a9184918d25bb45ab8d1828ba32f47fb9a09",
+      "match": true,
+      "unpublished_local_commits": null
+    },
+    "phase/f00-foundation": {
+      "local": "0826cce860245c4c16a9fe5bef123d58d0bc3c95",
+      "remote": "16844b438afa7c0aa160458f5e59fc7c0b7e0833",
+      "match": false,
+      "unpublished_local_commits": null,
+      "ahead": 1,
+      "behind": 0
+    },
+    "phase/f01-financial-backend": {
+      "local": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+      "remote": "a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44",
+      "match": true,
+      "unpublished_local_commits": null
+    },
+    "phase/f02-enterprise-frontend": {
+      "local": "9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a",
+      "remote": "9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a",
+      "match": true,
+      "unpublished_local_commits": null
+    }
+  }
+}

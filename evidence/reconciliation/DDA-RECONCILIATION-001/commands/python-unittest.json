@@ -1,0 +1,17 @@
+{
+  "name": "python-unittest",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:25:10Z",
+  "end_utc": "2026-12-31T20:26:24Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/python-unittest.log",
+  "log_sha256": "0a7224bb86991bfe43622a6ff91344dcbf28c13929409eaf6ed7d03e19b1d221"
+}

@@ -1,0 +1,785 @@
+[
+  {
+    "name": "cargo-clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:24:47Z",
+    "end_utc": "2026-12-31T20:24:52Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-clippy.log",
+    "log_sha256": "029eaaca3a222058be083afe432dcb7da104e8072d820af47f76d7b251dba78c"
+  },
+  {
+    "name": "cargo-fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:24:47Z",
+    "end_utc": "2026-12-31T20:24:47Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-fmt.log",
+    "log_sha256": "aedef54655439889d403d5448003fc2de70c1065d0d353a354cdaadc9d9884c1"
+  },
+  {
+    "name": "cargo-release",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--offline",
+      "--bins",
+      "--examples"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:26:24Z",
+    "end_utc": "2026-12-31T20:26:36Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-release.log",
+    "log_sha256": "d1aa98ebe7d32969c9dedcef34e9ccdb86d4f3f7fc79f1b24d0dfffc13bf9823"
+  },
+  {
+    "name": "cargo-test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:24:56Z",
+    "end_utc": "2026-12-31T20:25:10Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-test.log",
+    "log_sha256": "28be74dd1d55510dcf8c973e5e9ddc4f5a1a198c3379fc26b049bad8ea72972d"
+  },
+  {
+    "name": "clean-cargo-fetch",
+    "command": [
+      "cargo",
+      "fetch",
+      "--locked"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:35:09Z",
+    "end_utc": "2026-12-31T20:35:15Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-cargo-fetch.log",
+    "log_sha256": "0dbd447a24c9aba56ad645da2967a11bf1333d42d7d4d365cc871b85486f98f6"
+  },
+  {
+    "name": "clean-cargo-fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:35:30Z",
+    "end_utc": "2026-12-31T20:35:30Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-cargo-fmt.log",
+    "log_sha256": "e041c08a2c079a4945458e76bba5a0b060e0e05615bf3a8312b022345f028983"
+  },
+  {
+    "name": "clean-cargo-test",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:35:15Z",
+    "end_utc": "2026-12-31T20:35:30Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-cargo-test.log",
+    "log_sha256": "a8c048159ca4bc10624faeee823432e286377fd22de6ce68851d54d2304fa304"
+  },
+  {
+    "name": "clean-clone",
+    "command": [
+      "git",
+      "clone",
+      "--branch",
+      "phase/f02-enterprise-frontend",
+      "--single-branch",
+      "https://github.com/DevOps-Solutions-IA/devops-digital-assets.git",
+      "/home/wundah/dda-reconciliation-clean-001"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:34:57Z",
+    "end_utc": "2026-12-31T20:34:59Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-clone.log",
+    "log_sha256": "39a2ac5ac14555176c237cb318756fc1023ce9fa482d0eee1fa8f06f4b9f670b"
+  },
+  {
+    "name": "clean-npm-frontend",
+    "command": [
+      "bash",
+      "-lc",
+      "cd apps/enterprise-web && npm ci --ignore-scripts && npm run lint && npm test && npm run build"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:35:30Z",
+    "end_utc": "2026-12-31T20:35:38Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-npm-frontend.log",
+    "log_sha256": "cf679cb28ccea9c739ddb5ea59baca5d5fe055c261e0493f521d769979f284a0"
+  },
+  {
+    "name": "clean-path-hardcoded-lab",
+    "command": [
+      "bash",
+      "scripts/test_postgres_lab.sh"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:35:42Z",
+    "end_utc": "2026-12-31T20:35:42Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-path-hardcoded-lab.log",
+    "log_sha256": "2382f7b4e6527686723794732b7395ec0763f479057971ba04c6836cfd937abe"
+  },
+  {
+    "name": "clean-postgres-migrations",
+    "command": [
+      "bash",
+      "-lc",
+      "\nset -euo pipefail\nPG=/usr/lib/postgresql/18/bin\nLAB=$(mktemp -d /tmp/dda-clean-pg.XXXXXX)\nchmod 700 \"$LAB\"\nmkdir \"$LAB/socket\"\n\"$PG/initdb\" -D \"$LAB/data\" --auth-local=peer --auth-host=reject --no-locale --encoding=UTF8 > \"$LAB/initdb.log\" 2>&1\n\"$PG/pg_ctl\" -D \"$LAB/data\" -l \"$LAB/postgres.log\" -o \"-k $LAB/socket -h '' -p 55471\" -w start\nexport PGHOST=\"$LAB/socket\" PGPORT=55471 PGDATABASE=postgres\n\"$PG/psql\" -X -v ON_ERROR_STOP=1 -Atc \"select version()\"\nfor f in database/migrations/*.sql; do\n  echo APPLY \"$f\"\n  \"$PG/psql\" -X -v ON_ERROR_STOP=1 -f \"$f\" >/dev/null\ndone\necho MIGRATIONS_APPLIED $(ls database/migrations/*.sql | wc -l)\n\"$PG/psql\" -X -Atc \"select count(*) from information_schema.tables where table_schema not in ('pg_catalog','information_schema')\"\n\"$PG/pg_ctl\" -D \"$LAB/data\" -m fast -w stop\necho LAB_PRESERVED \"$LAB\"\n"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:35:42Z",
+    "end_utc": "2026-12-31T20:35:44Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-postgres-migrations.log",
+    "log_sha256": "a259d10fafca5d986b69c662a7c23f082b91ff37d1d8853d6d7e25d1fb5a692e"
+  },
+  {
+    "name": "env-versions",
+    "command": [
+      "bash",
+      "-lc",
+      "echo HOST=$(hostname); uname -a; cat /etc/os-release | head -5; echo RUSTC=$(rustc --version); echo CARGO=$(cargo --version); echo NODE=$(node --version); echo NPM=$(npm --version); echo PYTHON=$(python3 --version); echo PSQL=$(psql --version); echo PG18=$(/usr/lib/postgresql/18/bin/postgres --version); echo CHROMIUM=$(chromium --version); echo CAST=$(/home/wundah/.foundry/bin/cast --version); echo ANVIL=$(anvil --version | head -1); df -h / | tail -1"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:24:39Z",
+    "end_utc": "2026-12-31T20:24:41Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/env-versions.log",
+    "log_sha256": "7cef13684fc55368fed250d47c008024c738cb3177b348706a463705cf1f6455"
+  },
+  {
+    "name": "frontend-build",
+    "command": [
+      "bash",
+      "-lc",
+      "cd apps/enterprise-web && npm run build"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:27:02Z",
+    "end_utc": "2026-12-31T20:27:11Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-build.log",
+    "log_sha256": "ff9907aa995651dc3bb3c69656a9b09d566f797d7a0bdeeaffb2d67198804aef"
+  },
+  {
+    "name": "frontend-lint",
+    "command": [
+      "bash",
+      "-lc",
+      "cd apps/enterprise-web && npm run lint"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:26:57Z",
+    "end_utc": "2026-12-31T20:26:58Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-lint.log",
+    "log_sha256": "fc1054b33582c3be7e04a46bde5bb8dad820855e040cc9dc2ec2d399bd19d4fd"
+  },
+  {
+    "name": "frontend-npm-ci",
+    "command": [
+      "bash",
+      "-lc",
+      "cd apps/enterprise-web && npm ci --offline --ignore-scripts"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:26:45Z",
+    "end_utc": "2026-12-31T20:26:57Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-npm-ci.log",
+    "log_sha256": "a0016f9a1bbf8e2774637501bc6aeecc7fbc6d5a02121c2208931354b5674ead"
+  },
+  {
+    "name": "frontend-unit-all",
+    "command": [
+      "bash",
+      "-lc",
+      "cd apps/enterprise-web && npx vitest run tests/unit.test.ts tests/portal.unit.test.ts tests/quotes.unit.test.ts tests/wallets.unit.test.ts tests/registrations.unit.test.ts"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:28:02Z",
+    "end_utc": "2026-12-31T20:28:03Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-unit-all.log",
+    "log_sha256": "91ba5a9c43c77ad8b9f844f59d72d5221ef8ba0238b59daf86783c606c6bdc05"
+  },
+  {
+    "name": "frontend-unit",
+    "command": [
+      "bash",
+      "-lc",
+      "cd apps/enterprise-web && npm test"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:26:58Z",
+    "end_utc": "2026-12-31T20:27:02Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-unit.log",
+    "log_sha256": "609834986fc135836cbc9b88c243ba253be422dcedf022f67e9ec665c4e47e5b"
+  },
+  {
+    "name": "oidc-npm-ci-admitted-cache",
+    "command": [
+      "bash",
+      "-lc",
+      "cd labs/oidc && npm ci --offline --ignore-scripts --cache /home/wundah/devops-digital-assets/target/admission-f01-005/npm-cache"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:27:53Z",
+    "end_utc": "2026-12-31T20:27:54Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/oidc-npm-ci-admitted-cache.log",
+    "log_sha256": "d118d779e5fcda596fcfff6be2b4718344fba6ca588d9822d363a9b2d0191229"
+  },
+  {
+    "name": "oidc-npm-ci",
+    "command": [
+      "bash",
+      "-lc",
+      "cd labs/oidc && npm ci --offline --ignore-scripts"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:27:11Z",
+    "end_utc": "2026-12-31T20:27:12Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/oidc-npm-ci.log",
+    "log_sha256": "19d65ca98d11003bca341e4dd3d222668e23b0a16e6509c6b07b836505e10190"
+  },
+  {
+    "name": "phasectl-plan-f02",
+    "command": [
+      "python3",
+      "scripts/phasectl.py",
+      "plan",
+      "F02"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:34:38Z",
+    "end_utc": "2026-12-31T20:34:38Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/phasectl-plan-f02.log",
+    "log_sha256": "df7c52e1015e09af74892ed495148390fc3538ca4d6a95e18baa18e5674c40de"
+  },
+  {
+    "name": "projectctl-resume",
+    "command": [
+      "python3",
+      "scripts/projectctl.py",
+      "resume"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:24:43Z",
+    "end_utc": "2026-12-31T20:24:45Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/projectctl-resume.log",
+    "log_sha256": "3b9bee89d9cbef6c1e45c04e936f4d4ee6f4aacbb8bedfdf10ae8b5fbf07b075"
+  },
+  {
+    "name": "projectctl-verify",
+    "command": [
+      "python3",
+      "scripts/projectctl.py",
+      "verify"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:24:41Z",
+    "end_utc": "2026-12-31T20:24:43Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/projectctl-verify.log",
+    "log_sha256": "5ea2262efb3d34f21ad654cdd276723e2b31937deecf95e9f48a1b2978f61102"
+  },
+  {
+    "name": "python-unittest",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:25:10Z",
+    "end_utc": "2026-12-31T20:26:24Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/python-unittest.log",
+    "log_sha256": "0a7224bb86991bfe43622a6ff91344dcbf28c13929409eaf6ed7d03e19b1d221"
+  },
+  {
+    "name": "release-hashes",
+    "command": [
+      "bash",
+      "-lc",
+      "sha256sum target/release/institutional_api target/release/portal_wallet target/release/portal_quote target/release/frontend_identity target/release/examples/native_wallet_probe; echo --- recorded ---; cat evidence/f02-011/release.sha256"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:26:36Z",
+    "end_utc": "2026-12-31T20:26:37Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/release-hashes.log",
+    "log_sha256": "9d85119dcd7448908f588e148f62ce823f1865bdc76d990d27885c2554d911d7"
+  },
+  {
+    "name": "security-inventory",
+    "command": [
+      "python3",
+      "scripts/security_inventory.py"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:34:38Z",
+    "end_utc": "2026-12-31T20:34:38Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/security-inventory.log",
+    "log_sha256": "253c2b5b56e02dc19e7ad6608dedf4d148b747510c5e19531c86c13b101978d3"
+  },
+  {
+    "name": "test-compliance-intent",
+    "command": [
+      "bash",
+      "scripts/test_compliance_intent.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:29:14Z",
+    "end_utc": "2026-12-31T20:29:22Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-compliance-intent.log",
+    "log_sha256": "304642f8095757214f978237120e031d0d44c96505ff5570d0edb1183f48b43a"
+  },
+  {
+    "name": "test-financial-closure",
+    "command": [
+      "env",
+      "DDA_B19_FULL_SCHEMA=1",
+      "bash",
+      "scripts/test_financial_closure.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:30:16Z",
+    "end_utc": "2026-12-31T20:30:22Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-financial-closure.log",
+    "log_sha256": "93cff4398046a9ff5fe394eef1a07f104403290578b32378d6790452f81da51c"
+  },
+  {
+    "name": "test-frontend-u01",
+    "command": [
+      "bash",
+      "scripts/test_frontend_u01.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:30:51Z",
+    "end_utc": "2026-12-31T20:31:04Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-frontend-u01.log",
+    "log_sha256": "1acb89ff9d1484d6a9a0491773a572d98e347d3815dd7e00ac49e8f49b355834"
+  },
+  {
+    "name": "test-frontend-u02-rerun",
+    "command": [
+      "bash",
+      "scripts/test_frontend_u02.sh"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:31:42Z",
+    "end_utc": "2026-12-31T20:31:49Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-frontend-u02-rerun.log",
+    "log_sha256": "e14a4b0422f0f531dd66933507880681cbcd431cf93e4b2933036fcbb5ffcf8e"
+  },
+  {
+    "name": "test-frontend-u02",
+    "command": [
+      "bash",
+      "scripts/test_frontend_u02.sh"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:31:04Z",
+    "end_utc": "2026-12-31T20:31:15Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-frontend-u02.log",
+    "log_sha256": "9d399167b19d76f1d7b7822a6634ab85f54644de8f68bbfb7a7f8bcd438958ca"
+  },
+  {
+    "name": "test-institutional-api-b18",
+    "command": [
+      "env",
+      "DDA_B18_RECOVERY=1",
+      "bash",
+      "scripts/test_institutional_api.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:34:13Z",
+    "end_utc": "2026-12-31T20:34:38Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-institutional-api-b18.log",
+    "log_sha256": "0703eb3dfd9a053921b2a5953438613b7b8d30e2798890eebffe13b21c817e03"
+  },
+  {
+    "name": "test-institutional-api",
+    "command": [
+      "bash",
+      "scripts/test_institutional_api.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:30:25Z",
+    "end_utc": "2026-12-31T20:30:51Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-institutional-api.log",
+    "log_sha256": "24ff8372f9aaf73d79c27244078fdb59fb4af79a8c0075d4150871fce201f2e9"
+  },
+  {
+    "name": "test-lifecycle-integrated",
+    "command": [
+      "bash",
+      "scripts/test_lifecycle_integrated.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:29:22Z",
+    "end_utc": "2026-12-31T20:29:28Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-lifecycle-integrated.log",
+    "log_sha256": "e5aa68d3e870e2cab37f18e49b7fa0d43eac7f7625944dd76479299ffcf693e0"
+  },
+  {
+    "name": "test-native-feasibility",
+    "command": [
+      "python3",
+      "scripts/test_native_wallet_protocol_feasibility.py"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:32:22Z",
+    "end_utc": "2026-12-31T20:32:22Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-native-feasibility.log",
+    "log_sha256": "f788f0dcfd9193a19241b2351b308d815a4337684231b9f975a7907baf556c10"
+  },
+  {
+    "name": "test-native-interop",
+    "command": [
+      "python3",
+      "scripts/test_native_wallet_interoperability.py"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:32:21Z",
+    "end_utc": "2026-12-31T20:32:22Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-native-interop.log",
+    "log_sha256": "afc053858629852c498b1391830f000b8c4e0d1d90c1e2aa86fcb4f03b7e1a41"
+  },
+  {
+    "name": "test-oidc-binding-rerun",
+    "command": [
+      "bash",
+      "scripts/test_oidc_binding.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:30:03Z",
+    "end_utc": "2026-12-31T20:30:08Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-oidc-binding-rerun.log",
+    "log_sha256": "eb50273d230c1b64e2b4cebd0bbd78074a064c8f7c606953edd17e8247686555"
+  },
+  {
+    "name": "test-oidc-binding",
+    "command": [
+      "bash",
+      "scripts/test_oidc_binding.sh"
+    ],
+    "exit": 101,
+    "start_utc": "2026-12-31T20:28:56Z",
+    "end_utc": "2026-12-31T20:29:00Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-oidc-binding.log",
+    "log_sha256": "865e457a375f7502c3170be6957b152ec009dc5efba91cac3d466079d3cd0206"
+  },
+  {
+    "name": "test-oidc-http-rerun",
+    "command": [
+      "bash",
+      "scripts/test_oidc_http.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:30:08Z",
+    "end_utc": "2026-12-31T20:30:16Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-oidc-http-rerun.log",
+    "log_sha256": "384cb0f5c1413628766cb222a27865e447492a6851a19d968e8d2d281cb6b9ae"
+  },
+  {
+    "name": "test-oidc-http",
+    "command": [
+      "bash",
+      "scripts/test_oidc_http.sh"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:29:00Z",
+    "end_utc": "2026-12-31T20:29:04Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-oidc-http.log",
+    "log_sha256": "81744a8e277b17e1eb0f07ad868de5c476a2268876e3dbcee9f902e1152d0f4e"
+  },
+  {
+    "name": "test-oidc-signatures",
+    "command": [
+      "python3",
+      "scripts/test_oidc_signatures.py"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:30:16Z",
+    "end_utc": "2026-12-31T20:30:16Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-oidc-signatures.log",
+    "log_sha256": "50afeb42dc6005595a66af738ac903e03f7208666cf3da0713e3327f09ce75f7"
+  },
+  {
+    "name": "test-order-approval",
+    "command": [
+      "bash",
+      "scripts/test_order_approval.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:29:04Z",
+    "end_utc": "2026-12-31T20:29:11Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-order-approval.log",
+    "log_sha256": "5ef88cb3286dc6f5118d7f7c838467200295fb1b72c3044e4b9ac313e5bec0ab"
+  },
+  {
+    "name": "test-policy-registry",
+    "command": [
+      "bash",
+      "scripts/test_policy_registry.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:29:11Z",
+    "end_utc": "2026-12-31T20:29:14Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-policy-registry.log",
+    "log_sha256": "9aec7ed92764f5b2ad680715317931389c1b967a8e91e144ea7349432be661da"
+  },
+  {
+    "name": "test-portal-order-legacy",
+    "command": [
+      "bash",
+      "scripts/test_portal_order_legacy.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:31:18Z",
+    "end_utc": "2026-12-31T20:31:21Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-order-legacy.log",
+    "log_sha256": "2e1dbbb7a8ecae4eb3d15807f7f8aeb58a15423150ddc3fd333a2b9522bcb66b"
+  },
+  {
+    "name": "test-portal-u03a-browser",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03a.sh",
+      "--browser"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:32:56Z",
+    "end_utc": "2026-12-31T20:33:09Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03a-browser.log",
+    "log_sha256": "89f9f72c65c4663a23ebace2f36bbbadeb85d107a8c461ae25e7977eae7ffdf1"
+  },
+  {
+    "name": "test-portal-u03a",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03a.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:31:15Z",
+    "end_utc": "2026-12-31T20:31:18Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03a.log",
+    "log_sha256": "30092a397bc31d17542c193786020c0c2026dd6cb5a470de957e0d9a8d70aec7"
+  },
+  {
+    "name": "test-portal-u03b",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03b.sh"
+    ],
+    "exit": 1,
+    "start_utc": "2026-12-31T20:31:56Z",
+    "end_utc": "2026-12-31T20:32:08Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03b.log",
+    "log_sha256": "6c646eb133776c6ae930a940273b05634be50fdc7994b8dcee455f5244e1f226"
+  },
+  {
+    "name": "test-portal-u03c-browser",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03c.sh",
+      "--browser"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:33:09Z",
+    "end_utc": "2026-12-31T20:33:27Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-browser.log",
+    "log_sha256": "0112d3106e4d908d4506cb3744398ed982dafc5edfe6f93be7d9fbe6742b9a75"
+  },
+  {
+    "name": "test-portal-u03c-order-browser",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03c_order.sh",
+      "--browser"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:33:27Z",
+    "end_utc": "2026-12-31T20:33:47Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-order-browser.log",
+    "log_sha256": "a9e45bc0a5a2adbdfe5d407a30499180370de3b3559a8d5da7eb1d95c9685035"
+  },
+  {
+    "name": "test-portal-u03c-order",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03c_order.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:32:11Z",
+    "end_utc": "2026-12-31T20:32:16Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-order.log",
+    "log_sha256": "b1dce58924b1ea9510541761becc808035436ba2799c199556c78c002eac873c"
+  },
+  {
+    "name": "test-portal-u03c-registration-browser",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03c_registration.sh",
+      "--browser"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:33:47Z",
+    "end_utc": "2026-12-31T20:34:13Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-registration-browser.log",
+    "log_sha256": "39a622465abbfefda5effa1f95db02b6357afde69764a18d5404c2a08e9e21a8"
+  },
+  {
+    "name": "test-portal-u03c-registration",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03c_registration.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:32:16Z",
+    "end_utc": "2026-12-31T20:32:21Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-registration.log",
+    "log_sha256": "98e2e54d131060b464e568428a83c90408ddedc365564950da3708865445fd21"
+  },
+  {
+    "name": "test-portal-u03c",
+    "command": [
+      "bash",
+      "scripts/test_portal_u03c.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:32:08Z",
+    "end_utc": "2026-12-31T20:32:11Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c.log",
+    "log_sha256": "49d55cc9cb19cb6ddd1f8c20164dcd72f97c60b803166f1ced8681928594cd69"
+  },
+  {
+    "name": "test-postgres-lab",
+    "command": [
+      "bash",
+      "scripts/test_postgres_lab.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:28:07Z",
+    "end_utc": "2026-12-31T20:28:16Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-postgres-lab.log",
+    "log_sha256": "bc6aa87a15c2a3a1593cb541546afe792d321f3e987904fe23607b9e2c40193b"
+  },
+  {
+    "name": "test-postgres-residual",
+    "command": [
+      "bash",
+      "scripts/test_postgres_residual.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:28:16Z",
+    "end_utc": "2026-12-31T20:28:33Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-postgres-residual.log",
+    "log_sha256": "3edf8060df03c8a3d2d47f3ae3e1e8721f8c5c6afd2ff620a8d304b6d2e5b482"
+  },
+  {
+    "name": "test-rust-postgres",
+    "command": [
+      "bash",
+      "scripts/test_rust_postgres.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:28:33Z",
+    "end_utc": "2026-12-31T20:28:48Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-rust-postgres.log",
+    "log_sha256": "3100f0a6f2da2c836f286ea68d82e39e7a6e1b6348c8c14413eab2b516a18f25"
+  },
+  {
+    "name": "test-settlement",
+    "command": [
+      "bash",
+      "scripts/test_settlement.sh"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:28:48Z",
+    "end_utc": "2026-12-31T20:28:56Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-settlement.log",
+    "log_sha256": "e6ed53acee4b72463e6283eaa3ab49fccf0908f08cee3faf67b1f9163be5b3c5"
+  },
+  {
+    "name": "testnet-five-identities",
+    "command": [
+      "python3",
+      "evidence/f02-011/testnet-initial.py"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:34:56Z",
+    "end_utc": "2026-12-31T20:34:57Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/testnet-five-identities.log",
+    "log_sha256": "d80f346d385e5a18ab90dc1e2cb4200ece023779689d5136eeebf6f8b0cee903"
+  },
+  {
+    "name": "testnet-identity-readonly",
+    "command": [
+      "python3",
+      "evidence/f02-011/testnet-final.py"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:34:38Z",
+    "end_utc": "2026-12-31T20:34:38Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/testnet-identity-readonly.log",
+    "log_sha256": "99c7d274e69a1ac4d1f1613fe0653060154c1fad4c37b3c3268bf4be5bb6f689"
+  },
+  {
+    "name": "verify-f01-gate",
+    "command": [
+      "python3",
+      "scripts/verify_f01_gate.py"
+    ],
+    "exit": 2,
+    "start_utc": "2026-12-31T20:34:57Z",
+    "end_utc": "2026-12-31T20:34:57Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/verify-f01-gate.log",
+    "log_sha256": "e97d4fd04f3a49de9a7802acbc876de3463c4f252aebe7838650a85e7c49ff22"
+  },
+  {
+    "name": "verify-f02-admission",
+    "command": [
+      "python3",
+      "scripts/verify_f02_admission.py"
+    ],
+    "exit": 2,
+    "start_utc": "2026-12-31T20:34:57Z",
+    "end_utc": "2026-12-31T20:34:57Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/verify-f02-admission.log",
+    "log_sha256": "733f2d59628d263d8c4d1f8df42bf22c10add9e9e04e4a03e0d774f2be6ea3b3"
+  },
+  {
+    "name": "verify-governance",
+    "command": [
+      "python3",
+      "scripts/verify_governance.py"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-31T20:24:45Z",
+    "end_utc": "2026-12-31T20:24:46Z",
+    "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/verify-governance.log",
+    "log_sha256": "4101b21ae7b5b182aa0eee069528401a8817708da69d969ce1d8c20ad44aba07"
+  }
+]

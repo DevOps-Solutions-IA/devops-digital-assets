@@ -1,0 +1,18 @@
+{
+  "name": "cargo-clippy",
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:24:47Z",
+  "end_utc": "2026-12-31T20:24:52Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-clippy.log",
+  "log_sha256": "029eaaca3a222058be083afe432dcb7da104e8072d820af47f76d7b251dba78c"
+}

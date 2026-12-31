@@ -1,0 +1,8 @@
+worktree /home/wundah/devops-digital-assets
+HEAD 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+branch refs/heads/phase/f02-enterprise-frontend
+
+worktree /home/wundah/devops-digital-assets/target/worktrees/f02-u03d-agy-20261226
+HEAD d35e4b52f14fb3bd1bc41eb53339ab24f6eb1607
+detached
+

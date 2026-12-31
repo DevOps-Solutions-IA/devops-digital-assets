@@ -1,0 +1,13 @@
+{
+  "name": "frontend-lint",
+  "command": [
+    "bash",
+    "-lc",
+    "cd apps/enterprise-web && npm run lint"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:26:57Z",
+  "end_utc": "2026-12-31T20:26:58Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/frontend-lint.log",
+  "log_sha256": "fc1054b33582c3be7e04a46bde5bb8dad820855e040cc9dc2ec2d399bd19d4fd"
+}

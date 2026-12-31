@@ -1,0 +1,12 @@
+{
+  "name": "test-postgres-lab",
+  "command": [
+    "bash",
+    "scripts/test_postgres_lab.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:28:07Z",
+  "end_utc": "2026-12-31T20:28:16Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-postgres-lab.log",
+  "log_sha256": "bc6aa87a15c2a3a1593cb541546afe792d321f3e987904fe23607b9e2c40193b"
+}

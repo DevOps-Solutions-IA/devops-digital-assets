@@ -1,0 +1,10 @@
+COMMAND: python3 scripts/verify_governance.py
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:24:45Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+PASS: local gates, 37 contracts, ES/EN, brand, checkpoint; no external certification
+PASS: journal event 47; 60 historical artifact seals
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:24:46Z

@@ -1,0 +1,12 @@
+{
+  "name": "test-oidc-binding-rerun",
+  "command": [
+    "bash",
+    "scripts/test_oidc_binding.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:30:03Z",
+  "end_utc": "2026-12-31T20:30:08Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-oidc-binding-rerun.log",
+  "log_sha256": "eb50273d230c1b64e2b4cebd0bbd78074a064c8f7c606953edd17e8247686555"
+}

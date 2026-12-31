@@ -1,0 +1,12 @@
+{
+  "name": "clean-path-hardcoded-lab",
+  "command": [
+    "bash",
+    "scripts/test_postgres_lab.sh"
+  ],
+  "exit": 1,
+  "start_utc": "2026-12-31T20:35:42Z",
+  "end_utc": "2026-12-31T20:35:42Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-path-hardcoded-lab.log",
+  "log_sha256": "2382f7b4e6527686723794732b7395ec0763f479057971ba04c6836cfd937abe"
+}

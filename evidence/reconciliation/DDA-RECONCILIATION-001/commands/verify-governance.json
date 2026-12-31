@@ -1,0 +1,12 @@
+{
+  "name": "verify-governance",
+  "command": [
+    "python3",
+    "scripts/verify_governance.py"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:24:45Z",
+  "end_utc": "2026-12-31T20:24:46Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/verify-governance.log",
+  "log_sha256": "4101b21ae7b5b182aa0eee069528401a8817708da69d969ce1d8c20ad44aba07"
+}

@@ -1,0 +1,8 @@
+COMMAND: cargo fmt --check
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:24:47Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:24:47Z

@@ -1,0 +1,13 @@
+COMMAND: python3 scripts/security_inventory.py
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:34:38Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+Traceback (most recent call last):
+  File "/home/wundah/devops-digital-assets/scripts/security_inventory.py", line 69, in <module>
+    add("cargo",name,v,licenses[name,v],ref,[{"alg":"SHA-256","content":p["checksum"]}],"backend-lock")
+                       ~~~~~~~~^^^^^^^^
+KeyError: ('arrayvec', '0.7.9')
+----- END -----
+EXIT: 1
+END_UTC: 2026-12-31T20:34:38Z

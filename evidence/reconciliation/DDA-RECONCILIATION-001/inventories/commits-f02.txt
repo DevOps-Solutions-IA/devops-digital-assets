@@ -1,0 +1,85 @@
+9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a F02 checkpoint 011 D009 publication receipt
+72410fcbd291dd9963e52a134f93af2db293c90a F02 checkpoint 011 partial native cryptography and real testnet identities reviewed
+45ae6d90c9f6fad8d0524e79ccbf6207f3d847ac F02-011 native cryptographic control and testnet identity evidence
+d35e4b52f14fb3bd1bc41eb53339ab24f6eb1607 F02 checkpoint 010 D011 publication receipt
+1d170b38779685bb9accce340cbe3c08adcb3f00 F02 checkpoint 010 D011 owner rule reviewed and native feasibility
+178eaf0a5686ef3f2ec88c81bab91a9e74e4fe6b D011 enforce real validation first in Master Prompt V3
+3cce5b28685d395037d7c12abef5877c0c811c67 F02 checkpoint 009 D009 publication receipt
+243636888b8037db339bb4fdb6d1c1ee3392ed11 F02 checkpoint 009 U03C complete separate review
+bb3b8c217a4b6b34cd3d6b842ec6c1028ee3742c F02 U03C align registration pagination contract with verified BFF
+4b50cdda86a4570839aa2c96e70473260fda462e F02 U03C complete laboratory wallet admission and order authorization
+ca867c741ad66fd3a2d8114498ad96dc15b81c40 F02 checkpoint 008 D009 publication receipt
+d1a2c0de5f980597cb05fb4de8e44765bd25ce6b F02 checkpoint 008 partial U03C reviewed
+e5ceddffd83143df7b50cae4ebcff758fb08e75d F02 U03C laboratory wallet control and read-only funding projection
+9be381759b8bd3868d977dc1aa2d09363d0ac73b F02 checkpoint 007 D009 publication receipt
+3991fb79a818a0ad86f78573757545a0c82fa295 F02 checkpoint 007 U03B partial local pass reviewed
+613c41d109806d26eccf9ccf92dd84f58d2f1d68 F02 U03B institutional client quote lifecycle and verified dual approval
+6e398264f62ac757960ff20deaa23cc0d5101e37 F02 checkpoint 006 D009 publication receipt
+498d0205a966cb894a010eaa11dde5b5b5eb1944 F02 checkpoint 006 U03A partial local pass reviewed
+0dd2c083399b1bcd447c6da2582eff5a3588ec39 F02 U03A tenant-scoped client dashboard and order projection
+218e1ea0880000f4cdcbc90667ac0461fa71d580 F02 checkpoint 005 plan client portal U03 without functional credit
+597874ee96c5c4a4da2b12e439b07e5a05adbd92 F02 publish U02 closure checkpoint receipt D009
+e84c505eb891819a89903fefd2b105bc74a5fa2d F02 checkpoint 004 close U02 DOMAIN_LOCAL_PASS D009
+b41aad311c0b1e7bc274713c7182df767e1d4bb2 F02 U02 record separate read-only gate proof
+f50c9abfef5d3b8b2f011e018a0812b5cf6eda90 F02 U02 dedicated fail-closed local contract gate with reviewed identity proof
+26b7e7fb1d355be636f7ded06fa5ef8f31e30e9c F02 U02 distinguish identity denial from actual database outage
+bf5b78a9dcf3ce636d6ca65217043de291bcbd66 F02 U02 real browser OIDC PKCE and PostgreSQL identity authorization
+444c55d4ec6502e33e93979ffc177821d29e8550 F02 publish U01 closed checkpoint receipt D010
+5ab4538caa796f86eddbf990b2bb19e5d735d183 F02 checkpoint 003 close U01 DOMAIN_LOCAL_PASS D010
+d1f56d4445881ce907bfd725eb809867a962b5a9 F02 U01 seal separate local closure review and gate
+30284ebad1b96b6e4ba7ec9d73860128dfb0682e F02 U01 owner visual approval and dedicated fail-closed closure gate
+03b4ba09734c485a00da87a22d2f29e1576f0ada F02 publish verified D009 checkpoint 002 receipt
+811124d91824a10fc285ec96985bb8c3626d439e F02 checkpoint 002: seal reviewed U01 build and explicit visual approval gate
+fd01a4119556a14d3261bfca512dfabdf0265066 F02 U01 resolve review findings, preserve exact visual baselines and release evidence
+ffcc96f05fd9698d3c3be646fccd611ec3bd8ca3 F02 U01 implement bilingual corporate design foundation and real local health integration
+bd35b27bea15161868e2bff6c43a9ba58f9d6d53 F02 admit seven frontend contracts, preserve closed F01
+4db56e6768c10418a4c0fe902996d391bda7db75 F02 seal exact reviewed admission gate
+6681ff828cd609ed33e2f3bdab27eb3e07f14c61 F02 add owner-authorized laboratory admission without reopening F01
+a2e7f82fd6687c81c5bc26c0e5172f82cffd2e44 F01 publish final local closure receipt with F02 blocked
+97d5d64248eae726590f80acd23d55ce10765dfb F01 close global local phase through reviewed dedicated gate D008
+c26af9e982a7c8d0cfc9a4085c5310e287e300cf F01 seal global gate evaluation and separate reviewed successor
+90a6025f36c3925411379207066fe1b5bfd82a57 F01 reject closed bootstrap before writing and retain focused review correction
+ce842d534799afbc2f139bff045bf8c31517d39f F01 add dedicated owner-authorized local closure gate and negative transition tests
+1abcdcd90c0309001eb6ee54803f2ab69c614051 F01 record D006 publication of owner-ratified B19 closure
+991bc09d4c344fdda69eaaa411edcad4f3541d6b F01 record explicit owner SLO RPO RTO ratification and close B19 locally
+346669e374aef9059349d034356d8a3e853a50d4 F01 record D006 measured backend publication and pending owner ratification
+bd78d67159060877bfd9e0bef452e158dcc42ee5 F01 preserve measured backend acceptance with owner ratification pending
+d882ce16e52c3d04bd7ea0a695d125035f7de6aa F01 B19 exercise full backend acceptance and measured local recovery
+df51de915832172c93481e0910905815731aa52a Memory: receipt verified D006 publication of Security and Resilience
+615f3c34d81644cbe874ebd6dfa979353113e922 Memory: record F01-014 separate security and resilience acceptance
+8ad8148748cad435e442e9945b0b0c783bbc77d4 F01 step 05: hardened local security and verified PostgreSQL recovery
+4e5aea0755d6a70395d472f2b00597490c49b62c Memory: receipt verified D006 publication of Observability
+78f8496ecdbfdd9d831cded6a2bb69c4c91d0c08 Memory: record F01-013 separate observability acceptance
+be2f914dd0e2a245c572e09f7b257aafa5294a3d F01 step 04: integrated local observability and durable outbox recovery
+1fa2ec45c7ff1f837be281473e38a8f9960630d3 Memory: receipt verified D006 publication of Institutional API
+c00a57ff8396ffd2695c72be1135b2dbae7d76b6 Memory: record F01-012 separate Institutional API acceptance
+749144d2ebc1b9eca1b491a8ff60a78d557ad1f1 F01 step 03: integrated institutional local API and generated SDK
+1fb00cd352e0be6ceaf720ec21c2164b1faa9a88 Memory: receipt verified D006 publication of Financial Backend Closure
+22dea1af2baadc9bf3d5bb9af7a2c20b6f5050c1 Memory: record F01-011 separate domain acceptance and checkpoint
+c1c8b8e55923028337be8ac2ea3ce043108acdaa F01 step 02: close authority wait races and adverse statement review
+74dbbe269fa693cd46a40b17bfc5146cd186114e Memory: seal F01-010 evidence and B01-B15 review handoff
+713d400845b42a2a6f5416f0a1986cf41b9f210f F01 step 02: verify Anvil reorg, Chromium authorization, pin rotation and statement corrections
+5de776da8380e91f3be07763b29ff1f1f4140db3 Memory: seal F01-009 laboratory release and outstanding step 02 gates
+73c6cea1c0c65cc0c526e1cf9ee20d02e14e483c F01 step 02: bind RFQ replay, identity, statements and fiscal evidence to laboratory settlement
+0c78c001cd27af14c40e6ff205b74b5a24706ecd Memory: seal F01-008 financial audit progress and remaining gates
+6ffef788433157ae07f4b951ec03b0bd97b9c07c F01 step 02: enforce audited RFQ and verify reconciliation and compensation
+9794446f4b41f5047cdb6d0d0ebbab79fa623109 Memory: record verified F01 publication and next delivery step
+6a39ee506567dcf96127e0e324eca682c74a081f Memory: seal integrated lifecycle and controlled publication decision
+5284f33bde19478c7baffa22129e25ab2719c0d9 F01: integrate lifecycle, optimized build and scoped publication governance
+03030f6249a76894fde7c7fb790e5fb08203b5ab Memory: seal F01-007 policy persistence and preserve lifecycle gate
+69fa19295190cabf822b7b66f919fce6367a7b96 F01: persist synthetic fiscal policy and reproducible acceptance models
+55f902b506275368dbf334622346a8f38f7c246d Memory: seal F01-006 and preserve residual contract gates
+be34747cd6ebbfbf8ad23f1793501f52df8d4a2a F01: persist wallet and fiat evidence, simulated settlement and versioned financial intelligence
+ceb8f395a55fe6bf473b18c640ba0e9a437cb7d6 Memory: seal F01-005 and preserve residual contract gates
+2b25a682a3cf2f48092baf14087c54c98b2a4fb1 F01: local OIDC code exchange, wallet and fiat domains, immutable dual-approved orders
+68ddeffb5c2b5772a5b153d1d7ca8caef2e0ad9e Memory: seal F01-004 and retain open contract gates
+f5bc228a4b79620fe5af6d7907b1fe03843f2ebd F01: bind signed sessions, enforce concurrent compliance admission and implement synthetic RFQ pricing
+6abadfe44c39cd7b1377ac80726810250aa13980 Memory: seal F01-003 dependency and financial integration evidence
+0a8f8fada06cd7cc69bec5268e79fc45c06217d2 F01: admit audited dependencies, integrate Rust ledger and signed identity, persist compliance review
+b1a3465971673def47f607c900e601e9d9d6d8c5 Memory: seal F01-002 and preserve residual contract gates
+2eb031cb7d3372fa2f1919424669218dc3da088b F01: persistent scoped ledger, isolated recovery, exact quotation and compliance policy
+90b5373662a70d57a9b11c76b7f9577967789e80 Governance V3: durable project memory, neutral agent contracts and recovery controls
+6780a01efc4cedab388125497053ce7cc7010de7 F01: financial architecture, exact money, authorization policy and PostgreSQL ledger slice
+0826cce860245c4c16a9fe5bef123d58d0bc3c95 F00: enterprise local master prompt, bilingual corporate stack and phase gates
+16844b438afa7c0aa160458f5e59fc7c0b7e0833 F00: exact-money and balanced-journal laboratory proof with evidence
+64f4a9184918d25bb45ab8d1828ba32f47fb9a09 F00: isolated financial lab governance and corporate design tokens

@@ -1,0 +1,13 @@
+{
+  "name": "clean-npm-frontend",
+  "command": [
+    "bash",
+    "-lc",
+    "cd apps/enterprise-web && npm ci --ignore-scripts && npm run lint && npm test && npm run build"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:35:30Z",
+  "end_utc": "2026-12-31T20:35:38Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-npm-frontend.log",
+  "log_sha256": "cf679cb28ccea9c739ddb5ea59baca5d5fe055c261e0493f521d769979f284a0"
+}

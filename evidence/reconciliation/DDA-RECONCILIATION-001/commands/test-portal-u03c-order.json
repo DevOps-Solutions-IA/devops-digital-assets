@@ -1,0 +1,12 @@
+{
+  "name": "test-portal-u03c-order",
+  "command": [
+    "bash",
+    "scripts/test_portal_u03c_order.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:32:11Z",
+  "end_utc": "2026-12-31T20:32:16Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-portal-u03c-order.log",
+  "log_sha256": "b1dce58924b1ea9510541761becc808035436ba2799c199556c78c002eac873c"
+}

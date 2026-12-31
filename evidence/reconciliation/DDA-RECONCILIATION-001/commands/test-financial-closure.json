@@ -1,0 +1,14 @@
+{
+  "name": "test-financial-closure",
+  "command": [
+    "env",
+    "DDA_B19_FULL_SCHEMA=1",
+    "bash",
+    "scripts/test_financial_closure.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:30:16Z",
+  "end_utc": "2026-12-31T20:30:22Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-financial-closure.log",
+  "log_sha256": "93cff4398046a9ff5fe394eef1a07f104403290578b32378d6790452f81da51c"
+}

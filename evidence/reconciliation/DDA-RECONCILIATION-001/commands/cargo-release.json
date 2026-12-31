@@ -1,0 +1,17 @@
+{
+  "name": "cargo-release",
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--bins",
+    "--examples"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:26:24Z",
+  "end_utc": "2026-12-31T20:26:36Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-release.log",
+  "log_sha256": "d1aa98ebe7d32969c9dedcef34e9ccdb86d4f3f7fc79f1b24d0dfffc13bf9823"
+}

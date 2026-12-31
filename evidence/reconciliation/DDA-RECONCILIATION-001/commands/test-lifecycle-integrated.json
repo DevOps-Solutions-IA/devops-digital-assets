@@ -1,0 +1,12 @@
+{
+  "name": "test-lifecycle-integrated",
+  "command": [
+    "bash",
+    "scripts/test_lifecycle_integrated.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:29:22Z",
+  "end_utc": "2026-12-31T20:29:28Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-lifecycle-integrated.log",
+  "log_sha256": "e5aa68d3e870e2cab37f18e49b7fa0d43eac7f7625944dd76479299ffcf693e0"
+}

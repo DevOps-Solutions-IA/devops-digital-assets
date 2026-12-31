@@ -1,0 +1,11 @@
+COMMAND: bash -lc cd labs/oidc && npm ci --offline --ignore-scripts
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:27:11Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/vary/-/vary-1.1.2.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/wundah/.npm/_logs/2026-12-31T20_27_12_577Z-debug-0.log
+----- END -----
+EXIT: 1
+END_UTC: 2026-12-31T20:27:12Z

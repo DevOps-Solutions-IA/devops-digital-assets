@@ -1,0 +1,12 @@
+{
+  "name": "test-frontend-u01",
+  "command": [
+    "bash",
+    "scripts/test_frontend_u01.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:30:51Z",
+  "end_utc": "2026-12-31T20:31:04Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-frontend-u01.log",
+  "log_sha256": "1acb89ff9d1484d6a9a0491773a572d98e347d3815dd7e00ac49e8f49b355834"
+}

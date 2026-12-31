@@ -1,0 +1,26 @@
+COMMAND: bash -lc echo HOST=$(hostname); uname -a; cat /etc/os-release | head -5; echo RUSTC=$(rustc --version); echo CARGO=$(cargo --version); echo NODE=$(node --version); echo NPM=$(npm --version); echo PYTHON=$(python3 --version); echo PSQL=$(psql --version); echo PG18=$(/usr/lib/postgresql/18/bin/postgres --version); echo CHROMIUM=$(chromium --version); echo CAST=$(/home/wundah/.foundry/bin/cast --version); echo ANVIL=$(anvil --version | head -1); df -h / | tail -1
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:24:39Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+HOST=DESKTOP-TRKDQC9
+Linux DESKTOP-TRKDQC9 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Kali GNU/Linux Rolling"
+NAME="Kali GNU/Linux"
+VERSION_ID="2026.2"
+VERSION="2026.2"
+VERSION_CODENAME=kali-rolling
+RUSTC=rustc 1.92.0 (ded5c06cf 2025-12-08)
+CARGO=cargo 1.92.0 (344c4567c 2025-10-21)
+NODE=v22.22.2
+NPM=11.7.0
+PYTHON=Python 3.14.10
+PSQL=psql (PostgreSQL) 18.4 (Debian 18.4-1)
+PG18=postgres (PostgreSQL) 18.4 (Debian 18.4-1)
+CHROMIUM=Chromium 150.0.7871.100 built on Debian GNU/Linux 12 (bookworm)
+CAST=cast Version: 1.5.1-stable Commit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2 Build Timestamp: 2025-12-22T11:39:01.425730780Z (1766403541) Build Profile: maxperf
+ANVIL=anvil Version: 1.5.1-stable
+/dev/sdd       1007G  944G   13G  99% /
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:24:41Z

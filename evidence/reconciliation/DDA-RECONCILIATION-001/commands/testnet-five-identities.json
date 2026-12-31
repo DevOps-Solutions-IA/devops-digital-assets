@@ -1,0 +1,12 @@
+{
+  "name": "testnet-five-identities",
+  "command": [
+    "python3",
+    "evidence/f02-011/testnet-initial.py"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:34:56Z",
+  "end_utc": "2026-12-31T20:34:57Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/testnet-five-identities.log",
+  "log_sha256": "d80f346d385e5a18ab90dc1e2cb4200ece023779689d5136eeebf6f8b0cee903"
+}

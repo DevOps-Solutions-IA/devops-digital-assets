@@ -1,0 +1,12 @@
+{
+  "name": "testnet-identity-readonly",
+  "command": [
+    "python3",
+    "evidence/f02-011/testnet-final.py"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:34:38Z",
+  "end_utc": "2026-12-31T20:34:38Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/testnet-identity-readonly.log",
+  "log_sha256": "99c7d274e69a1ac4d1f1613fe0653060154c1fad4c37b3c3268bf4be5bb6f689"
+}

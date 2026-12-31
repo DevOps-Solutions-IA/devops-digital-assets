@@ -1,0 +1,12 @@
+{
+  "name": "test-postgres-residual",
+  "command": [
+    "bash",
+    "scripts/test_postgres_residual.sh"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:28:16Z",
+  "end_utc": "2026-12-31T20:28:33Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-postgres-residual.log",
+  "log_sha256": "3edf8060df03c8a3d2d47f3ae3e1e8721f8c5c6afd2ff620a8d304b6d2e5b482"
+}

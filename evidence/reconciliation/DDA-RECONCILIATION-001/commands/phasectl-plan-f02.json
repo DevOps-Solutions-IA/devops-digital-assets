@@ -1,0 +1,14 @@
+{
+  "name": "phasectl-plan-f02",
+  "command": [
+    "python3",
+    "scripts/phasectl.py",
+    "plan",
+    "F02"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:34:38Z",
+  "end_utc": "2026-12-31T20:34:38Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/phasectl-plan-f02.log",
+  "log_sha256": "df7c52e1015e09af74892ed495148390fc3538ca4d6a95e18baa18e5674c40de"
+}

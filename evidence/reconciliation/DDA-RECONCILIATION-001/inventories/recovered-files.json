@@ -1,0 +1,12 @@
+{
+  "uncommitted_versionable_source_on_original": [],
+  "untracked_non_versionable_or_generated": [
+    "evidence/reconciliation/ (entregables de esta misión, no publicados)",
+    "labs/oidc/node_modules/ (instalado desde caché admitida; no versionar)",
+    "apps/enterprise-web/node_modules/",
+    "apps/enterprise-web/dist/",
+    "apps/enterprise-web/test-results/",
+    "target/ (builds, labs PostgreSQL, worktrees, caches)"
+  ],
+  "notes": "No se encontró código fuente versionable sin commit en el árbol original ni en el worktree Antigravity."
+}

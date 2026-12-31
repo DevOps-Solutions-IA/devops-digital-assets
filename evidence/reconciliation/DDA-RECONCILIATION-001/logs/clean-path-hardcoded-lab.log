@@ -1,0 +1,8 @@
+COMMAND: bash scripts/test_postgres_lab.sh
+CWD: /home/wundah/dda-reconciliation-clean-001
+START_UTC: 2026-12-31T20:35:42Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+----- END -----
+EXIT: 1
+END_UTC: 2026-12-31T20:35:42Z

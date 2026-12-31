@@ -1,0 +1,12 @@
+COMMAND: bash -lc cd apps/enterprise-web && npm run lint
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:26:57Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+
+> @dda/enterprise-frontend@0.1.0 lint
+> oxlint --deny-warnings src
+
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:26:58Z

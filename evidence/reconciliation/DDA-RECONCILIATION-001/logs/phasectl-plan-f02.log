@@ -1,0 +1,49 @@
+COMMAND: python3 scripts/phasectl.py plan F02
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:34:38Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+{
+  "id": "F02",
+  "name": "Frontend enterprise bilingüe y API SDK",
+  "contracts": [
+    {
+      "id": "U01",
+      "name": "Design system corporativo",
+      "acceptance": "tokens originales, componentes accesibles, jerarquía, responsive, visual regression, light/dark según contrato"
+    },
+    {
+      "id": "U02",
+      "name": "Identidad y navegación",
+      "acceptance": "ES/EN, autenticación, organizaciones, permisos y gestión de sesión; no datos privados en cliente"
+    },
+    {
+      "id": "U03",
+      "name": "Portal cliente",
+      "acceptance": "dashboard, órdenes, cotización, funding, wallets, aceptación, historial, factura y conciliación; datos reales del backend local"
+    },
+    {
+      "id": "U04",
+      "name": "Command Center",
+      "acceptance": "operaciones, liquidez, pricing, margen, compliance, tesorería propia, fiscalidad y auditoría con RBAC"
+    },
+    {
+      "id": "U05",
+      "name": "API y documentación",
+      "acceptance": "SDK, docs ES/EN, gestión de credenciales de prueba, permisos y webhooks"
+    },
+    {
+      "id": "U06",
+      "name": "Calidad visual y accesibilidad",
+      "acceptance": "WCAG 2.2 AA objetivo, teclado, lectores, contraste, mobile/tablet/desktop, visual y E2E locales"
+    },
+    {
+      "id": "U07",
+      "name": "Aceptación integral local",
+      "acceptance": "pruebas de flujos y negativos cliente/admin, sin mocks en camino de aplicación, restauración y manual local"
+    }
+  ]
+}
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:34:38Z

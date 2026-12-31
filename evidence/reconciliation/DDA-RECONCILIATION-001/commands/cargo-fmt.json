@@ -1,0 +1,13 @@
+{
+  "name": "cargo-fmt",
+  "command": [
+    "cargo",
+    "fmt",
+    "--check"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:24:47Z",
+  "end_utc": "2026-12-31T20:24:47Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/cargo-fmt.log",
+  "log_sha256": "aedef54655439889d403d5448003fc2de70c1065d0d353a354cdaadc9d9884c1"
+}

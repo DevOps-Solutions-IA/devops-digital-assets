@@ -1,0 +1,45 @@
+COMMAND: bash -lc cd apps/enterprise-web && npm ci --ignore-scripts && npm run lint && npm test && npm run build
+CWD: /home/wundah/dda-reconciliation-clean-001
+START_UTC: 2026-12-31T20:35:30Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+
+added 77 packages, and audited 78 packages in 5s
+
+19 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> @dda/enterprise-frontend@0.1.0 lint
+> oxlint --deny-warnings src
+
+
+> @dda/enterprise-frontend@0.1.0 test
+> vitest run tests/unit.test.ts
+
+
+ RUN  v5.0.3 /home/wundah/dda-reconciliation-clean-001/apps/enterprise-web
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  15:35:35
+   Duration  118ms (transform 67%, import 18%, tests 10%, worker 6%)
+
+
+> @dda/enterprise-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.1.7 building client environment for production...
+[2Ktransforming...✓ 2274 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Cq8wZLTH.css   20.73 kB │ gzip:   5.57 kB
+dist/assets/index-FQE3md9W.js   438.14 kB │ gzip: 137.70 kB
+
+✓ built in 402ms
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:35:38Z

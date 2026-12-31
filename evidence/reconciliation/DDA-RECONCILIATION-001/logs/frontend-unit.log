@@ -1,0 +1,21 @@
+COMMAND: bash -lc cd apps/enterprise-web && npm test
+CWD: /home/wundah/devops-digital-assets
+START_UTC: 2026-12-31T20:26:58Z
+GIT_HEAD: 9e1a40994ecd6eea7fde5e4f08ad0eafe702b37a
+----- STDOUT/STDERR -----
+
+> @dda/enterprise-frontend@0.1.0 test
+> vitest run tests/unit.test.ts
+
+
+ RUN  v5.0.3 /home/wundah/devops-digital-assets/apps/enterprise-web
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  15:27:01
+   Duration  862ms (transform 58%, tests 20%, import 20%, worker 2%)
+
+----- END -----
+EXIT: 0
+END_UTC: 2026-12-31T20:27:02Z

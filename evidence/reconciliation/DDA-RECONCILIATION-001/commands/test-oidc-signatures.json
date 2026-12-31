@@ -1,0 +1,12 @@
+{
+  "name": "test-oidc-signatures",
+  "command": [
+    "python3",
+    "scripts/test_oidc_signatures.py"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:30:16Z",
+  "end_utc": "2026-12-31T20:30:16Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/test-oidc-signatures.log",
+  "log_sha256": "50afeb42dc6005595a66af738ac903e03f7208666cf3da0713e3327f09ce75f7"
+}

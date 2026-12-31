@@ -1,0 +1,17 @@
+{
+  "name": "clean-clone",
+  "command": [
+    "git",
+    "clone",
+    "--branch",
+    "phase/f02-enterprise-frontend",
+    "--single-branch",
+    "https://github.com/DevOps-Solutions-IA/devops-digital-assets.git",
+    "/home/wundah/dda-reconciliation-clean-001"
+  ],
+  "exit": 0,
+  "start_utc": "2026-12-31T20:34:57Z",
+  "end_utc": "2026-12-31T20:34:59Z",
+  "log": "/home/wundah/devops-digital-assets/evidence/reconciliation/DDA-RECONCILIATION-001/logs/clean-clone.log",
+  "log_sha256": "39a2ac5ac14555176c237cb318756fc1023ce9fa482d0eee1fa8f06f4b9f670b"
+}
