@@ -101,6 +101,7 @@
       "name": "Enterprise Frontend ES/EN",
       "native_crypto_candidate": "45ae6d90c9f6fad8d0524e79ccbf6207f3d847ac",
       "native_crypto_evidence": "evidence/f02-011",
+      "native_crypto_publication": "evidence/f02-011-publication/receipt.json",
       "native_crypto_review": "evidence/f02-011/review.json",
       "native_crypto_scope": "14 offline native verifiers, 131 independent signer checks; 5 live public testnet identities (read-only); strict Ed25519 correction; native portal and durability OPEN",
       "publication_receipt": "evidence/f02-002-publication/receipt.json",
