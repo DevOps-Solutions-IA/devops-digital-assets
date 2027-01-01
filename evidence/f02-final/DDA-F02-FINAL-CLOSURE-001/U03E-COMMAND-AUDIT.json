@@ -1,0 +1,74 @@
+{
+  "baseline": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+  "commands": [
+    {
+      "name": "u03e-sql",
+      "argv": [
+        "scripts/test_portal_u03e.sh"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03e-sql.log",
+      "log_sha256": "e766d8586e8a2b3453fc74497f7e5644ff79fb8b9f46d53cb72a81718e23f062"
+    },
+    {
+      "name": "u03e-http",
+      "argv": [
+        "scripts/test_portal_u03e.sh",
+        "--http"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03e-http.log",
+      "log_sha256": "2f02835e5ef7dde12e5476aa1f1ff5ea2cf77dd6b58422aecdce6b557ca2cfbb"
+    },
+    {
+      "name": "u03e-browser",
+      "argv": [
+        "scripts/test_portal_u03e.sh",
+        "--browser"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03e-browser.log",
+      "log_sha256": "00af59e28e1a27fc157a08037e69642c69391c7499b175cadf45f1ec67d2e8a3"
+    },
+    {
+      "name": "u03e-native-browser",
+      "argv": [
+        "scripts/test_portal_native_wallets.sh",
+        "--browser"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03e-native-browser.log",
+      "log_sha256": "ccae69bc6886634ad0f38aa7d582c173cf99d7f40f61df1ad13c4cf6a6369b9d"
+    },
+    {
+      "name": "u03e-reg-registration",
+      "argv": [
+        "scripts/test_portal_u03c_registration.sh"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03e-reg-registration.log",
+      "log_sha256": "8b1311d771bb6679c09eb61f665daeb3680960ae23dfbfd405e0c6525ff62b5e"
+    },
+    {
+      "name": "u03e-reg-native-http",
+      "argv": [
+        "scripts/test_portal_native_wallets.sh"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03e-reg-native-http.log",
+      "log_sha256": "3a072f7fc2f06ee95cb2dbdfe41dfe7429aa5c8cd81a0aea2fb75402022ea190"
+    }
+  ]
+}
