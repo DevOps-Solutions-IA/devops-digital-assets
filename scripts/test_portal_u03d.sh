@@ -32,6 +32,8 @@ for f in database/migrations/0018_institutional_api.sql database/tests/portal_u0
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03d_oidc.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0021_portal_read.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0029_portal_effective_history.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_final_r03.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "UPDATE identity.auth_session SET mfa_verified_at=clock_timestamp() WHERE session_id IN ('00000000-0000-0000-0000-000000000012','00000000-0000-0000-0000-000000000013');"
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03d_assert.sql
 echo "PASS U03D PostgreSQL authentic invoice/credit projection"
@@ -68,6 +70,7 @@ for i in $(seq 1 50); do
 done
 curl --noproxy '*' --silent --fail http://127.0.0.1:55502/v1/health
 echo
+python3 scripts/check_portal_contracts.py
 python3 scripts/test_portal_documents_http.py
 echo "PASS U03D actual BFF HTTP over reconciled laboratory documents"
 if [ "${1:-}" != "--browser" ]; then exit 0; fi

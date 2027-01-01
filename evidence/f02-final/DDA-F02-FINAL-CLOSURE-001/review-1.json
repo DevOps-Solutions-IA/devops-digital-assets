@@ -1,0 +1,17 @@
+{
+  "reviewer": "independent-readonly",
+  "reviewer_agent": "9202c65d-5fee-4182-a9d6-3db723c42837",
+  "baseline": "81622408f15793150accc69b3757dd20c5a5bba6",
+  "scope": "R01-R05 dirty working tree candidate",
+  "verdict": "PASS",
+  "findings": [
+    {"id": "R01-RACE-ORACLE", "severity": "minor", "summary": "The concurrency harness accepts persist count 0 or 1 and cannot distinguish persist-first linearization from a missing-lock TOCTOU; persist_guard still takes the same compliance:tenant:case advisory lock as assessment INSERT and re-runs registration_kyb immediately before INSERT."},
+    {"id": "R05-CHECKER-WIREUP", "severity": "minor", "summary": "scripts/check_portal_contracts.py exists and reports PASS 34 paths when executed, but portal shell tests do not invoke it."}
+  ],
+  "r01": "PASS",
+  "r02": "PASS",
+  "r03": "PASS",
+  "r04": "PASS",
+  "r05": "PASS",
+  "notes": "Independent read-only review PASS with two minors. U03 remains PARTIAL_LOCAL_PASS. Residuals wallet app, BIP-322, chain-state, physical key OPEN."
+}

@@ -16,13 +16,16 @@ alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 def sql(q):
     return subprocess.check_output(["/usr/lib/postgresql/18/bin/psql", "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-c", q], text=True, timeout=8).strip()
 
-def call(path, h=None, data=None, expected=200, origin=url):
+def call(path, h=None, data=None, expected=200, origin=url, site="same-origin"):
     global count
-    headers = {"Origin": origin}
+    headers = {}
+    if origin is not None:
+        headers["Origin"] = origin
     if h:
         headers["Cookie"] = "dda_web=" + h * 43
     if data is not None:
         headers["Content-Type"] = "application/json"
+        headers["Sec-Fetch-Site"] = site
     req = urllib.request.Request(url + "/portal-api/" + path, data=json.dumps(data).encode() if data is not None else None, headers=headers)
     try:
         response = opener.open(req, timeout=22)
@@ -111,11 +114,31 @@ with tempfile.TemporaryDirectory(prefix="dda-native-registry-", dir=root / "targ
     revoked = call("admin/native-wallets/native-evm/revoke", "j", {})
     assert revoked["status"] == "REVOKED"
     call("client/native-wallets/native-evm/renew", "o", {}, expected=403)
-    audit = call("admin/native-wallets/historical-audit", "j")
+    before = sql("SELECT count(*) FROM portal.native_historical_audit")
+    listed = call("admin/native-wallets/historical-audit", "j")
+    assert listed["mode"] == "LAB_ONLY" and listed["real_funds"] is False
+    assert sql("SELECT count(*) FROM portal.native_historical_audit") == before
+    call("admin/native-wallets/historical-audit", "o", expected=403)
+    call("admin/native-wallets/historical-audit", "j", {}, origin="http://127.0.0.1:9999", expected=403)
+    call("admin/native-wallets/historical-audit", "j", {}, origin=None, expected=403)
+    call("admin/native-wallets/historical-audit", "j", {}, site="cross-site", expected=403)
+    audit = call("admin/native-wallets/historical-audit", "j", {})
     assert audit["mode"] == "LAB_ONLY" and audit["real_funds"] is False
     assert any(item["finding"] == "NOT_NATIVE_CHAIN_PROOF" and item["source_kind"] == "U03C_LAB_ED25519" for item in audit["items"])
     kinds = {item["source_kind"] for item in audit["items"]}
     assert "NATIVE_CONTROL" in kinds
+    recorded = sql("SELECT count(*) FROM portal.native_historical_audit")
+    assert recorded != "0" and recorded != before
+    assert call("admin/native-wallets/historical-audit", "j")["items"] == audit["items"]
+    assert sql("SELECT count(*) FROM portal.native_historical_audit") == recorded
+    assert call("admin/native-wallets/historical-audit", "j", {})["items"] == audit["items"]
+    assert sql("SELECT count(*) FROM portal.native_historical_audit") == recorded
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        first, second = pool.map(lambda _: call("admin/native-wallets/historical-audit", "j", {}), range(2))
+    assert first["items"] == second["items"] == audit["items"]
+    assert sql("SELECT count(*) FROM portal.native_historical_audit") == recorded
+    assert sql("SELECT count(*) FROM portal.native_historical_audit") == sql("SELECT count(*) FROM (SELECT DISTINCT tenant_id,source_kind,wallet_ref,finding FROM portal.native_historical_audit) q")
     assert sql("SELECT count(*) FROM portal.native_attestation") != "0"
     assert sql("SELECT count(*) FROM portal.native_reattestation") != "0"
     assert sql("SELECT bool_and(octet_length(handle_hash)=32) FROM portal.native_challenge") == "t"

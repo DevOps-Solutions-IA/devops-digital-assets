@@ -194,8 +194,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     if REGISTRATION_DECISION.fullmatch(u.path):return self.wallet_reply("registrationDecide",REGISTRATION_DECISION.fullmatch(u.path).group(1),data)
                     wallet,action=REGISTRATION_PATH.fullmatch(u.path).groups()
                     return self.wallet_reply({"challenge":"registrationChallenge","proof":"registrationProof"}[action],wallet,data)
-                if u.path==NATIVE_CLIENT or NATIVE_PATH.fullmatch(u.path) or NATIVE_DECISION.fullmatch(u.path):
+                if u.path==NATIVE_CLIENT or NATIVE_PATH.fullmatch(u.path) or NATIVE_DECISION.fullmatch(u.path) or u.path==NATIVE_AUDIT:
                     if self.single("Sec-Fetch-Site") not in (None,"same-origin"):return self.reply(403,{"code":"FORBIDDEN"})
+                    if u.path==NATIVE_AUDIT:
+                        if data:raise ValueError("audit")
+                        return self.wallet_reply("nativeHistoricalAuditRecord",data=data)
                     if u.path==NATIVE_CLIENT:return self.wallet_reply("nativeSubmit",data=data)
                     if NATIVE_DECISION.fullmatch(u.path):
                         wallet,action=NATIVE_DECISION.fullmatch(u.path).groups()

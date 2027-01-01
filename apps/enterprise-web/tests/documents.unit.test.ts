@@ -16,9 +16,11 @@ describe('portal document projection',()=>{
   expect(()=>parseDocument({...row,rounding:'HALF_UP_V1',mode:'LAB_ONLY',real_funds:false,net:'1'})).toThrow()
  })
  it('accepts history without statement internals',()=>{
-  const hist={order_id:'4',status:'COMPENSATED_LAB',uncertainty:false,compensated:true,statements:[{kind:'BANK',status:'CONFIRMED',amount:principal}],documents:[{kind:'INVOICE_LAB',digest}],mode:'LAB_ONLY',real_funds:false}
+  const hist={order_id:'4',status:'COMPENSATED_LAB',uncertainty:false,compensated:true,statements:[{kind:'BANK',status:'CONFIRMED',amount:principal,original_amount:principal,corrected:false}],documents:[{kind:'INVOICE_LAB',digest}],mode:'LAB_ONLY',real_funds:false}
   expect(parseHistory(hist).compensated).toBe(true)
-  expect(()=>parseHistory({...hist,statements:[{kind:'BANK',status:'CONFIRMED',amount:principal,reference:'secret'}]})).toThrow()
+  expect(()=>parseHistory({...hist,statements:[{kind:'BANK',status:'CONFIRMED',amount:principal,original_amount:principal,corrected:false,reference:'secret'}]})).toThrow()
+  expect(()=>parseHistory({...hist,statements:[{kind:'BANK',status:'CONFIRMED',amount:principal}]})).toThrow()
+  expect(parseHistory({...hist,statements:[{kind:'BANK',status:'CONFIRMED',amount:principal,original_amount:{...principal,minor_units:'1'},corrected:true}]}).statements[0]?.corrected).toBe(true)
   expect(()=>parseHistory({...hist,uncertainty:true})).toThrow()
  })
 })

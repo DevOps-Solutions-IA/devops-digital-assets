@@ -2,34 +2,109 @@
   "openapi": "3.1.0",
   "info": {
     "title": "DDA laboratory native wallet registry",
-    "version": "1.0.0",
-    "description": "LAB_ONLY native chain-account control. Not custody, chain-state, settlement or funds."
+    "version": "1.1.0",
+    "description": "LAB_ONLY native chain-account control. Cookie session, same-origin CSRF on writes. GET historical audit is read-only; POST records findings. Not custody, chain-state, settlement or funds."
   },
   "paths": {
     "/portal-api/client/native-wallets": {
-      "get": {"responses": {"200": {"description": "Scoped native wallet page"}, "401": {"description": "Unauthenticated"}, "403": {"description": "Forbidden"}}},
-      "post": {"responses": {"200": {"description": "Submitted"}, "400": {"description": "Invalid"}, "401": {"description": "Unauthenticated"}, "403": {"description": "Forbidden"}, "409": {"description": "Conflict"}}}
+      "get": {
+        "roles": ["CLIENT_VIEWER", "CLIENT_OPERATOR", "CLIENT_APPROVER"],
+        "parameters": [
+          {"name": "after", "in": "query", "required": true, "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}
+        ],
+        "responses": {
+          "200": {"description": "Scoped native wallet page", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativePage"}}}},
+          "401": {"$ref": "#/components/responses/Unauthenticated"},
+          "403": {"$ref": "#/components/responses/Forbidden"}
+        }
+      },
+      "post": {
+        "roles": ["CLIENT_OPERATOR"],
+        "mfa": true,
+        "csrf": true,
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeSubmit"}}}},
+        "responses": {
+          "200": {"description": "Submitted", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeSubmitResult"}}}},
+          "400": {"$ref": "#/components/responses/Invalid"},
+          "401": {"$ref": "#/components/responses/Unauthenticated"},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "409": {"$ref": "#/components/responses/Conflict"}
+        }
+      }
+    },
+    "/portal-api/admin/native-wallets": {
+      "get": {
+        "roles": ["COMPLIANCE_REVIEWER"],
+        "mfa": true,
+        "parameters": [
+          {"name": "after", "in": "query", "required": true, "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}
+        ],
+        "responses": {
+          "200": {"description": "Reviewer native wallet page", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativePage"}}}},
+          "401": {"$ref": "#/components/responses/Unauthenticated"},
+          "403": {"$ref": "#/components/responses/Forbidden"}
+        }
+      }
     },
     "/portal-api/client/native-wallets/{wallet_ref}/challenge": {
-      "post": {"responses": {"200": {"description": "Server nonce and reconstructed message"}}}
+      "post": {"roles": ["CLIENT_OPERATOR"], "mfa": true, "csrf": true, "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Empty"}}}}, "responses": {"200": {"description": "Server nonce and reconstructed message", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeChallenge"}}}}, "403": {"$ref": "#/components/responses/Forbidden"}, "409": {"$ref": "#/components/responses/Conflict"}}}
     },
     "/portal-api/client/native-wallets/{wallet_ref}/proof": {
-      "post": {"responses": {"200": {"description": "Verified native proof"}, "409": {"description": "Replay"}, "422": {"description": "Policy"}}}
-    },
-    "/portal-api/admin/native-wallets/{wallet_ref}/decision": {
-      "post": {"responses": {"200": {"description": "Distinct compliance decision"}}}
-    },
-    "/portal-api/admin/native-wallets/{wallet_ref}/revoke": {
-      "post": {"responses": {"200": {"description": "Append-only native revocation"}}}
-    },
-    "/portal-api/admin/native-wallets/historical-audit": {
-      "get": {"responses": {"200": {"description": "Historical proof classification"}}}
+      "post": {"roles": ["CLIENT_OPERATOR"], "mfa": true, "csrf": true, "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeProof"}}}}, "responses": {"200": {"description": "Verified native proof after current KYB and status revalidation", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeProofResult"}}}}, "409": {"$ref": "#/components/responses/Conflict"}, "422": {"$ref": "#/components/responses/Policy"}}}
     },
     "/portal-api/client/native-wallets/{wallet_ref}/renew": {
-      "post": {"responses": {"200": {"description": "Renewal challenge"}}}
+      "post": {"roles": ["CLIENT_OPERATOR"], "mfa": true, "csrf": true, "responses": {"200": {"description": "Renewal challenge", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeChallenge"}}}}, "403": {"$ref": "#/components/responses/Forbidden"}}}
     },
     "/portal-api/client/native-wallets/{wallet_ref}/reattest": {
-      "post": {"responses": {"200": {"description": "Re-attestation challenge"}}}
+      "post": {"roles": ["CLIENT_OPERATOR"], "mfa": true, "csrf": true, "responses": {"200": {"description": "Re-attestation challenge", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeChallenge"}}}}, "403": {"$ref": "#/components/responses/Forbidden"}}}
+    },
+    "/portal-api/admin/native-wallets/{wallet_ref}/decision": {
+      "post": {"roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "csrf": true, "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Decision"}}}}, "responses": {"200": {"description": "Distinct compliance decision", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeDecisionResult"}}}}, "403": {"$ref": "#/components/responses/Forbidden"}}}
+    },
+    "/portal-api/admin/native-wallets/{wallet_ref}/revoke": {
+      "post": {"roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "csrf": true, "responses": {"200": {"description": "Append-only native revocation", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeDecisionResult"}}}}, "403": {"$ref": "#/components/responses/Forbidden"}}}
+    },
+    "/portal-api/admin/native-wallets/historical-audit": {
+      "get": {
+        "roles": ["COMPLIANCE_REVIEWER"],
+        "mfa": true,
+        "description": "Read-only historical classification. Does not insert rows.",
+        "responses": {"200": {"description": "Recorded historical findings", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeAudit"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}}
+      },
+      "post": {
+        "roles": ["COMPLIANCE_REVIEWER"],
+        "mfa": true,
+        "csrf": true,
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Empty"}}}},
+        "description": "Idempotent authorized recording of historical findings. Repeat POST does not duplicate.",
+        "responses": {"200": {"description": "Recorded historical findings", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/NativeAudit"}}}}, "403": {"$ref": "#/components/responses/Forbidden"}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Empty": {"type": "object", "additionalProperties": false},
+      "Error": {"type": "object", "additionalProperties": false, "required": ["code"], "properties": {"code": {"enum": ["INVALID_INPUT", "UNAUTHENTICATED", "FORBIDDEN", "CONFLICT", "POLICY_REJECTED", "RATE_LIMIT", "UNAVAILABLE", "NOT_FOUND", "METHOD_NOT_ALLOWED"]}}},
+      "NativeSubmit": {"type": "object", "additionalProperties": false, "required": ["wallet_ref", "chain_id", "address", "case_ref"], "properties": {"wallet_ref": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$"}, "chain_id": {"type": "string"}, "address": {"type": "string", "minLength": 26, "maxLength": 64}, "case_ref": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,128}$"}}},
+      "NativeSubmitResult": {"type": "object", "additionalProperties": false, "required": ["wallet_ref", "chain_id", "address", "status", "mode", "real_funds"], "properties": {"wallet_ref": {"type": "string"}, "chain_id": {"type": "string"}, "address": {"type": "string"}, "status": {"enum": ["PENDING_PROOF", "PENDING_REVIEW", "ADMITTED_NATIVE", "REJECTED", "REVOKED"]}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}}},
+      "NativeChallenge": {"type": "object", "additionalProperties": false, "required": ["nonce", "expires_at", "message", "purpose", "mode", "real_funds"], "properties": {"nonce": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"}, "expires_at": {"type": "integer"}, "message": {"type": "string"}, "purpose": {"enum": ["PROOF", "RENEWAL", "REATTEST"]}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}}},
+      "NativeProof": {"type": "object", "additionalProperties": false, "required": ["nonce", "signature"], "properties": {"nonce": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"}, "signature": {"type": "string"}}},
+      "NativeProofResult": {"type": "object", "additionalProperties": false, "required": ["wallet_ref", "status", "purpose", "mode", "real_funds"], "properties": {"wallet_ref": {"type": "string"}, "status": {"type": "string"}, "purpose": {"enum": ["PROOF", "RENEWAL", "REATTEST"]}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}}},
+      "Decision": {"type": "object", "additionalProperties": false, "required": ["decision"], "properties": {"decision": {"enum": ["APPROVE", "REJECT"]}}},
+      "NativeDecisionResult": {"type": "object", "additionalProperties": false, "required": ["wallet_ref", "status", "mode", "real_funds"], "properties": {"wallet_ref": {"type": "string"}, "status": {"type": "string"}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}}},
+      "NativeItem": {"type": "object", "additionalProperties": false, "required": ["wallet_ref", "chain_id", "address", "case_ref", "status", "can_prove", "can_renew", "can_reattest", "can_review", "can_revoke"], "properties": {"wallet_ref": {"type": "string"}, "chain_id": {"type": "string"}, "address": {"type": "string"}, "case_ref": {"type": "string"}, "status": {"type": "string"}, "can_prove": {"type": "boolean"}, "can_renew": {"type": "boolean"}, "can_reattest": {"type": "boolean"}, "can_review": {"type": "boolean"}, "can_revoke": {"type": "boolean"}}},
+      "NativePage": {"type": "object", "additionalProperties": false, "required": ["items", "next_after", "mode", "real_funds"], "properties": {"items": {"type": "array", "maxItems": 20, "items": {"$ref": "#/components/schemas/NativeItem"}}, "next_after": {"type": ["string", "null"]}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}}},
+      "NativeAuditItem": {"type": "object", "additionalProperties": false, "required": ["source_kind", "wallet_ref", "finding"], "properties": {"source_kind": {"enum": ["U03C_LAB_ED25519", "NATIVE_CONTROL"]}, "wallet_ref": {"type": "string"}, "finding": {"enum": ["NOT_NATIVE_CHAIN_PROOF", "NATIVE_PROOF_RECORDED", "REATTESTATION_REQUIRED"]}}},
+      "NativeAudit": {"type": "object", "additionalProperties": false, "required": ["items", "mode", "real_funds", "reattestation"], "properties": {"items": {"type": "array", "items": {"$ref": "#/components/schemas/NativeAuditItem"}}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}, "reattestation": {"type": "string"}}}
+    },
+    "responses": {
+      "Invalid": {"description": "Invalid input", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Unauthenticated": {"description": "Unauthenticated", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Forbidden": {"description": "Forbidden", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Conflict": {"description": "Conflict", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Policy": {"description": "Policy rejected", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
     }
   }
 }

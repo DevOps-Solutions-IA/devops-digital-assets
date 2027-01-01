@@ -7,7 +7,7 @@ export type DocumentKind=typeof kinds[number]
 export type LabDocument={order_id:string;kind:DocumentKind;digest:string;legal_invoice:false;status:OrderStatus;principal:Money;fee:Money;iva:Money}
 export type LabDocumentDetail=LabDocument&{rounding:'HALF_UP_V1';mode:'LAB_ONLY';real_funds:false;reverses_digest?:string}
 export type DocumentPage={items:LabDocument[];next_before:string|null;mode:'LAB_ONLY';real_funds:false}
-export type Statement={kind:'BANK'|'PROVIDER';status:'CONFIRMED'|'REVERSED'|'FINAL'|'REORG';amount:Money}
+export type Statement={kind:'BANK'|'PROVIDER';status:'CONFIRMED'|'REVERSED'|'FINAL'|'REORG';amount:Money;original_amount:Money;corrected:boolean}
 export type OrderHistory={order_id:string;status:OrderStatus;uncertainty:boolean;compensated:boolean;statements:Statement[];documents:{kind:DocumentKind;digest:string}[];mode:'LAB_ONLY';real_funds:false}
 function fail():never{throw new IdentityError(503)}
 function exact(v:unknown,keys:string):Record<string,unknown>{
@@ -62,11 +62,13 @@ export function parseHistory(v:unknown):OrderHistory{
  const st=status(o.status)
  if(o.uncertainty!==(st==='REVIEW_REQUIRED'))fail()
  const statements:Statement[]=o.statements.map((line:unknown)=>{
-  const x=exact(line,'amount,kind,status')
-  if((x.kind!=='BANK'&&x.kind!=='PROVIDER')||typeof x.status!=='string')fail()
+  const x=exact(line,'amount,corrected,kind,original_amount,status')
+  if((x.kind!=='BANK'&&x.kind!=='PROVIDER')||typeof x.status!=='string'||typeof x.corrected!=='boolean')fail()
   if(x.kind==='BANK'&&x.status!=='CONFIRMED'&&x.status!=='REVERSED')fail()
   if(x.kind==='PROVIDER'&&x.status!=='FINAL'&&x.status!=='REORG')fail()
-  return {kind:x.kind,status:x.status as Statement['status'],amount:parseMoney(x.amount)}
+  const amount=parseMoney(x.amount),original_amount=parseMoney(x.original_amount)
+  if(x.corrected!==(amount.asset!==original_amount.asset||amount.minor_units!==original_amount.minor_units))fail()
+  return {kind:x.kind,status:x.status as Statement['status'],amount,original_amount,corrected:x.corrected}
  })
  const documents=o.documents.map((doc:unknown)=>{
   const x=exact(doc,'digest,kind')

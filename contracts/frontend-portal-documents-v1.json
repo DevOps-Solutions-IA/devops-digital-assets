@@ -1,0 +1,68 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DDA laboratory client documents and order history",
+    "version": "1.1.0",
+    "description": "CLIENT_APPROVER MFA cookie projection. History uses approved effective statement amounts and retains original observations. No private finance, routes, destinations or source identities."
+  },
+  "paths": {
+    "/portal-api/client/documents": {
+      "get": {
+        "roles": ["CLIENT_APPROVER"],
+        "mfa": true,
+        "parameters": [
+          {"name": "before", "in": "query", "required": true, "schema": {"type": "string"}},
+          {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}
+        ],
+        "responses": {
+          "200": {"description": "Document page", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DocumentPage"}}}},
+          "401": {"$ref": "#/components/responses/Unauthenticated"},
+          "403": {"$ref": "#/components/responses/Forbidden"}
+        }
+      }
+    },
+    "/portal-api/client/documents/{order_id}/{kind}": {
+      "get": {
+        "roles": ["CLIENT_APPROVER"],
+        "mfa": true,
+        "parameters": [
+          {"name": "order_id", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[1-9][0-9]{0,18}$"}},
+          {"name": "kind", "in": "path", "required": true, "schema": {"enum": ["INVOICE_LAB", "CREDIT_LAB"]}}
+        ],
+        "responses": {
+          "200": {"description": "Authorized laboratory document", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Document"}}}},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      }
+    },
+    "/portal-api/client/orders/{order_id}/history": {
+      "get": {
+        "roles": ["CLIENT_APPROVER"],
+        "mfa": true,
+        "parameters": [{"name": "order_id", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[1-9][0-9]{0,18}$"}}],
+        "responses": {
+          "200": {"description": "Client-safe history, compensation, effective statements and documents", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/History"}}}},
+          "403": {"$ref": "#/components/responses/Forbidden"},
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {"type": "object", "additionalProperties": false, "required": ["code"], "properties": {"code": {"enum": ["INVALID_INPUT", "UNAUTHENTICATED", "FORBIDDEN", "NOT_FOUND", "UNAVAILABLE"]}}},
+      "Money": {"type": "object", "additionalProperties": false, "required": ["asset", "network", "scale", "minor_units"], "properties": {"asset": {"type": "string"}, "network": {"type": "string"}, "scale": {"type": "integer"}, "minor_units": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$"}}},
+      "DocumentItem": {"type": "object", "additionalProperties": false, "required": ["order_id", "kind", "digest", "legal_invoice", "status", "principal", "fee", "iva"], "properties": {"order_id": {"type": "string"}, "kind": {"enum": ["INVOICE_LAB", "CREDIT_LAB"]}, "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "legal_invoice": {"const": false}, "status": {"type": "string"}, "principal": {"$ref": "#/components/schemas/Money"}, "fee": {"$ref": "#/components/schemas/Money"}, "iva": {"$ref": "#/components/schemas/Money"}}},
+      "DocumentPage": {"type": "object", "additionalProperties": false, "required": ["items", "next_before", "mode", "real_funds"], "properties": {"items": {"type": "array", "maxItems": 20, "items": {"$ref": "#/components/schemas/DocumentItem"}}, "next_before": {"type": ["string", "null"]}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}}},
+      "Document": {"allOf": [{"$ref": "#/components/schemas/DocumentItem"}, {"type": "object", "required": ["rounding", "mode", "real_funds"], "properties": {"rounding": {"const": "HALF_UP_V1"}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}, "reverses_digest": {"type": "string"}}}]},
+      "Statement": {"type": "object", "additionalProperties": false, "required": ["kind", "status", "amount", "original_amount", "corrected"], "properties": {"kind": {"enum": ["BANK", "PROVIDER"]}, "status": {"enum": ["CONFIRMED", "REVERSED", "FINAL", "REORG"]}, "amount": {"$ref": "#/components/schemas/Money"}, "original_amount": {"$ref": "#/components/schemas/Money"}, "corrected": {"type": "boolean"}}},
+      "History": {"type": "object", "additionalProperties": false, "required": ["order_id", "status", "uncertainty", "compensated", "statements", "documents", "mode", "real_funds"], "properties": {"order_id": {"type": "string"}, "status": {"type": "string"}, "uncertainty": {"type": "boolean"}, "compensated": {"type": "boolean"}, "statements": {"type": "array", "maxItems": 8, "items": {"$ref": "#/components/schemas/Statement"}}, "documents": {"type": "array", "maxItems": 2, "items": {"type": "object", "required": ["kind", "digest"], "properties": {"kind": {"enum": ["INVOICE_LAB", "CREDIT_LAB"]}, "digest": {"type": "string"}}}}, "mode": {"const": "LAB_ONLY"}, "real_funds": {"const": false}}}
+    },
+    "responses": {
+      "Unauthenticated": {"description": "Unauthenticated", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Forbidden": {"description": "Forbidden", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "NotFound": {"description": "Not found", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+    }
+  }
+}

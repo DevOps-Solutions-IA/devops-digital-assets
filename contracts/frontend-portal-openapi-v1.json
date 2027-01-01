@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DDA laboratory client portal API",
+    "version": "1.1.0",
+    "description": "Complete versioned cookie portal surface for registration, verification, native wallets, renewal, revocation, historical audit, quotes, documents, history and reconciliation. LAB_ONLY. Complements institutional /v1 OpenAPI."
+  },
+  "paths": {
+    "/portal-api/session": {"get": {"responses": {"200": {"description": "Session context"}, "401": {"description": "Unauthenticated"}}}},
+    "/portal-api/access/client": {"get": {"responses": {"200": {"description": "Client capability"}, "403": {"description": "Forbidden"}}}},
+    "/portal-api/access/admin": {"get": {"responses": {"200": {"description": "Admin capability"}, "403": {"description": "Forbidden"}}}},
+    "/portal-api/client/overview": {"get": {"roles": ["CLIENT_VIEWER", "CLIENT_OPERATOR", "CLIENT_APPROVER"], "responses": {"200": {"description": "Overview"}, "403": {"description": "Forbidden"}}}},
+    "/portal-api/client/orders": {"get": {"parameters": [{"name": "before", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Order page"}, "403": {"description": "Forbidden"}}}},
+    "/portal-api/client/quotes": {"get": {"parameters": [{"name": "before", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Quote page"}}}, "post": {"csrf": true, "roles": ["CLIENT_OPERATOR"], "mfa": true, "responses": {"201": {"description": "Quote requested"}, "403": {"description": "Forbidden"}}}},
+    "/portal-api/client/quote-options": {"get": {"responses": {"200": {"description": "Eligible cases and wallets"}}}},
+    "/portal-api/client/quotes/{quote_id}": {"get": {"responses": {"200": {"description": "Quote"}, "404": {"description": "Not found"}}}},
+    "/portal-api/client/quotes/{quote_id}/accept": {"post": {"csrf": true, "roles": ["CLIENT_OPERATOR"], "mfa": true, "responses": {"200": {"description": "Accepted"}}}},
+    "/portal-api/client/quotes/{quote_id}/approve": {"post": {"csrf": true, "roles": ["CLIENT_APPROVER"], "mfa": true, "responses": {"201": {"description": "Approved order"}}}},
+    "/portal-api/client/wallets": {"get": {"parameters": [{"name": "after", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Wallet page"}}}},
+    "/portal-api/client/wallets/{wallet_ref}/challenge": {"post": {"csrf": true, "responses": {"200": {"description": "Wallet challenge"}}}},
+    "/portal-api/client/wallets/{wallet_ref}/proof": {"post": {"csrf": true, "responses": {"200": {"description": "Wallet proof"}}}},
+    "/portal-api/client/wallets/{wallet_ref}/revoke": {"post": {"csrf": true, "responses": {"200": {"description": "Wallet revocation"}}}},
+    "/portal-api/client/orders/{order_id}/funding": {"get": {"responses": {"200": {"description": "Lab funding instruction"}}}},
+    "/portal-api/client/orders/{order_id}/wallet/challenge": {"post": {"csrf": true, "responses": {"200": {"description": "Order wallet challenge"}}}},
+    "/portal-api/client/orders/{order_id}/wallet/proof": {"post": {"csrf": true, "responses": {"200": {"description": "Order wallet proof"}}}},
+    "/portal-api/client/wallet-registrations": {"get": {"parameters": [{"name": "after", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Registration page"}}}, "post": {"csrf": true, "roles": ["CLIENT_OPERATOR"], "mfa": true, "responses": {"200": {"description": "Registration submitted"}}}},
+    "/portal-api/admin/wallet-registrations": {"get": {"roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "parameters": [{"name": "after", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Reviewer registration page"}}}},
+    "/portal-api/client/wallet-registrations/{wallet_ref}/challenge": {"post": {"csrf": true, "responses": {"200": {"description": "Registration challenge"}}}},
+    "/portal-api/client/wallet-registrations/{wallet_ref}/proof": {"post": {"csrf": true, "responses": {"200": {"description": "Registration proof"}}}},
+    "/portal-api/admin/wallet-registrations/{wallet_ref}/decision": {"post": {"csrf": true, "roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "responses": {"200": {"description": "Registration decision"}}}},
+    "/portal-api/client/native-wallets": {"get": {"parameters": [{"name": "after", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Native wallet page"}}}, "post": {"csrf": true, "roles": ["CLIENT_OPERATOR"], "mfa": true, "responses": {"200": {"description": "Native wallet submitted"}}}},
+    "/portal-api/admin/native-wallets": {"get": {"roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "parameters": [{"name": "after", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Reviewer native page"}}}},
+    "/portal-api/client/native-wallets/{wallet_ref}/challenge": {"post": {"csrf": true, "responses": {"200": {"description": "Native challenge"}}}},
+    "/portal-api/client/native-wallets/{wallet_ref}/proof": {"post": {"csrf": true, "responses": {"200": {"description": "Native proof after persist-time KYB and status revalidation"}}}},
+    "/portal-api/client/native-wallets/{wallet_ref}/renew": {"post": {"csrf": true, "responses": {"200": {"description": "Renewal challenge"}}}},
+    "/portal-api/client/native-wallets/{wallet_ref}/reattest": {"post": {"csrf": true, "responses": {"200": {"description": "Re-attestation challenge"}}}},
+    "/portal-api/admin/native-wallets/{wallet_ref}/decision": {"post": {"csrf": true, "roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "responses": {"200": {"description": "Native decision"}}}},
+    "/portal-api/admin/native-wallets/{wallet_ref}/revoke": {"post": {"csrf": true, "roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "responses": {"200": {"description": "Native revocation"}}}},
+    "/portal-api/admin/native-wallets/historical-audit": {"get": {"roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "responses": {"200": {"description": "Read-only historical audit"}}}, "post": {"csrf": true, "roles": ["COMPLIANCE_REVIEWER"], "mfa": true, "responses": {"200": {"description": "Idempotent historical audit record"}}}},
+    "/portal-api/client/documents": {"get": {"roles": ["CLIENT_APPROVER"], "mfa": true, "parameters": [{"name": "before", "in": "query", "required": true, "schema": {"type": "string"}}, {"name": "limit", "in": "query", "required": true, "schema": {"type": "integer", "minimum": 1, "maximum": 20}}], "responses": {"200": {"description": "Document page"}}}},
+    "/portal-api/client/documents/{order_id}/{kind}": {"get": {"roles": ["CLIENT_APPROVER"], "mfa": true, "responses": {"200": {"description": "Authorized document"}, "404": {"description": "Not found"}}}},
+    "/portal-api/client/orders/{order_id}/history": {"get": {"roles": ["CLIENT_APPROVER"], "mfa": true, "responses": {"200": {"description": "History with effective statement amounts, compensation and documents"}}}}
+  },
+  "components": {
+    "schemas": {
+      "Error": {"type": "object", "required": ["code"], "properties": {"code": {"type": "string"}}}
+    }
+  }
+}

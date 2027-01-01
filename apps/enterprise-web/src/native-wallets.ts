@@ -63,8 +63,13 @@ export async function nativeChallenge(w:string,purpose:'PROOF'|'RENEWAL'|'REATTE
 export async function nativeProof(w:string,ch:NativeChallenge,signature:string,signal:AbortSignal){const hex=normalizeNativeSignature(signature);if(!hex)fail();const x=exact(await request(false,'/'+encodeURIComponent(w)+'/proof',signal,{nonce:ch.nonce,signature:hex}),'mode,purpose,real_funds,status,wallet_ref');lab(x);if(x.wallet_ref!==w||x.purpose!==ch.purpose)fail();return status(x.status)}
 export async function nativeDecision(w:string,decision:'APPROVE'|'REJECT',signal:AbortSignal){return result(await request(true,'/'+encodeURIComponent(w)+'/decision',signal,{decision}),w,[decision==='APPROVE'?'ADMITTED_NATIVE':'REJECTED'])}
 export async function nativeRevoke(w:string,signal:AbortSignal){return result(await request(true,'/'+encodeURIComponent(w)+'/revoke',signal,{}),w,['REVOKED'])}
-export async function nativeAudit(signal:AbortSignal){
+export async function nativeAuditRead(signal:AbortSignal){
  const r=await fetch('/portal-api/admin/native-wallets/historical-audit',{credentials:'same-origin',cache:'no-store',signal})
+ if(!r.ok)throw new IdentityError(r.status)
+ return parseNativeAudit(await r.json())
+}
+export async function nativeAudit(signal:AbortSignal){
+ const r=await fetch('/portal-api/admin/native-wallets/historical-audit',{credentials:'same-origin',cache:'no-store',signal,method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
  if(!r.ok)throw new IdentityError(r.status)
  return parseNativeAudit(await r.json())
 }

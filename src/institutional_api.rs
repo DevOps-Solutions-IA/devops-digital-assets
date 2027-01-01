@@ -925,6 +925,7 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
             | "nativeDecide"
             | "nativeRevoke"
             | "nativeHistoricalAudit"
+            | "nativeHistoricalAuditRecord"
     ) {
         "lab_portal_wallet_registration_reviewer"
     } else {
@@ -1278,6 +1279,11 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
         }
         "nativeHistoricalAudit" if r.resource.is_none() && empty => c
             .query_one("SELECT portal.native_historical_audit($1)", &[h])
+            .map_err(db)?
+            .try_get(0)
+            .map_err(db)?,
+        "nativeHistoricalAuditRecord" if r.resource.is_none() && empty => c
+            .query_one("SELECT portal.native_historical_audit_record($1)", &[h])
             .map_err(db)?
             .try_get(0)
             .map_err(db)?,

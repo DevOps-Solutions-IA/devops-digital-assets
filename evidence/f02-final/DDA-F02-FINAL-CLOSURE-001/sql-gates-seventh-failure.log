@@ -1,0 +1,1260 @@
+/dev/sdd       1007G  950G  6.1G 100% /
+waiting for server to start.... done
+server started
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+REVOKE
+REVOKE
+COMMIT
+INSERT 0 6
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+DO
+CREATE ROLE
+SET
+DO
+RESET
+PASS: untrusted role cannot post
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+INSERT 0 3
+INSERT 0 3
+INSERT 0 7
+SET
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+DO
+RESET
+SET
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+DO
+RESET
+UPDATE 1
+SET
+DO
+RESET
+UPDATE 1
+PASS: inactive membership fail closed
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 4
+SET
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+DO
+RESET
+SET
+DO
+RESET
+INSERT 0 1
+SET
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+DO
+RESET
+PASS: persistent compliance review slice
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 5
+SET
+DO
+RESET
+SET
+t
+RESET
+SET
+DO
+RESET
+SET
+7
+RESET
+SET
+DO
+RESET
+DO
+PASS: synthetic source, evidence hash, scoped review, serialized admission, replay, limit, expiry, cross tenant and supersession
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+SET
+RESET
+SET
+t
+RESET
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+INSERT 0 3
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+DO
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+INSERT 0 5
+CREATE TRIGGER
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+COMMIT
+CREATE ROLE
+CREATE ROLE
+INSERT 0 2
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+GRANT
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+CREATE VIEW
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+CREATE FUNCTION
+COMMIT
+BEGIN
+GRANT
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMIT
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+CREATE TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+SET
+DO
+RESET
+PASS resolver role cannot read raw sessions, quota or orders
+BEGIN
+CREATE SCHEMA
+REVOKE
+CREATE ROLE
+GRANT
+ALTER TABLE
+CREATE TABLE
+CREATE TRIGGER
+GRANT
+GRANT
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+CREATE TABLE
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 2
+INSERT 0 5
+INSERT 0 5
+INSERT 0 3
+INSERT 0 1
+INSERT 0 9
+INSERT 0 9
+INSERT 0 9
+INSERT 0 2
+INSERT 0 2
+INSERT 0 9
+INSERT 0 9
+INSERT 0 1
+SET
+
+
+
+
+
+
+
+
+
+
+RESET
+UPDATE 1
+UPDATE 1
+BEGIN
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+CREATE SCHEMA
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+GRANT
+CREATE INDEX
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+UPDATE 1
+INSERT 0 1
+SET
+
+RESET
+CREATE ROLE
+CREATE ROLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+SET
+DO
+RESET
+SET
+DO
+RESET
+SET
+DO
+RESET
+PASS U03B separate resolver, role scope, expired/revoked handles and no raw privileges
+BEGIN
+CREATE ROLE
+GRANT
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+GRANT
+COMMIT
+CREATE ROLE
+SET
+DO
+RESET
+SET
+DO
+RESET
+PASS U03C dedicated verifier has no raw reads or canonical bank/order proof grants
+BEGIN
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+GRANT
+COMMIT
+SET
+DO
+RESET
+SET
+DO
+RESET
+PASS canonical F01 helper internal only; wallet verifier cannot bypass challenge and web runtime cannot attest
+BEGIN
+CREATE ROLE
+GRANT
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+INSERT 0 1
+INSERT 0 2
+SET
+
+
+
+RESET
+SET
+DO
+RESET
+SET
+DO
+RESET
+SET
+DO
+RESET
+PASS independent registration reviewer, verifier and web runtime ACL; no raw allowlist or proposal writes
+BEGIN
+CREATE ROLE
+GRANT
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DO
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+GRANT
+GRANT
+GRANT
+COMMIT
+CREATE ROLE
+SET
+DO
+RESET
+SET
+DO
+RESET
+SET
+DO
+RESET
+PASS native wallet verifier/reviewer/web runtime ACL; no raw registry writes
+BEGIN
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+BEGIN
+CREATE INDEX
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+CREATE FUNCTION
+SET
+                                                                                       native_submit                                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000011", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r01-adverse"}
+(1 row)
+
+                                                                                                                             native_issue                                                                                                                             
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "tenant": "a", "address": "0x0000000000000000000000000000000000000011", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775420, "wallet_ref": "r01-adverse"}
+(1 row)
+
+RESET
+SET
+ record_synthetic 
+------------------
+               10
+(1 row)
+
+RESET
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:23: NOTICE:  PASS r01 adverse
+DO
+SET
+RESET
+SET
+ review_assessment 
+-------------------
+ t
+(1 row)
+
+RESET
+SET
+                                                                                       native_submit                                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000012", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r01-expired"}
+(1 row)
+
+                                                                                                                             native_issue                                                                                                                             
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB", "tenant": "a", "address": "0x0000000000000000000000000000000000000012", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775420, "wallet_ref": "r01-expired"}
+(1 row)
+
+RESET
+SET
+ record_synthetic 
+------------------
+               12
+(1 row)
+
+RESET
+ pg_sleep 
+----------
+ 
+(1 row)
+
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:43: NOTICE:  PASS r01 expired
+DO
+SET
+RESET
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+SET
+ review_assessment 
+-------------------
+ t
+(1 row)
+
+RESET
+SET
+                                                                                      native_submit                                                                                       
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000013", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r01-review"}
+(1 row)
+
+                                                                                                                            native_issue                                                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC", "tenant": "a", "address": "0x0000000000000000000000000000000000000013", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r01-review"}
+(1 row)
+
+RESET
+SET
+ record_synthetic 
+------------------
+               14
+(1 row)
+
+RESET
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:64: NOTICE:  PASS r01 invalidated review
+DO
+SET
+ review_assessment 
+-------------------
+ t
+(1 row)
+
+RESET
+INSERT 0 1
+SET
+ bind_web_session 
+------------------
+ 
+(1 row)
+
+RESET
+SET
+                                                                                      native_submit                                                                                       
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000021", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r02-reject"}
+(1 row)
+
+                                                                                                                            native_issue                                                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "tenant": "a", "address": "0x0000000000000000000000000000000000000021", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r02-reject"}
+(1 row)
+
+                                                     native_attest                                                     
+-----------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_REVIEW", "purpose": "PROOF", "real_funds": false, "wallet_ref": "r02-reject"}
+(1 row)
+
+                                                                                                                             native_issue                                                                                                                              
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG", "tenant": "a", "address": "0x0000000000000000000000000000000000000021", "purpose": "RENEWAL", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r02-reject"}
+(1 row)
+
+RESET
+SET
+                                        native_decide                                        
+---------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "REJECTED", "real_funds": false, "wallet_ref": "r02-reject"}
+(1 row)
+
+RESET
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:89: NOTICE:  PASS r02 reject after challenge
+DO
+SET
+                                                                                      native_submit                                                                                       
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000022", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r02-revoke"}
+(1 row)
+
+                                                                                                                            native_issue                                                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH", "tenant": "a", "address": "0x0000000000000000000000000000000000000022", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r02-revoke"}
+(1 row)
+
+                                                     native_attest                                                     
+-----------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_REVIEW", "purpose": "PROOF", "real_funds": false, "wallet_ref": "r02-revoke"}
+(1 row)
+
+                                                                                                                             native_issue                                                                                                                              
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII", "tenant": "a", "address": "0x0000000000000000000000000000000000000022", "purpose": "RENEWAL", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r02-revoke"}
+(1 row)
+
+RESET
+SET
+                                       native_revoke                                        
+--------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "REVOKED", "real_funds": false, "wallet_ref": "r02-revoke"}
+(1 row)
+
+RESET
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:103: NOTICE:  PASS r02 revoke after challenge
+DO
+SET
+                                                                                      native_submit                                                                                       
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000023", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r02-expire"}
+(1 row)
+
+RESET
+INSERT 0 1
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:113: NOTICE:  PASS r02 expired challenge
+DO
+SET
+                                                                                      native_submit                                                                                       
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000024", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r02-replay"}
+(1 row)
+
+                                                                                                                            native_issue                                                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK", "tenant": "a", "address": "0x0000000000000000000000000000000000000024", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r02-replay"}
+(1 row)
+
+                                                                                                                            native_issue                                                                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL", "tenant": "a", "address": "0x0000000000000000000000000000000000000024", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r02-replay"}
+(1 row)
+
+                                                     native_attest                                                     
+-----------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_REVIEW", "purpose": "PROOF", "real_funds": false, "wallet_ref": "r02-replay"}
+(1 row)
+
+ expect_fail 
+-------------
+ 
+(1 row)
+
+ expect_fail 
+-------------
+ 
+(1 row)
+
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:124: NOTICE:  PASS r02 replay and dual-session challenges
+DO
+SET
+                                                                  native_historical_audit                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "items": [], "real_funds": false, "reattestation": "Native chain proof cannot be inferred from historical Ed25519 laboratory keys."}
+(1 row)
+
+RESET
+          case          
+------------------------
+ PASS r04 get read-only
+(1 row)
+
+SET
+                                                                                                                                                                                                                  native_historical_audit_record                                                                                                                                                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "items": [{"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-reject", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-replay", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-revoke", "source_kind": "NATIVE_CONTROL"}], "real_funds": false, "reattestation": "Native chain proof cannot be inferred from historical Ed25519 laboratory keys."}
+(1 row)
+
+                                                                                                                                                                                                                  native_historical_audit_record                                                                                                                                                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "items": [{"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-reject", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-replay", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-revoke", "source_kind": "NATIVE_CONTROL"}], "real_funds": false, "reattestation": "Native chain proof cannot be inferred from historical Ed25519 laboratory keys."}
+(1 row)
+
+                                                                                                                                                                                                                     native_historical_audit                                                                                                                                                                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "items": [{"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-reject", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-replay", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "r02-revoke", "source_kind": "NATIVE_CONTROL"}], "real_funds": false, "reattestation": "Native chain proof cannot be inferred from historical Ed25519 laboratory keys."}
+(1 row)
+
+RESET
+               case                
+-----------------------------------
+ PASS r04 idempotent unique record
+(1 row)
+
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+INSERT 0 1
+SET
+ bind_web_session 
+------------------
+ 
+(1 row)
+
+RESET
+SET
+                                                                                       native_submit                                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000014", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r01-session"}
+(1 row)
+
+                                                                                                                             native_issue                                                                                                                             
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD", "tenant": "a", "address": "0x0000000000000000000000000000000000000014", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r01-session"}
+(1 row)
+
+RESET
+UPDATE 1
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:158: NOTICE:  PASS r01 session revocation
+DO
+SET
+                                                                                     native_submit                                                                                      
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000015", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "r01-perm"}
+(1 row)
+
+                                                                                                                           native_issue                                                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"nonce": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE", "tenant": "a", "address": "0x0000000000000000000000000000000000000015", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775421, "wallet_ref": "r01-perm"}
+(1 row)
+
+RESET
+UPDATE 1
+SET
+ expect_fail 
+-------------
+ 
+(1 row)
+
+RESET
+psql:database/tests/portal_final_r01_r04.sql:168: NOTICE:  PASS r01 permission change
+DO
+UPDATE 1
+          ?column?          
+----------------------------
+ PASS R01 R02 R04 SQL gates
+(1 row)
+
+ set_config 
+------------
+ 1
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+SET
+psql:database/tests/portal_final_r03.sql:29: NOTICE:  PASS R03 effective amounts, original trace and tenant isolation
+DO
+RESET
+attestation persisted after adverse latest assessment
+waiting for server to shut down.... done
+server stopped

@@ -47,6 +47,8 @@ call("documents/"+oid+"/INVOICE_LAB","b",expected=404)
 assert call("documents?before=&limit=5","b")["items"]==[]
 hist=call("orders/"+oid+"/history","a")
 assert hist["compensated"] is True and len(hist["documents"])==2 and len(hist["statements"])>=2
+assert all(set(line)=={"kind","status","amount","original_amount","corrected"} for line in hist["statements"])
+assert all(line["corrected"] is False or line["amount"]!=line["original_amount"] for line in hist["statements"])
 call("orders/"+oid+"/history","b",expected=404)
 call("documents/999999/INVOICE_LAB","a",expected=404)
 print("PASS U03D HTTP documents, authorized download, history, tenant isolation and leak checks",flush=True)

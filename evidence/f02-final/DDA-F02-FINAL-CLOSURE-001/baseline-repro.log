@@ -1,0 +1,115 @@
+psql:database/tests/ledger.sql:25: NOTICE:  PASS: replay, tenant scope, balance, atomic rollback, immutability, compensations, outbox
+psql:database/tests/restricted_ledger.sql:34: NOTICE:  PASS: scoped post, session expiry, cross-tenant, missing/stale MFA, revocation, restricted raw access and idempotent receipt
+psql:database/tests/restricted_ledger.sql:44: NOTICE:  PASS: auditor tenant scope and read-only privileges
+psql:database/tests/compliance_review.sql:23: NOTICE:  PASS: scoped reviewer, immutable decision, replay, adverse, expired and cross-tenant rejection
+psql:database/tests/compliance_review.sql:39: NOTICE:  PASS: eligibility amount/asset checks and new unknown observation invalidates previous approval
+BASELINE_LAB /home/wundah/devops-digital-assets/target/pg-f02-final-baseline.XEp2vp
+CREATE OR REPLACE FUNCTION portal.native_verify_context(h text, p_wallet text, p_nonce text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'pg_catalog'
+AS $function$
+DECLARE c jsonb:=portal.native_lock(h,p_wallet,'PROPOSE'); t text:=c->>'tenant'; r portal.native_wallet%ROWTYPE; ch portal.native_challenge%ROWTYPE;
+BEGIN
+ SELECT * INTO r FROM portal.native_wallet WHERE tenant_id=t AND wallet_ref=p_wallet;
+ IF NOT FOUND OR r.requested_by IS DISTINCT FROM c->>'subject' THEN RAISE EXCEPTION 'native wallet denied' USING ERRCODE='42501'; END IF;
+ IF EXISTS(SELECT 1 FROM portal.native_revocation WHERE tenant_id=t AND wallet_ref=p_wallet) THEN RAISE EXCEPTION 'revoked' USING ERRCODE='42501'; END IF;
+ SELECT * INTO ch FROM portal.native_challenge z WHERE z.tenant_id=t AND z.wallet_ref=p_wallet AND z.nonce=p_nonce AND z.handle_hash=sha256(convert_to(h,'UTF8')) AND z.expires_at>floor(extract(epoch FROM clock_timestamp()))::bigint;
+ IF NOT FOUND THEN RAISE EXCEPTION 'challenge denied' USING ERRCODE='42501'; END IF;
+ IF EXISTS(SELECT 1 FROM portal.native_attestation WHERE nonce=p_nonce) THEN RAISE EXCEPTION 'proof replay' USING ERRCODE='23505'; END IF;
+ RETURN jsonb_build_object('tenant',t,'wallet_ref',p_wallet,'case_ref',r.case_ref,'chain_id',r.chain_id,'address',r.address,'nonce',ch.nonce,'expires_at',ch.expires_at,'purpose',ch.purpose);
+END $function$
+
+---ORDER_HISTORY---
+CREATE OR REPLACE FUNCTION portal.order_history(p_handle text, p_order bigint)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'pg_catalog'
+AS $function$
+DECLARE a jsonb; t text; v jsonb; statements jsonb; documents jsonb;
+BEGIN
+ a:=portal.document_actor(p_handle);
+ IF a->>'status' IS DISTINCT FROM '200' THEN RETURN a; END IF;
+ IF p_order IS NULL OR p_order<=0 THEN
+  RETURN jsonb_build_object('status',400,'body',jsonb_build_object('code','INVALID_INPUT')); END IF;
+ t:=a->>'tenant';
+ v:=orders.client_projection_internal(t,p_order);
+ IF v IS NULL THEN RETURN jsonb_build_object('status',404,'body',jsonb_build_object('code','NOT_FOUND')); END IF;
+ SELECT coalesce(jsonb_agg(jsonb_build_object('kind',l.kind,'status',l.status,'asset',l.asset,'units',l.units::text) ORDER BY l.kind,l.status),'[]'::jsonb)
+  INTO statements FROM settlement.statement_line l WHERE l.tenant_id=t AND l.order_id=p_order;
+ SELECT coalesce(jsonb_agg(jsonb_build_object('kind',d.kind,'digest',d.digest) ORDER BY d.kind),'[]'::jsonb)
+  INTO documents FROM financial_policy.lab_document d
+  WHERE d.tenant_id=t AND d.order_id=p_order AND d.digest=encode(sha256(convert_to(d.body::text,'UTF8')),'hex');
+ RETURN jsonb_build_object('status',200,'body',jsonb_build_object(
+  'order_id',p_order::text,'status',v->>'status',
+  'uncertainty',(v->>'status')='REVIEW_REQUIRED',
+  'compensated',(v->>'status')='COMPENSATED_LAB' OR EXISTS(SELECT 1 FROM settlement.compensation c WHERE c.tenant_id=t AND c.order_id=p_order),
+  'statements',statements,'documents',documents,'mode','LAB_ONLY','real_funds',false));
+END $function$
+
+---HISTORICAL_AUDIT---
+CREATE OR REPLACE FUNCTION portal.native_historical_audit(h text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'pg_catalog'
+AS $function$
+DECLARE c jsonb:=portal.native_actor(h,'REVIEW'); t text:=c->>'tenant'; result jsonb;
+BEGIN
+ INSERT INTO portal.native_historical_audit(tenant_id,source_kind,wallet_ref,finding)
+ SELECT t,'U03C_LAB_ED25519',c.wallet_ref,'NOT_NATIVE_CHAIN_PROOF'
+ FROM portal.wallet_challenge c JOIN portal.wallet_attestation a USING(nonce)
+ WHERE c.tenant_id=t
+ AND NOT EXISTS(SELECT 1 FROM portal.native_historical_audit z WHERE z.tenant_id=t AND z.source_kind='U03C_LAB_ED25519' AND z.wallet_ref=c.wallet_ref AND z.finding='NOT_NATIVE_CHAIN_PROOF');
+ INSERT INTO portal.native_historical_audit(tenant_id,source_kind,wallet_ref,finding)
+ SELECT t,'NATIVE_CONTROL',a.wallet_ref,'NATIVE_PROOF_RECORDED'
+ FROM portal.native_attestation a WHERE a.tenant_id=t
+ AND NOT EXISTS(SELECT 1 FROM portal.native_historical_audit z WHERE z.tenant_id=t AND z.source_kind='NATIVE_CONTROL' AND z.wallet_ref=a.wallet_ref AND z.finding='NATIVE_PROOF_RECORDED');
+ SELECT jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object('source_kind',source_kind,'wallet_ref',wallet_ref,'finding',finding) ORDER BY audit_id),'[]'::jsonb),'mode','LAB_ONLY','real_funds',false,'reattestation','Native chain proof cannot be inferred from historical Ed25519 laboratory keys.')
+ INTO result FROM portal.native_historical_audit WHERE tenant_id=t;
+ RETURN result;
+END $function$
+
+---UNIQUE_AUDIT---
+CREATE UNIQUE INDEX native_historical_audit_pkey ON portal.native_historical_audit USING btree (audit_id)
+---R01_RUNTIME---
+SET
+{"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000001", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "repro-r01"}
+{"nonce": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn", "tenant": "a", "address": "0x0000000000000000000000000000000000000001", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775173, "wallet_ref": "repro-r01"}
+RESET
+SET
+10
+RESET
+SET
+{"mode": "LAB_ONLY", "status": "PENDING_REVIEW", "purpose": "PROOF", "real_funds": false, "wallet_ref": "repro-r01"}
+RESET
+1
+---R02_RUNTIME---
+SET
+11
+RESET
+SET
+t
+SET
+{"mode": "LAB_ONLY", "status": "PENDING_PROOF", "address": "0x0000000000000000000000000000000000000002", "chain_id": "eip155:11155111", "real_funds": false, "wallet_ref": "repro-r02"}
+SET
+{"nonce": "ppppppppppppppppppppppppppppppppppppppppppp", "tenant": "a", "address": "0x0000000000000000000000000000000000000002", "purpose": "PROOF", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775173, "wallet_ref": "repro-r02"}
+{"mode": "LAB_ONLY", "status": "PENDING_REVIEW", "purpose": "PROOF", "real_funds": false, "wallet_ref": "repro-r02"}
+{"nonce": "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq", "tenant": "a", "address": "0x0000000000000000000000000000000000000002", "purpose": "RENEWAL", "case_ref": "order-case", "chain_id": "eip155:11155111", "expires_at": 1798775173, "wallet_ref": "repro-r02"}
+RESET
+SET
+{"mode": "LAB_ONLY", "status": "REJECTED", "real_funds": false, "wallet_ref": "repro-r02"}
+RESET
+SET
+{"mode": "LAB_ONLY", "status": "REJECTED", "purpose": "RENEWAL", "real_funds": false, "wallet_ref": "repro-r02"}
+RESET
+REJECTED|2
+---R04_RUNTIME---
+0
+SET
+{"mode": "LAB_ONLY", "items": [{"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "repro-r01", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "repro-r02", "source_kind": "NATIVE_CONTROL"}, {"finding": "NATIVE_PROOF_RECORDED", "wallet_ref": "repro-r02", "source_kind": "NATIVE_CONTROL"}], "real_funds": false, "reattestation": "Native chain proof cannot be inferred from historical Ed25519 laboratory keys."}
+RESET
+3
+RETAINED /home/wundah/devops-digital-assets/target/pg-f02-final-baseline.XEp2vp

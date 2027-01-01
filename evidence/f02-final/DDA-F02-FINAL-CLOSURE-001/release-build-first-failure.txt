@@ -1,0 +1,7 @@
+First release rebuild after R03 history transformer failed to compile.
+
+error[E0507]: cannot move out of index of `serde_json::Value`
+  --> src/bin/frontend_identity.rs
+corrected comparison moved serde_json::Value fields.
+
+Corrected candidate compares as_str() values and rebuilt successfully.

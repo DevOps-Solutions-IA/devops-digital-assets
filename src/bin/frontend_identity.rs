@@ -240,8 +240,30 @@ fn history_result(result: Value) -> Result<Value> {
             return Err("invalid statement".into());
         }
         let asset: Asset = serde_json::from_value(line["asset"].clone())?;
-        lines
-            .push(json!({"kind":kind,"status":status,"amount":money_units(asset,&line["units"])?}));
+        let original_asset: Asset = serde_json::from_value(line["original_asset"].clone())?;
+        let corrected = line["corrected"].as_bool().ok_or("invalid correction")?;
+        let current = (
+            line["asset"].as_str().ok_or("invalid statement asset")?,
+            line["units"].as_str().ok_or("invalid statement units")?,
+        );
+        let original = (
+            line["original_asset"]
+                .as_str()
+                .ok_or("invalid original asset")?,
+            line["original_units"]
+                .as_str()
+                .ok_or("invalid original units")?,
+        );
+        if corrected != (current != original) {
+            return Err("correction mismatch".into());
+        }
+        lines.push(json!({
+            "kind":kind,
+            "status":status,
+            "amount":money_units(asset,&line["units"])?,
+            "original_amount":money_units(original_asset,&line["original_units"])?,
+            "corrected":corrected
+        }));
     }
     let documents = body["documents"].as_array().ok_or("invalid documents")?;
     if documents.len() > 2 {

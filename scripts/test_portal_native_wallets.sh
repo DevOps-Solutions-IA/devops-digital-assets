@@ -36,6 +36,8 @@ for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0026_portal_native_wallets.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_native_wallet_fixture.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0028_portal_native_revalidation.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0029_portal_effective_history.sql
 echo "Isolated laboratory retained: $LAB"
 
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
@@ -74,10 +76,14 @@ done
 curl --noproxy '*' --silent --fail http://127.0.0.1:55502/v1/health
 echo
 
+python3 scripts/check_portal_contracts.py
 python3 scripts/test_portal_wallets_http.py
 echo "PASS historical U03C wallet HTTP retained before native registry checks"
 python3 scripts/test_portal_native_wallets_http.py
 echo "PASS D011 native wallet registry laboratory HTTP"
+"$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_final_r01_r04.sql
+"$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_final_r03.sql
+echo "PASS F02 final SQL gates after native HTTP"
 if [ "${1:-}" = "--browser" ]; then
  cd apps/enterprise-web
  npx --no-install playwright test tests/portal-native-wallets.spec.ts --trace off

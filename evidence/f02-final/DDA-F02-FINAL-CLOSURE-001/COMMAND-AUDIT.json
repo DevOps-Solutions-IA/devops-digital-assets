@@ -1,0 +1,99 @@
+{
+  "baseline": "81622408f15793150accc69b3757dd20c5a5bba6",
+  "commands": [
+    {
+      "name": "verify",
+      "argv": [
+        "python3",
+        "scripts/projectctl.py",
+        "verify"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6"
+    },
+    {
+      "name": "sql-gates",
+      "argv": [
+        "scripts/test_portal_final_sql.sh"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/sql-gates.log",
+      "log_sha256": "ff9cef1626c3b47b75b6112f200241aea01764b961882fd1e581fda5ee12cce2"
+    },
+    {
+      "name": "native-http",
+      "argv": [
+        "scripts/test_portal_native_wallets.sh"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/native-http-rewire.log",
+      "log_sha256": "3a6b645add31169229fda859babe0d8bbdf7131a898b6f891b655d23e9f48012"
+    },
+    {
+      "name": "native-browser",
+      "argv": [
+        "scripts/test_portal_native_wallets.sh",
+        "--browser"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/native-browser.log",
+      "log_sha256": "dd323107a2616d6a452a15e80cadc750b6c0efd96f259ccb36b59d08c4d652bc"
+    },
+    {
+      "name": "u03d-http",
+      "argv": [
+        "scripts/test_portal_u03d.sh",
+        "--http"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03d-http.log",
+      "log_sha256": "5d7d131fcaec58d63e74ac304a85ebb900e742e783d536c4fe3577aff79f6f8a"
+    },
+    {
+      "name": "u03d-browser",
+      "argv": [
+        "scripts/test_portal_u03d.sh",
+        "--browser"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/u03d-browser.log",
+      "log_sha256": "8a4a4b858236a6e05cd0bd6e8b9fba45bbc54f0540ff49d9d6d6e8753d8c567e"
+    },
+    {
+      "name": "contracts",
+      "argv": [
+        "python3",
+        "scripts/check_portal_contracts.py"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6"
+    },
+    {
+      "name": "governance",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets",
+      "HEAD": "81622408f15793150accc69b3757dd20c5a5bba6",
+      "exit": 0,
+      "log": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/governance-tests.log",
+      "log_sha256": "29300dd3910d832d353cf4e4be73460be1ec43f2c216f31a6361d73f7f09fc8c"
+    }
+  ]
+}
