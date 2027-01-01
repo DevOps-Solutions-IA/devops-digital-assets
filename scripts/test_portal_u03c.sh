@@ -37,6 +37,7 @@ echo "Isolated laboratory retained: $LAB"
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03b_fixture.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0023_portal_wallets.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03c_fixture.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
 CARGO_HOME="$PWD/target/admission-f01-003/cargo-home" cargo test --locked --offline --test portal_quote_model -- --ignored --nocapture
 
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"

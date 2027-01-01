@@ -29,6 +29,8 @@ NATIVE_ADMIN="/portal-api/admin/native-wallets"
 NATIVE_AUDIT="/portal-api/admin/native-wallets/historical-audit"
 NATIVE_PATH=re.compile(r"/portal-api/client/native-wallets/([A-Za-z0-9_-]{1,128})/(challenge|proof|renew|reattest)")
 NATIVE_DECISION=re.compile(r"/portal-api/admin/native-wallets/([A-Za-z0-9_-]{1,128})/(decision|revoke)")
+DOCUMENT_PATH=re.compile(r"/portal-api/client/documents/([1-9][0-9]{0,18})/(INVOICE_LAB|CREDIT_LAB)")
+HISTORY_PATH=re.compile(r"/portal-api/client/orders/([1-9][0-9]{0,18})/history")
 QUOTE_ID=re.compile(r"[A-Za-z0-9_-]{1,128}")
 QUOTE_PATH=re.compile(r"/portal-api/client/quotes/([A-Za-z0-9_-]{1,128})(?:/(accept|approve))?")
 ISSUER="http://127.0.0.1:55486"
@@ -306,7 +308,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 resource,action=QUOTE_PATH.fullmatch(u.path).groups()
                 if action is not None:return self.reply(405,{"code":"METHOD_NOT_ALLOWED"})
                 return self.quote_reply("getQuote",resource=resource)
-            if u.path in ("/portal-api/client/overview","/portal-api/client/orders"):
+            if u.path in ("/portal-api/client/overview","/portal-api/client/orders","/portal-api/client/documents") or DOCUMENT_PATH.fullmatch(u.path) or HISTORY_PATH.fullmatch(u.path):
                 if self.single("Origin") not in (None,WEB) or self.single("Sec-Fetch-Site") == "cross-site":
                     return self.reply(403,{"code":"FORBIDDEN"})
                 fields={}
@@ -318,12 +320,32 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     if not re.fullmatch(r"0|[1-9][0-9]{0,18}",before) or int(before)>9223372036854775807 or not re.fullmatch(r"[1-9]|1[0-9]|20",limit):raise ValueError("page")
                     fields={"before":before,"limit":int(limit)}
                     action="portal_orders"
+                elif u.path=="/portal-api/client/documents":
+                    q=urllib.parse.parse_qs(u.query,strict_parsing=True,max_num_fields=2,keep_blank_values=True)
+                    if set(q)!={"before","limit"} or any(len(v)!=1 for v in q.values()):raise ValueError("page")
+                    before,limit=q["before"][0],q["limit"][0]
+                    if (before and not re.fullmatch(r"[1-9][0-9]{0,18}:(INVOICE_LAB|CREDIT_LAB)",before)) or not re.fullmatch(r"[1-9]|1[0-9]|20",limit):raise ValueError("page")
+                    fields={"before":before,"limit":int(limit)}
+                    action="portal_documents"
+                elif DOCUMENT_PATH.fullmatch(u.path):
+                    if u.query:raise ValueError("query")
+                    order,kind=DOCUMENT_PATH.fullmatch(u.path).groups()
+                    if int(order)>9223372036854775807:raise ValueError("order")
+                    fields={"order":order,"kind":kind}
+                    action="portal_document"
+                elif HISTORY_PATH.fullmatch(u.path):
+                    if u.query:raise ValueError("query")
+                    order=HISTORY_PATH.fullmatch(u.path).group(1)
+                    if int(order)>9223372036854775807:raise ValueError("order")
+                    fields={"order":order}
+                    action="portal_order_history"
                 elif u.query:raise ValueError("query")
                 handle=self.read_cookie(COOKIE)
                 if not handle:return self.reply(401,{"code":"UNAUTHENTICATED"})
                 result=one(action,handle,fields)
                 status=result.get("status")
-                if set(result)!={"status","body"} or type(status) is not int or status not in (200,400,401,403) or not isinstance(result["body"],dict):raise OSError("portal response")
+                allowed=(200,400,401,403,404) if action!="portal_overview" and action!="portal_orders" else (200,400,401,403)
+                if set(result)!={"status","body"} or type(status) is not int or status not in allowed or not isinstance(result["body"],dict):raise OSError("portal response")
                 return self.reply(status,result["body"],cookies=[cookie(COOKIE,"","/portal-api",0)] if status==401 else ())
             if u.query:raise ValueError("query")
             if u.path in ("/portal-api/session","/portal-api/access/client","/portal-api/access/admin"):

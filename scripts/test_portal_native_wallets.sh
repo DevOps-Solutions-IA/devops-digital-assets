@@ -35,6 +35,7 @@ for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03c_registration_fixture.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0026_portal_native_wallets.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_native_wallet_fixture.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
 echo "Isolated laboratory retained: $LAB"
 
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"

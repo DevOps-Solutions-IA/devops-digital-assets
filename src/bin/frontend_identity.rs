@@ -5,7 +5,7 @@ use digital_assets_lab::adapters::{
 };
 use postgres::{Client, Config, NoTls};
 use serde::Deserialize;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 use std::{
     env, fs,
     io::{self, BufRead, Write},
@@ -26,6 +26,246 @@ fn amount_json(asset: Asset, raw: &Value) -> Result<Value> {
     Ok(
         json!({"asset":amount.asset().code(),"network":network,"scale":amount.asset().scale(),"minor_units":units}),
     )
+}
+fn portal_denial(result: &Value) -> Result<Value> {
+    let status = result["status"].as_u64().ok_or("invalid portal status")?;
+    if !matches!(status, 200 | 400 | 401 | 403 | 404) || !result["body"].is_object() {
+        return Err("invalid portal result".into());
+    }
+    if status != 200 {
+        let code = match status {
+            400 => "INVALID_INPUT",
+            401 => "UNAUTHENTICATED",
+            403 => "FORBIDDEN",
+            404 => "NOT_FOUND",
+            _ => return Err("invalid status".into()),
+        };
+        return Ok(json!({"status":status,"body":{"code":code}}));
+    }
+    Ok(result.clone())
+}
+fn leak_free(v: &Value) -> bool {
+    let dumped = v.to_string();
+    ![
+        "estimated_own_cost",
+        "income_tax",
+        "\"net\"",
+        "\"route\"",
+        "\"journal\"",
+        "\"ica\"",
+        "\"gmf\"",
+        "source_name",
+        "terms_hash",
+        "wallet_ref",
+    ]
+    .iter()
+    .any(|k| dumped.contains(k))
+}
+fn money_units(asset: Asset, units: &Value) -> Result<Value> {
+    amount_json(asset, units)
+}
+fn document_item(row: &Value, full: bool) -> Result<Value> {
+    let order_id = row["order_id"].as_str().ok_or("invalid order id")?;
+    let parsed = order_id.parse::<i64>()?;
+    if parsed <= 0 || parsed.to_string() != order_id {
+        return Err("invalid order id".into());
+    }
+    let kind = row["kind"].as_str().ok_or("invalid kind")?;
+    if !matches!(kind, "INVOICE_LAB" | "CREDIT_LAB") {
+        return Err("invalid kind".into());
+    }
+    let digest = row["digest"].as_str().ok_or("invalid digest")?;
+    if digest.len() != 64
+        || !digest
+            .bytes()
+            .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+    {
+        return Err("invalid digest".into());
+    }
+    if row["legal_invoice"] != false {
+        return Err("legal invoice claimed".into());
+    }
+    let state = row["status"].as_str().ok_or("invalid order state")?;
+    if !matches!(
+        state,
+        "RETURNED_LAB"
+            | "REVIEW_REQUIRED"
+            | "COMPENSATED_LAB"
+            | "CANCELLED"
+            | "RECONCILED_LAB"
+            | "SIMULATION_PENDING"
+            | "AWAITING_WALLET_AND_FUNDING"
+    ) {
+        return Err("invalid state".into());
+    }
+    let asset: Asset = serde_json::from_value(row["asset"].clone())?;
+    let mut out = json!({
+        "order_id":order_id,"kind":kind,"digest":digest,"legal_invoice":false,"status":state,
+        "principal":money_units(asset,&row["principal_units"])?,
+        "fee":money_units(asset,&row["fee_units"])?,
+        "iva":money_units(asset,&row["iva_units"])?
+    });
+    if full {
+        if row["mode"] != "LAB_ONLY"
+            || row["real_funds"] != false
+            || row["rounding"] != "HALF_UP_V1"
+        {
+            return Err("invalid document mode".into());
+        }
+        out["rounding"] = json!("HALF_UP_V1");
+        out["mode"] = json!("LAB_ONLY");
+        out["real_funds"] = json!(false);
+        if kind == "CREDIT_LAB" {
+            let rev = row["reverses_digest"]
+                .as_str()
+                .ok_or("missing reverse digest")?;
+            if rev.len() != 64
+                || !rev
+                    .bytes()
+                    .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+            {
+                return Err("invalid reverse digest".into());
+            }
+            out["reverses_digest"] = json!(rev);
+        } else if !row["reverses_digest"].is_null() {
+            return Err("invoice reverse digest".into());
+        }
+    }
+    if !leak_free(&out) {
+        return Err("document leak".into());
+    }
+    Ok(out)
+}
+fn document_page_result(result: Value) -> Result<Value> {
+    let denied = portal_denial(&result)?;
+    if denied["status"] != 200 {
+        return Ok(denied);
+    }
+    if result["body"]["mode"] != "LAB_ONLY" || result["body"]["real_funds"] != false {
+        return Err("invalid document page".into());
+    }
+    let page = result["body"]["items"]
+        .as_array()
+        .ok_or("invalid document items")?;
+    if page.len() > 20 {
+        return Err("invalid page length".into());
+    }
+    let mut rows = Vec::with_capacity(page.len());
+    let mut previous: Option<(i64, String)> = None;
+    for row in page {
+        let item = document_item(row, false)?;
+        let key = (
+            item["order_id"]
+                .as_str()
+                .ok_or("invalid order id")?
+                .parse::<i64>()?,
+            item["kind"].as_str().ok_or("invalid kind")?.to_string(),
+        );
+        if previous.as_ref().is_some_and(|p| key >= *p) {
+            return Err("invalid document ordering".into());
+        }
+        previous = Some(key);
+        rows.push(item);
+    }
+    let next = &result["body"]["next_before"];
+    if !next.is_null() {
+        let cursor = next.as_str().ok_or("invalid next cursor")?;
+        let last = rows.last().ok_or("empty next cursor")?;
+        let expect = format!(
+            "{}:{}",
+            last["order_id"].as_str().ok_or("invalid order id")?,
+            last["kind"].as_str().ok_or("invalid kind")?
+        );
+        if cursor != expect {
+            return Err("invalid next cursor".into());
+        }
+    }
+    Ok(
+        json!({"status":200,"body":{"items":rows,"next_before":next,"mode":"LAB_ONLY","real_funds":false}}),
+    )
+}
+fn document_get_result(result: Value) -> Result<Value> {
+    let denied = portal_denial(&result)?;
+    if denied["status"] != 200 {
+        return Ok(denied);
+    }
+    Ok(json!({"status":200,"body":document_item(&result["body"], true)?}))
+}
+fn history_result(result: Value) -> Result<Value> {
+    let denied = portal_denial(&result)?;
+    if denied["status"] != 200 {
+        return Ok(denied);
+    }
+    let body = &result["body"];
+    if body["mode"] != "LAB_ONLY" || body["real_funds"] != false {
+        return Err("invalid history".into());
+    }
+    let order_id = body["order_id"].as_str().ok_or("invalid order id")?;
+    let parsed = order_id.parse::<i64>()?;
+    if parsed <= 0 || parsed.to_string() != order_id {
+        return Err("invalid order id".into());
+    }
+    let state = body["status"].as_str().ok_or("invalid order state")?;
+    if !matches!(
+        state,
+        "RETURNED_LAB"
+            | "REVIEW_REQUIRED"
+            | "COMPENSATED_LAB"
+            | "CANCELLED"
+            | "RECONCILED_LAB"
+            | "SIMULATION_PENDING"
+            | "AWAITING_WALLET_AND_FUNDING"
+    ) {
+        return Err("invalid state".into());
+    }
+    let uncertainty = body["uncertainty"].as_bool().ok_or("invalid uncertainty")?;
+    let compensated = body["compensated"]
+        .as_bool()
+        .ok_or("invalid compensation")?;
+    if uncertainty != (state == "REVIEW_REQUIRED") {
+        return Err("uncertainty mismatch".into());
+    }
+    let statements = body["statements"].as_array().ok_or("invalid statements")?;
+    if statements.len() > 8 {
+        return Err("unbounded statements".into());
+    }
+    let mut lines = Vec::new();
+    for line in statements {
+        let kind = line["kind"].as_str().ok_or("invalid statement kind")?;
+        let status = line["status"].as_str().ok_or("invalid statement status")?;
+        if !matches!(
+            (kind, status),
+            ("BANK", "CONFIRMED" | "REVERSED") | ("PROVIDER", "FINAL" | "REORG")
+        ) {
+            return Err("invalid statement".into());
+        }
+        let asset: Asset = serde_json::from_value(line["asset"].clone())?;
+        lines
+            .push(json!({"kind":kind,"status":status,"amount":money_units(asset,&line["units"])?}));
+    }
+    let documents = body["documents"].as_array().ok_or("invalid documents")?;
+    if documents.len() > 2 {
+        return Err("unbounded documents".into());
+    }
+    let mut docs = Vec::new();
+    for doc in documents {
+        let kind = doc["kind"].as_str().ok_or("invalid kind")?;
+        let digest = doc["digest"].as_str().ok_or("invalid digest")?;
+        if !matches!(kind, "INVOICE_LAB" | "CREDIT_LAB")
+            || digest.len() != 64
+            || !digest
+                .bytes()
+                .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+        {
+            return Err("invalid history document".into());
+        }
+        docs.push(json!({"kind":kind,"digest":digest}));
+    }
+    let out = json!({"status":200,"body":{"order_id":order_id,"status":state,"uncertainty":uncertainty,"compensated":compensated,"statements":lines,"documents":docs,"mode":"LAB_ONLY","real_funds":false}});
+    if !leak_free(&out) {
+        return Err("history leak".into());
+    }
+    Ok(out)
 }
 fn portal_result(mut result: Value, list: bool) -> Result<Value> {
     let status = result["status"].as_u64().ok_or("invalid portal status")?;
@@ -125,6 +365,10 @@ struct Request {
     before: Option<String>,
     #[serde(default)]
     limit: Option<i32>,
+    #[serde(default)]
+    order: String,
+    #[serde(default)]
+    kind: String,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -236,12 +480,80 @@ fn run() -> Result<()> {
             if checked(&q.handle, 43, 43)
                 && q.tenant.is_empty()
                 && q.before.is_none()
-                && q.limit.is_none() =>
+                && q.limit.is_none()
+                && q.order.is_empty()
+                && q.kind.is_empty() =>
         {
             let mut db = connection(&socket, port, "lab_web_runtime")?;
             let row = db.query_one("SELECT portal.overview($1)", &[&q.handle])?;
             let result: Value = row.try_get(0)?;
             emit(&portal_result(result, false)?)?;
+        }
+        "portal_documents"
+            if checked(&q.handle, 43, 43)
+                && q.tenant.is_empty()
+                && q.order.is_empty()
+                && q.kind.is_empty() =>
+        {
+            let before = q.before.as_deref().unwrap_or("");
+            let limit = q.limit.ok_or("missing limit")?;
+            if !(1..=20).contains(&limit) {
+                return Err("invalid page".into());
+            }
+            if !before.is_empty() {
+                let (oid, kind) = before.split_once(':').ok_or("invalid cursor")?;
+                if oid
+                    .parse::<i64>()
+                    .ok()
+                    .filter(|n| *n > 0 && n.to_string() == oid)
+                    .is_none()
+                    || !matches!(kind, "INVOICE_LAB" | "CREDIT_LAB")
+                {
+                    return Err("invalid cursor".into());
+                }
+            }
+            let mut db = connection(&socket, port, "lab_web_runtime")?;
+            let row = db.query_one(
+                "SELECT portal.document_page($1,$2,$3)",
+                &[&q.handle, &before, &limit],
+            )?;
+            let result: Value = row.try_get(0)?;
+            emit(&document_page_result(result)?)?;
+        }
+        "portal_document"
+            if checked(&q.handle, 43, 43)
+                && q.tenant.is_empty()
+                && q.before.is_none()
+                && q.limit.is_none()
+                && matches!(q.kind.as_str(), "INVOICE_LAB" | "CREDIT_LAB") =>
+        {
+            let order = q.order.parse::<i64>()?;
+            if order <= 0 || order.to_string() != q.order {
+                return Err("invalid order".into());
+            }
+            let mut db = connection(&socket, port, "lab_web_runtime")?;
+            let row = db.query_one(
+                "SELECT portal.document_get($1,$2,$3)",
+                &[&q.handle, &order, &q.kind],
+            )?;
+            let result: Value = row.try_get(0)?;
+            emit(&document_get_result(result)?)?;
+        }
+        "portal_order_history"
+            if checked(&q.handle, 43, 43)
+                && q.tenant.is_empty()
+                && q.before.is_none()
+                && q.limit.is_none()
+                && q.kind.is_empty() =>
+        {
+            let order = q.order.parse::<i64>()?;
+            if order <= 0 || order.to_string() != q.order {
+                return Err("invalid order".into());
+            }
+            let mut db = connection(&socket, port, "lab_web_runtime")?;
+            let row = db.query_one("SELECT portal.order_history($1,$2)", &[&q.handle, &order])?;
+            let result: Value = row.try_get(0)?;
+            emit(&history_result(result)?)?;
         }
         "portal_orders" if checked(&q.handle, 43, 43) && q.tenant.is_empty() => {
             let raw = q.before.as_deref().ok_or("missing cursor")?;
@@ -308,28 +620,22 @@ mod portal_tests {
         ] {
             let mut row = item();
             row[k] = v;
-            assert!(
-                portal_result(
-                    json!({"status":200,"body":{"items":[row],"next_before":null}}),
-                    true
-                )
-                .is_err()
-            );
+            assert!(portal_result(
+                json!({"status":200,"body":{"items":[row],"next_before":null}}),
+                true
+            )
+            .is_err());
         }
-        assert!(
-            portal_result(
-                json!({"status":200,"body":{"items":[item()],"next_before":"3"}}),
-                true
-            )
-            .is_err()
-        );
-        assert!(
-            portal_result(
-                json!({"status":200,"body":{"items":[item(),item()],"next_before":null}}),
-                true
-            )
-            .is_err()
-        );
+        assert!(portal_result(
+            json!({"status":200,"body":{"items":[item()],"next_before":"3"}}),
+            true
+        )
+        .is_err());
+        assert!(portal_result(
+            json!({"status":200,"body":{"items":[item(),item()],"next_before":null}}),
+            true
+        )
+        .is_err());
     }
     #[test]
     fn portal_errors_and_overview_are_minimal_and_lab_only() {

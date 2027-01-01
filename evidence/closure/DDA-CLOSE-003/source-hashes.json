@@ -1,0 +1,17 @@
+{
+  "database/migrations/0027_portal_documents.sql": "0ad8df39effb40fcfdfbaeb68695895be70bf3020907aca9fe35cc9888d518c3",
+  "database/tests/portal_u03d_assert.sql": "b71310bb8123a76ce9290c311dff972fe3e737667a3aba2dfc6e4caa5e1fdbd4",
+  "database/tests/portal_u03d_empty.sql": "4b2bf1cf1715c9bcda3bba4d905d83f1c708abffce596ce0a9c2827a57febeb0",
+  "database/tests/portal_u03d_institutional.sql": "b5e5575dd06db3eba68994de84306fa8576db88539e5d6f2660c5b14753c6eac",
+  "database/tests/portal_u03d_oidc.sql": "42fe13edfcedb0837ec9cd5b4288108a5711d3e192b0b84203790e75b841a81b",
+  "src/bin/frontend_identity.rs": "8e4e12c9bbc128737ab259c1cc4d2582762b43a98030393d0bde753c72242251",
+  "scripts/frontend_identity_http.py": "c9b0b7d4326fbc9e37c621af2f08deb2e28f921d2dc83bf72b6ef3645e223d20",
+  "scripts/test_portal_u03d.sh": "4cb0d31683dd3c3afeae312b486ef809165d12170cdbd851f90e53b54c7f523b",
+  "scripts/test_portal_documents_http.py": "719b8cd27eeaab10fdb0077485ed8da473ac3cec1fc869474483974fbf07a78f",
+  "apps/enterprise-web/src/documents.ts": "4c17570a09936b3a9e38cc758bba078e3735bfe3608a25d384224fcefd9e40a4",
+  "apps/enterprise-web/src/documents-ui.tsx": "1175ecbdd678b246cc84019b27b68b3d38eedf915c2cdbdcda0676167534f1a2",
+  "apps/enterprise-web/src/identity-ui.tsx": "88361b756f589b15a7820c58af500f37e6654dd49719b626fe03cb42dee7a677",
+  "apps/enterprise-web/src/portal-ui.tsx": "5e79e5b5a1e3aa92ad493229b3563ed7466fb2462e1673d21f7a93c4a7311963",
+  "apps/enterprise-web/tests/documents.unit.test.ts": "e183fce8397acf1af95a77974cee5832f114004573984262ecebcdf0b5a00f8c",
+  "apps/enterprise-web/tests/portal-documents.spec.ts": "a0575cecf3f57c7dc59221db57a5d6bf55bcf32c35292079ed1fdbd644037062"
+}

@@ -1,0 +1,46 @@
+
+Running 2 tests using 1 worker
+
+
+(node:2522477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] [chromium] › tests/portal-documents.spec.ts:36:1 › MFA approver sees authentic reconciled invoice without private fiscal fields
+  1) [chromium] › tests/portal-documents.spec.ts:36:1 › MFA approver sees authentic reconciled invoice without private fiscal fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('3.990,00 USD', { exact: true }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByText('3.990,00 USD', { exact: true }).first()
+
+
+      42 |  await expect(page.getByText('1.000.000,00 USD',{exact:true}).first()).toBeVisible()
+      43 |  await expect(page.getByText('21.000,00 USD',{exact:true}).first()).toBeVisible()
+    > 44 |  await expect(page.getByText('3.990,00 USD',{exact:true}).first()).toBeVisible()
+         |                                                                    ^
+      45 |  const listed=await (await page.request.get('/portal-api/client/documents?before=&limit=5')).json()
+      46 |  expect(listed.items.length).toBeGreaterThanOrEqual(2)
+      47 |  const invoice=listed.items.find((x:{kind:string})=>x.kind==='INVOICE_LAB')
+        at /home/wundah/devops-digital-assets/apps/enterprise-web/tests/portal-documents.spec.ts:44:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/[REDACTED]/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/[REDACTED]/error-context.md
+
+
+
+(node:2523243) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/2] [chromium] › tests/portal-documents.spec.ts:63:1 › operator cannot read documents and other tenant cannot download
+  1 failed
+    [chromium] › tests/portal-documents.spec.ts:36:1 › MFA approver sees authentic reconciled invoice without private fiscal fields 
+  1 passed (8.8s)

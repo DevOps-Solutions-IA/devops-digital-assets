@@ -26,6 +26,8 @@ for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03a_fixture.sql
 "$PG/psql" -X -qAt -v ON_ERROR_STOP=1 -c "SET SESSION AUTHORIZATION lab_client_approver; SELECT orders.client_status('00000000-0000-0000-0000-000000000012',1); SELECT orders.client_status('00000000-0000-0000-0000-000000000012',2);" > "$LAB/f01-before.json"
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0021_portal_read.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/tests/portal_u03d_empty.sql
 "$PG/psql" -X -qAt -v ON_ERROR_STOP=1 -c "SET SESSION AUTHORIZATION lab_client_approver; SELECT orders.client_status('00000000-0000-0000-0000-000000000012',1); SELECT orders.client_status('00000000-0000-0000-0000-000000000012',2);" > "$LAB/f01-after.json"
 cmp "$LAB/f01-before.json" "$LAB/f01-after.json"
 echo "PASS F01 client status byte-equal before and after migration (2 existing status cases)"

@@ -1,0 +1,29 @@
+{
+  "id": "DDA-CLOSE-003",
+  "phase": "F02",
+  "slice": "U03D",
+  "status": "LOCAL_CANDIDATE_UNREVIEWED",
+  "decision": "NO_GO_REAL_FUNDS",
+  "mode": "LAB_ONLY",
+  "baseline": "9f5b10e7bad70adc420736c36f8bae5015c8c671",
+  "branch": "phase/f02-enterprise-frontend",
+  "published": false,
+  "journal_sequence": 47,
+  "journal_head": "ee964ca9c6213dd9b7e8722d3ba0a042b7a5d4ce16362418fbc0255e682950f7",
+  "u03": "PARTIAL",
+  "u03d": "LOCAL_PASS_UNREVIEWED",
+  "u03e": "NOT_STARTED",
+  "independent_review": "OPEN",
+  "real_funds": false,
+  "production_authorized": false,
+  "remaining": [
+    "U03E integrated acceptance",
+    "Independent technical review",
+    "U04-U07",
+    "Wallet app, BIP-322, chain-state, physical key",
+    "F02 LOCAL_CLOSED",
+    "F03/F04 blocked",
+    "main merge blocked",
+    "publication of this uncommitted candidate"
+  ]
+}
