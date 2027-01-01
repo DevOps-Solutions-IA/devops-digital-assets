@@ -1,0 +1,18 @@
+{
+  "id": "u02",
+  "argv": [
+    "scripts/test_frontend_u02.sh"
+  ],
+  "cwd": "/home/wundah/devops-digital-assets",
+  "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "tool_versions": {
+    "python3": "Python 3.14.10",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+    "node": "v22.22.2"
+  },
+  "exit_code": 0,
+  "log": "evidence/reconcile/DDA-RECONCILE-002/logs/u02.log",
+  "sha256": "13c99314b7077949cda9b88ff16e7d7262e55761de725d8ad4ac2cb165822eb4",
+  "utc": "2027-01-01T02:01:18.769955+00:00"
+}

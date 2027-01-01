@@ -1,0 +1,28 @@
+=== antigravity ===
+d35e4b52f14fb3bd1bc41eb53339ab24f6eb1607
+=== connect-map ===
+79dea44ba5a3f2587f32f103f14f99d8bce04f23
+ M src/institutional_api.rs
+=== inventory-labs ===
+79dea44ba5a3f2587f32f103f14f99d8bce04f23
+ M scripts/security_inventory.py
+ M scripts/test_compliance_intent.sh
+ M scripts/test_financial_closure.sh
+ M scripts/test_frontend_u01.sh
+ M scripts/test_frontend_u02.sh
+ M scripts/test_institutional_api.sh
+ M scripts/test_lifecycle_integrated.sh
+ M scripts/test_oidc_binding.sh
+ M scripts/test_oidc_http.sh
+ M scripts/test_order_approval.sh
+ M scripts/test_policy_registry.sh
+ M scripts/test_portal_order_legacy.sh
+ M scripts/test_portal_u03a.sh
+ M scripts/test_portal_u03b.sh
+ M scripts/test_portal_u03c.sh
+ M scripts/test_portal_u03c_order.sh
+ M scripts/test_portal_u03c_registration.sh
+ M scripts/test_postgres_lab.sh
+ M scripts/test_postgres_residual.sh
+ M scripts/test_rust_postgres.sh
+ M scripts/test_settlement.sh

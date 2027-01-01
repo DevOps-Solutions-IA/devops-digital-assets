@@ -1,0 +1,27 @@
+{
+  "id": "frontend-unit-all",
+  "argv": [
+    "npx",
+    "vitest",
+    "run",
+    "tests/unit.test.ts",
+    "tests/portal.unit.test.ts",
+    "tests/quotes.unit.test.ts",
+    "tests/wallets.unit.test.ts",
+    "tests/registrations.unit.test.ts",
+    "tests/native-wallets.unit.test.ts",
+    "tests/documents.unit.test.ts"
+  ],
+  "cwd": "/home/wundah/devops-digital-assets/apps/enterprise-web",
+  "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "tool_versions": {
+    "python3": "Python 3.14.10",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+    "node": "v22.22.2"
+  },
+  "exit_code": 0,
+  "log": "evidence/reconcile/DDA-RECONCILE-002/logs/frontend-unit-all.log",
+  "sha256": "ec46eea281a1e56a72bd788bc0d3e5c3c088550f4ef5a9d91b3a25f5b717d64a",
+  "utc": "2027-01-01T02:02:15.506546+00:00"
+}

@@ -1,0 +1,6 @@
+local=0826cce860245c4c16a9fe5bef123d58d0bc3c95
+origin=16844b438afa7c0aa160458f5e59fc7c0b7e0833
+ahead_commits:
+0826cce F00: enterprise local master prompt, bilingual corporate stack and phase gates
+publication.ref=refs/heads/phase/f02-enterprise-frontend
+F00 not pushed: publication.ref authorizes only refs/heads/phase/f02-enterprise-frontend

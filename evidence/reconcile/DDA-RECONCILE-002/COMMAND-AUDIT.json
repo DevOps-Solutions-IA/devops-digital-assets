@@ -1,0 +1,372 @@
+{
+  "pack": "DDA-RECONCILE-002",
+  "utc": "2027-01-01T02:06:45.702594+00:00",
+  "git_head": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "command_count": 20,
+  "hash_mismatches": [],
+  "sanity_failures": [],
+  "result": "PASS",
+  "tree_during_original_tests": {
+    "git_head": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+    "uncommitted": [
+      ".gitignore",
+      "src/bin/frontend_identity.rs"
+    ],
+    "note": "head-during-tests.txt records HEAD 408727c. Tests after cargo-fmt-rerun ran on HEAD plus rustfmt and gitignore working-tree changes. Published HEAD 408727c itself failed cargo fmt --check; that failure is retained."
+  },
+  "heavy_tests_rerun": false,
+  "reason_no_rerun": "Disk 3.7G free / 100% used; existing logs retained. Current fmt --check PASS recaptured.",
+  "commands": [
+    {
+      "id": "cargo-clippy",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/cargo-clippy.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/cargo-clippy.log",
+      "recorded_sha256": "c9eab9755146e1699680e396352e90e72253b66dd61d611553c82fc27060d7aa",
+      "actual_sha256": "c9eab9755146e1699680e396352e90e72253b66dd61d611553c82fc27060d7aa",
+      "hash_match": true,
+      "log_bytes": 148,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "cargo-fmt-current",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/cargo-fmt-current.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/cargo-fmt-current.log",
+      "recorded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_match": true,
+      "log_bytes": 0,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "cargo-fmt-rerun",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/cargo-fmt-rerun.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/cargo-fmt-rerun.log",
+      "recorded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_match": true,
+      "log_bytes": 0,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "cargo-fmt",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/cargo-fmt.json",
+      "exit_code": 1,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/cargo-fmt.log",
+      "recorded_sha256": "f7556ce5b9072ee4bb244fef778ff28c7fa8e45b5d9d3382bd0d050a50ef6823",
+      "actual_sha256": "f7556ce5b9072ee4bb244fef778ff28c7fa8e45b5d9d3382bd0d050a50ef6823",
+      "hash_match": true,
+      "log_bytes": 1638,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "cargo-test",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/cargo-test.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/cargo-test.log",
+      "recorded_sha256": "c7c675712d65bdaf18c4448ce6490b572e49d5a92d994662b18722059168ce79",
+      "actual_sha256": "c7c675712d65bdaf18c4448ce6490b572e49d5a92d994662b18722059168ce79",
+      "hash_match": true,
+      "log_bytes": 9263,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "frontend-build",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/frontend-build.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/frontend-build.log",
+      "recorded_sha256": "711bc91938d5b92cc444e49d97c3b176fdfa13e519c72cdb394a9ccfb1a7a539",
+      "actual_sha256": "711bc91938d5b92cc444e49d97c3b176fdfa13e519c72cdb394a9ccfb1a7a539",
+      "hash_match": true,
+      "log_bytes": 427,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets/apps/enterprise-web"
+    },
+    {
+      "id": "frontend-lint",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/frontend-lint.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/frontend-lint.log",
+      "recorded_sha256": "36bde9f84082b748a240d4957f2c532036f86a1520d90e34f66669e5af9f6bd4",
+      "actual_sha256": "36bde9f84082b748a240d4957f2c532036f86a1520d90e34f66669e5af9f6bd4",
+      "hash_match": true,
+      "log_bytes": 69,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets/apps/enterprise-web"
+    },
+    {
+      "id": "frontend-typecheck",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/frontend-typecheck.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/frontend-typecheck.log",
+      "recorded_sha256": "69222fdd4775af11b631f008550df78dba4644278dfa215acc98cbcc33369284",
+      "actual_sha256": "69222fdd4775af11b631f008550df78dba4644278dfa215acc98cbcc33369284",
+      "hash_match": true,
+      "log_bytes": 60,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets/apps/enterprise-web"
+    },
+    {
+      "id": "frontend-unit-all",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/frontend-unit-all.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/frontend-unit-all.log",
+      "recorded_sha256": "ec46eea281a1e56a72bd788bc0d3e5c3c088550f4ef5a9d91b3a25f5b717d64a",
+      "actual_sha256": "ec46eea281a1e56a72bd788bc0d3e5c3c088550f4ef5a9d91b3a25f5b717d64a",
+      "hash_match": true,
+      "log_bytes": 216,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/unit.test.ts",
+        "tests/portal.unit.test.ts",
+        "tests/quotes.unit.test.ts",
+        "tests/wallets.unit.test.ts",
+        "tests/registrations.unit.test.ts",
+        "tests/native-wallets.unit.test.ts",
+        "tests/documents.unit.test.ts"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets/apps/enterprise-web"
+    },
+    {
+      "id": "frontend-unit",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/frontend-unit.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/frontend-unit.log",
+      "recorded_sha256": "6002fcf0eb0795fb462c727d6292afa1f93b9eb329b18cc1d2401e41ce3fbb75",
+      "actual_sha256": "6002fcf0eb0795fb462c727d6292afa1f93b9eb329b18cc1d2401e41ce3fbb75",
+      "hash_match": true,
+      "log_bytes": 294,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "npm",
+        "test",
+        "--",
+        "--run"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets/apps/enterprise-web"
+    },
+    {
+      "id": "native-browser",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/native-browser.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/native-browser.log",
+      "recorded_sha256": "6247def303b4b2f3075b36d648cecd736569de389389b86e02d1ab920723c090",
+      "actual_sha256": "6247def303b4b2f3075b36d648cecd736569de389389b86e02d1ab920723c090",
+      "hash_match": true,
+      "log_bytes": 12450,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "scripts/test_portal_native_wallets.sh",
+        "--browser"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "native-http",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/native-http.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/native-http.log",
+      "recorded_sha256": "0307106a2ca6673607e59951dc79ce6500d6449de66209a3dc04e0d2c974d8fe",
+      "actual_sha256": "0307106a2ca6673607e59951dc79ce6500d6449de66209a3dc04e0d2c974d8fe",
+      "hash_match": true,
+      "log_bytes": 11524,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "scripts/test_portal_native_wallets.sh"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "projectctl-resume-now",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/projectctl-resume-now.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/projectctl-resume-now.log",
+      "recorded_sha256": "777a62327de48b388c2260b9387c2c2ed61bafdaaf4b09d525c80546fb5cc272",
+      "actual_sha256": "777a62327de48b388c2260b9387c2c2ed61bafdaaf4b09d525c80546fb5cc272",
+      "hash_match": true,
+      "log_bytes": 3526,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "python3",
+        "scripts/projectctl.py",
+        "resume"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "projectctl-verify-now",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/projectctl-verify-now.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/projectctl-verify-now.log",
+      "recorded_sha256": "d598a908214c4816febf6b49489c55d898e289b7ddb02780b8969dc62150227e",
+      "actual_sha256": "d598a908214c4816febf6b49489c55d898e289b7ddb02780b8969dc62150227e",
+      "hash_match": true,
+      "log_bytes": 137,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "python3",
+        "scripts/projectctl.py",
+        "verify"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "projectctl-verify",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/projectctl-verify.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/projectctl-verify.log",
+      "recorded_sha256": "d598a908214c4816febf6b49489c55d898e289b7ddb02780b8969dc62150227e",
+      "actual_sha256": "d598a908214c4816febf6b49489c55d898e289b7ddb02780b8969dc62150227e",
+      "hash_match": true,
+      "log_bytes": 137,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "python3",
+        "scripts/projectctl.py",
+        "verify"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "python-unittest",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/python-unittest.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/python-unittest.log",
+      "recorded_sha256": "112c38bd25b3ef2cd07acb275f8b5b2dd04076116cc7c4a6d0048d173196abb8",
+      "actual_sha256": "112c38bd25b3ef2cd07acb275f8b5b2dd04076116cc7c4a6d0048d173196abb8",
+      "hash_match": true,
+      "log_bytes": 168,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "security-inventory-venv",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/security-inventory-venv.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/security-inventory-venv.log",
+      "recorded_sha256": "2f2ca3d2da7e8ab8b5ebc8933ce9565c12413c06156e5831654df183596f0356",
+      "actual_sha256": "2f2ca3d2da7e8ab8b5ebc8933ce9565c12413c06156e5831654df183596f0356",
+      "hash_match": true,
+      "log_bytes": 226,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "target/admission-f01-014/validator-venv/bin/python3",
+        "scripts/security_inventory.py",
+        "--output",
+        "evidence/reconcile/DDA-RECONCILE-002/sbom.cdx.json"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "u02",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/u02.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/u02.log",
+      "recorded_sha256": "13c99314b7077949cda9b88ff16e7d7262e55761de725d8ad4ac2cb165822eb4",
+      "actual_sha256": "13c99314b7077949cda9b88ff16e7d7262e55761de725d8ad4ac2cb165822eb4",
+      "hash_match": true,
+      "log_bytes": 9794,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "scripts/test_frontend_u02.sh"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "u03d-browser",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/u03d-browser.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/u03d-browser.log",
+      "recorded_sha256": "4abec33ffaca93f202b83160e5e7ce2d693f416570d3d5b159aefd26940c5748",
+      "actual_sha256": "4abec33ffaca93f202b83160e5e7ce2d693f416570d3d5b159aefd26940c5748",
+      "hash_match": true,
+      "log_bytes": 11679,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "scripts/test_portal_u03d.sh",
+        "--browser"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    },
+    {
+      "id": "u03d-http",
+      "command_json": "evidence/reconcile/DDA-RECONCILE-002/commands/u03d-http.json",
+      "exit_code": 0,
+      "log": "evidence/reconcile/DDA-RECONCILE-002/logs/u03d-http.log",
+      "recorded_sha256": "4e65db066175cc629588758770702bd029e05e97b8540ab90e87549dcb4056bc",
+      "actual_sha256": "4e65db066175cc629588758770702bd029e05e97b8540ab90e87549dcb4056bc",
+      "hash_match": true,
+      "log_bytes": 11304,
+      "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+      "argv": [
+        "scripts/test_portal_u03d.sh",
+        "--http"
+      ],
+      "cwd": "/home/wundah/devops-digital-assets"
+    }
+  ]
+}

@@ -11,3 +11,4 @@ __pycache__/
 /apps/enterprise-web/dist/
 /apps/enterprise-web/test-results/
 /apps/enterprise-web/playwright-report/
+/labs/oidc/node_modules/

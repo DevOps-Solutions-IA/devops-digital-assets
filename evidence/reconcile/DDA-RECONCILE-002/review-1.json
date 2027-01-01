@@ -1,0 +1,10 @@
+{
+  "reviewer": "separate-readonly-reviewer",
+  "read_only": true,
+  "external_certification": false,
+  "candidate_sha": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "result": "RECONCILE_REVIEW_FAIL",
+  "critical_local_findings_remaining": 3,
+  "note": "First review retained. Pack was incomplete at review time; published HEAD was not fmt-clean; memory still F02-011.",
+  "agent": "b0de64e6-c9ae-46c9-8af0-81646e691299"
+}

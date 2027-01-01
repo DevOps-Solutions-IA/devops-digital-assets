@@ -1,0 +1,65 @@
+diff --git a/.gitignore b/.gitignore
+index 2a568c0..af2b12a 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -11,3 +11,4 @@ __pycache__/
+ /apps/enterprise-web/dist/
+ /apps/enterprise-web/test-results/
+ /apps/enterprise-web/playwright-report/
++/labs/oidc/node_modules/
+diff --git a/src/bin/frontend_identity.rs b/src/bin/frontend_identity.rs
+index f716b34..5aec568 100644
+--- a/src/bin/frontend_identity.rs
++++ b/src/bin/frontend_identity.rs
+@@ -5,7 +5,7 @@ use digital_assets_lab::adapters::{
+ };
+ use postgres::{Client, Config, NoTls};
+ use serde::Deserialize;
+-use serde_json::{json, Value};
++use serde_json::{Value, json};
+ use std::{
+     env, fs,
+     io::{self, BufRead, Write},
+@@ -620,22 +620,28 @@ mod portal_tests {
+         ] {
+             let mut row = item();
+             row[k] = v;
+-            assert!(portal_result(
+-                json!({"status":200,"body":{"items":[row],"next_before":null}}),
++            assert!(
++                portal_result(
++                    json!({"status":200,"body":{"items":[row],"next_before":null}}),
++                    true
++                )
++                .is_err()
++            );
++        }
++        assert!(
++            portal_result(
++                json!({"status":200,"body":{"items":[item()],"next_before":"3"}}),
+                 true
+             )
+-            .is_err());
+-        }
+-        assert!(portal_result(
+-            json!({"status":200,"body":{"items":[item()],"next_before":"3"}}),
+-            true
+-        )
+-        .is_err());
+-        assert!(portal_result(
+-            json!({"status":200,"body":{"items":[item(),item()],"next_before":null}}),
+-            true
+-        )
+-        .is_err());
++            .is_err()
++        );
++        assert!(
++            portal_result(
++                json!({"status":200,"body":{"items":[item(),item()],"next_before":null}}),
++                true
++            )
++            .is_err()
++        );
+     }
+     #[test]
+     fn portal_errors_and_overview_are_minimal_and_lab_only() {

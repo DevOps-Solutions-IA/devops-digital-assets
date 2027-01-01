@@ -1,0 +1,19 @@
+{
+  "id": "native-browser",
+  "argv": [
+    "scripts/test_portal_native_wallets.sh",
+    "--browser"
+  ],
+  "cwd": "/home/wundah/devops-digital-assets",
+  "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "tool_versions": {
+    "python3": "Python 3.14.10",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+    "node": "v22.22.2"
+  },
+  "exit_code": 0,
+  "log": "evidence/reconcile/DDA-RECONCILE-002/logs/native-browser.log",
+  "sha256": "6247def303b4b2f3075b36d648cecd736569de389389b86e02d1ab920723c090",
+  "utc": "2027-01-01T02:01:51.499035+00:00"
+}

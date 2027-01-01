@@ -1,0 +1,52 @@
+Diff in /home/wundah/devops-digital-assets/src/bin/frontend_identity.rs:5:
+ };
+ use postgres::{Client, Config, NoTls};
+ use serde::Deserialize;
+-use serde_json::{json, Value};
++use serde_json::{Value, json};
+ use std::{
+     env, fs,
+     io::{self, BufRead, Write},
+Diff in /home/wundah/devops-digital-assets/src/bin/frontend_identity.rs:620:
+         ] {
+             let mut row = item();
+             row[k] = v;
+-            assert!(portal_result(
+-                json!({"status":200,"body":{"items":[row],"next_before":null}}),
++            assert!(
++                portal_result(
++                    json!({"status":200,"body":{"items":[row],"next_before":null}}),
++                    true
++                )
++                .is_err()
++            );
++        }
++        assert!(
++            portal_result(
++                json!({"status":200,"body":{"items":[item()],"next_before":"3"}}),
+                 true
+             )
+-            .is_err());
+-        }
+-        assert!(portal_result(
+-            json!({"status":200,"body":{"items":[item()],"next_before":"3"}}),
+-            true
+-        )
+-        .is_err());
+-        assert!(portal_result(
+-            json!({"status":200,"body":{"items":[item(),item()],"next_before":null}}),
+-            true
+-        )
+-        .is_err());
++            .is_err()
++        );
++        assert!(
++            portal_result(
++                json!({"status":200,"body":{"items":[item(),item()],"next_before":null}}),
++                true
++            )
++            .is_err()
++        );
+     }
+     #[test]
+     fn portal_errors_and_overview_are_minimal_and_lab_only() {

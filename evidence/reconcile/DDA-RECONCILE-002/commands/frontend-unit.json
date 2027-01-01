@@ -1,0 +1,21 @@
+{
+  "id": "frontend-unit",
+  "argv": [
+    "npm",
+    "test",
+    "--",
+    "--run"
+  ],
+  "cwd": "/home/wundah/devops-digital-assets/apps/enterprise-web",
+  "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "tool_versions": {
+    "python3": "Python 3.14.10",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+    "node": "v22.22.2"
+  },
+  "exit_code": 0,
+  "log": "evidence/reconcile/DDA-RECONCILE-002/logs/frontend-unit.log",
+  "sha256": "6002fcf0eb0795fb462c727d6292afa1f93b9eb329b18cc1d2401e41ce3fbb75",
+  "utc": "2027-01-01T02:00:48.247855+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "projectctl-resume-now",
+  "argv": [
+    "python3",
+    "scripts/projectctl.py",
+    "resume"
+  ],
+  "cwd": "/home/wundah/devops-digital-assets",
+  "git_head_at_execution": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "dirty_tree": true,
+  "tool_versions": {
+    "python3": "Python 3.14.10",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+    "node": "v22.22.2"
+  },
+  "exit_code": 0,
+  "log": "evidence/reconcile/DDA-RECONCILE-002/logs/projectctl-resume-now.log",
+  "sha256": "777a62327de48b388c2260b9387c2c2ed61bafdaaf4b09d525c80546fb5cc272",
+  "utc": "2027-01-01T02:06:45.702594+00:00",
+  "note": "Lightweight recapture after pack completion. Heavy tests were not rerun; disk ~3.7G free."
+}

@@ -1,0 +1,73 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "408727cf8e9a5317b4b5818a1181d69b3486a0d7",
+  "completed_slices": [
+    "U03A",
+    "U03B",
+    "U03C"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-012",
+  "manifest": "evidence/reconcile/DDA-RECONCILE-002/SHA256SUMS",
+  "next": "Independent review of F02-012 reconciliation pack; then U03E integrated acceptance. Native registry, native UI and U03D remain unreviewed published candidates. Wallet app, BIP-322, chain state and physical key OPEN. Preserve Antigravity worktree. Check disk before builds. No real funds, production or main.",
+  "partial_slices": [
+    "U03C-NATIVE-CRYPTO",
+    "U03C-NATIVE-TESTNET-READONLY",
+    "U03C-NATIVE-REGISTRY-CANDIDATE",
+    "U03C-NATIVE-UI-CANDIDATE",
+    "U03D-DOCUMENTS-CANDIDATE"
+  ],
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-011-PUBLISHED",
+  "published_commits_after_f02_011": [
+    "79dea44ba5a3f2587f32f103f14f99d8bce04f23",
+    "fe690430ef9a430dc22e81154181cf6d43dc4750",
+    "9f5b10e7bad70adc420736c36f8bae5015c8c671",
+    "408727cf8e9a5317b4b5818a1181d69b3486a0d7"
+  ],
+  "remaining": [
+    "Independent technical review of post-F02-011 candidates",
+    "U03E integrated acceptance, funding snapshot freshness, history pagination, recovery and closure",
+    "Actual wallet app acceptance, Bitcoin/BIP-322, contract wallets and supported additional families; chain-state validation",
+    "U04-U07",
+    "Physical key acceptance",
+    "phase/f00-foundation local ahead of origin; publication.ref authorizes only F02"
+  ],
+  "status": "F02_RECONCILE_CANDIDATE_MEMORY_ALIGNED_UNREVIEWED",
+  "technical_candidate": "408727cf8e9a5317b4b5818a1181d69b3486a0d7"
+}
