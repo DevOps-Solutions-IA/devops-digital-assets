@@ -1,12 +1,14 @@
 //! Native address control verification, offline and without custody.
 //! An authentic signature is not proof of on-chain state, funds, or approval to settle.
 use crate::domain::key_control::{valid_ed25519_key, verify_ed25519};
+use bitcoin::{Address, Network as BitcoinNetwork, address::NetworkUnchecked};
 use secp256k1::{
     Message, Secp256k1,
     ecdsa::{RecoverableSignature, RecoveryId},
 };
 use serde::{Deserialize, Serialize};
 use sha3::{Digest, Keccak256};
+use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum NativeError {
@@ -20,6 +22,7 @@ enum Scheme {
     Evm,
     Tron,
     Solana,
+    Bitcoin,
 }
 #[derive(Debug, Clone, Copy)]
 pub struct Network {
@@ -98,13 +101,89 @@ pub const NETWORKS: &[Network] = &[
         scheme: "ED25519_RAW_MESSAGE",
         testnet: true,
     },
+    Network {
+        id: "bip122:000000000019d6689c085ae165831e93",
+        scheme: "BIP322",
+        testnet: false,
+    },
+    Network {
+        id: "bip122:000000000933ea01ad0ee984209779ba",
+        scheme: "BIP322",
+        testnet: true,
+    },
+    Network {
+        id: "bip122:00000008819873e925422c1ff0f99f7c",
+        scheme: "BIP322",
+        testnet: true,
+    },
 ];
 fn scheme(chain: &str) -> Result<Scheme, NativeError> {
     match NETWORKS.iter().find(|n| n.id == chain).map(|n| n.scheme) {
         Some("EIP191_EOA") => Ok(Scheme::Evm),
         Some("TIP191_V2") => Ok(Scheme::Tron),
         Some("ED25519_RAW_MESSAGE") => Ok(Scheme::Solana),
+        Some("BIP322") => Ok(Scheme::Bitcoin),
         _ => Err(NativeError::UnsupportedNetwork),
+    }
+}
+fn bitcoin_network(chain: &str) -> Result<BitcoinNetwork, NativeError> {
+    match chain {
+        "bip122:000000000019d6689c085ae165831e93" => Ok(BitcoinNetwork::Bitcoin),
+        "bip122:000000000933ea01ad0ee984209779ba" => Ok(BitcoinNetwork::Testnet),
+        "bip122:00000008819873e925422c1ff0f99f7c" => Ok(BitcoinNetwork::Signet),
+        _ => Err(NativeError::UnsupportedNetwork),
+    }
+}
+fn bitcoin_address(chain: &str, address: &str) -> Result<Address, NativeError> {
+    if address.starts_with("0x")
+        || address.starts_with("0X")
+        || address.starts_with('T')
+        || !(26..=64).contains(&address.len())
+    {
+        return Err(NativeError::InvalidAddress);
+    }
+    let parsed =
+        Address::<NetworkUnchecked>::from_str(address).map_err(|_| NativeError::InvalidAddress)?;
+    let network = bitcoin_network(chain)?;
+    if !parsed.is_valid_for_network(network) {
+        return Err(NativeError::InvalidAddress);
+    }
+    let checked = parsed
+        .require_network(network)
+        .map_err(|_| NativeError::InvalidAddress)?;
+    if checked.to_string() != address {
+        return Err(NativeError::InvalidAddress);
+    }
+    Ok(checked)
+}
+fn verify_bip322(
+    chain: &str,
+    address: &str,
+    message: &[u8],
+    signature: &[u8],
+) -> Result<(), NativeError> {
+    let checked = bitcoin_address(chain, address)?;
+    let text = std::str::from_utf8(signature).map_err(|_| NativeError::InvalidSignature)?;
+    if !(8..=4096).contains(&text.len())
+        || !text
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'+' | b'/' | b'='))
+    {
+        return Err(NativeError::InvalidSignature);
+    }
+    let report = bip322::Verifier::new()
+        .allow_simple(true)
+        .allow_full(true)
+        .allow_proof_of_funds(false)
+        .allow_legacy(false)
+        .allow_compat(false)
+        .allow_interpreter(false)
+        .require_unconstrained(true)
+        .verify(&checked, message, text);
+    if report.is_valid_unconstrained() {
+        Ok(())
+    } else {
+        Err(NativeError::InvalidSignature)
     }
 }
 pub fn network_scheme(chain: &str) -> Result<&'static str, NativeError> {
@@ -200,6 +279,10 @@ pub fn canonical_address(chain: &str, address: &str) -> Result<String, NativeErr
             }
             Ok(address.into())
         }
+        Scheme::Bitcoin => {
+            bitcoin_address(chain, address)?;
+            Ok(address.into())
+        }
     }
 }
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -247,7 +330,7 @@ fn digest_for(s: Scheme, msg: &[u8]) -> Result<[u8; 32], NativeError> {
     let prefix = match s {
         Scheme::Evm => b"\x19Ethereum Signed Message:\n".as_slice(),
         Scheme::Tron => b"\x19TRON Signed Message:\n".as_slice(),
-        Scheme::Solana => return Err(NativeError::UnsupportedNetwork),
+        Scheme::Solana | Scheme::Bitcoin => return Err(NativeError::UnsupportedNetwork),
     };
     let mut hash = Keccak256::new();
     hash.update(prefix);
@@ -317,6 +400,14 @@ pub fn verify_control(
                 return Err(NativeError::InvalidSignature);
             }
         }
+        Scheme::Bitcoin => {
+            verify_bip322(
+                &challenge.chain_id,
+                &challenge.address,
+                msg.as_bytes(),
+                signature,
+            )?;
+        }
     }
     Ok(())
 }
@@ -377,7 +468,7 @@ mod tests {
     fn all_explicit_evm_and_tron_capabilities() {
         for n in NETWORKS
             .iter()
-            .filter(|n| n.scheme != "ED25519_RAW_MESSAGE")
+            .filter(|n| n.scheme == "EIP191_EOA" || n.scheme == "TIP191_V2")
         {
             let (c, k) = secp_fixture(n.id);
             let sig = sign(&c, &k);
@@ -428,6 +519,35 @@ mod tests {
         );
         assert!(
             canonical_address("bip122:000000000019d6689c085ae165831e93", "not-enabled").is_err()
+        );
+        assert!(
+            canonical_address(
+                "bip122:000000000019d6689c085ae165831e93",
+                "0x52908400098527886E0F7030069857D2E4169EE7"
+            )
+            .is_err()
+        );
+        assert!(
+            canonical_address(
+                "bip122:ffffffffffffffffffffffffffffffff",
+                "bc1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l"
+            )
+            .is_err()
+        );
+        assert_eq!(
+            canonical_address(
+                "bip122:000000000019d6689c085ae165831e93",
+                "bc1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l"
+            )
+            .unwrap(),
+            "bc1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l"
+        );
+        assert!(
+            canonical_address(
+                "bip122:000000000933ea01ad0ee984209779ba",
+                "bc1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l"
+            )
+            .is_err()
         );
         assert!(
             canonical_address(
@@ -482,5 +602,101 @@ mod tests {
         let mut sig = [0u8; 64];
         sig[0] = 1;
         assert!(verify_control(&c, &sig, 850).is_err());
+    }
+    fn bitcoin_fixture(chain: &str) -> (NativeChallenge, bitcoin::PrivateKey) {
+        let network = bitcoin_network(chain).unwrap();
+        let secp = bitcoin::secp256k1::Secp256k1::new();
+        let rng = SystemRandom::new();
+        let mut bytes = [0; 32];
+        rng.fill(&mut bytes).unwrap();
+        let secret = bitcoin::secp256k1::SecretKey::from_slice(&bytes).unwrap();
+        let key = bitcoin::PrivateKey::new(secret, network);
+        let compressed = bitcoin::CompressedPublicKey::from_private_key(&secp, &key).unwrap();
+        let address = Address::p2wpkh(&compressed, network).to_string();
+        (challenge(chain, address), key)
+    }
+    fn bitcoin_sign(challenge: &NativeChallenge, key: &bitcoin::PrivateKey) -> Vec<u8> {
+        let parsed = bitcoin_address(&challenge.chain_id, &challenge.address).unwrap();
+        bip322::sign_simple(
+            &parsed,
+            challenge.message().unwrap().as_bytes(),
+            &[*key],
+            None,
+        )
+        .unwrap()
+        .to_string()
+        .into_bytes()
+    }
+    #[test]
+    fn official_bip322_p2wpkh_and_p2tr_vectors() {
+        let mainnet = "bip122:000000000019d6689c085ae165831e93";
+        let addr = "bc1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l";
+        let hello = "smpAkcwRAIgZRfIY3p7/DoVTty6YZbWS71bc5Vct9p9Fia83eRmw2QCICK/ENGfwLtptFluMGs2KsqoNSk89pO7F29zJLUx9a/sASECx/EgAxlkQpQ9hYjgGu6EBCPMVPwVIVJqO4XCsMvViHI=";
+        assert!(verify_bip322(mainnet, addr, b"Hello World", hello.as_bytes()).is_ok());
+        assert!(verify_bip322(mainnet, addr, b"Wrong message", hello.as_bytes()).is_err());
+        assert!(
+            verify_bip322(
+                "bip122:000000000933ea01ad0ee984209779ba",
+                addr,
+                b"Hello World",
+                hello.as_bytes()
+            )
+            .is_err()
+        );
+        let taproot = "bc1pss0zhytly75awhm6x2hhvd5lnzv3vssgrf9axfheq8ldyzn88ges79fler";
+        let unprefixed = "AUCJYOwOjxYAvatTAGYaVlNXBVyFuc4MwNQkOuK2tl8xhfKDONd0NjfYyNSYcRqeCp8hsAnCEPHAVEkO9h6vbQ/R";
+        assert!(
+            verify_bip322(
+                mainnet,
+                taproot,
+                b"No prefix fallback",
+                unprefixed.as_bytes()
+            )
+            .is_ok()
+        );
+        assert!(verify_bip322(mainnet, addr, b"", b"not-valid-base64!!!").is_err());
+        assert!(verify_bip322(mainnet, addr, b"", b"").is_err());
+    }
+    #[test]
+    fn bitcoin_disposable_p2wpkh_and_negatives() {
+        for chain in [
+            "bip122:000000000019d6689c085ae165831e93",
+            "bip122:000000000933ea01ad0ee984209779ba",
+            "bip122:00000008819873e925422c1ff0f99f7c",
+        ] {
+            let (c, key) = bitcoin_fixture(chain);
+            let sig = bitcoin_sign(&c, &key);
+            assert!(verify_control(&c, &sig, 850).is_ok());
+            let mut wrong_msg = c.clone();
+            wrong_msg.case_ref = "other".into();
+            assert_eq!(
+                verify_control(&wrong_msg, &sig, 850),
+                Err(NativeError::InvalidSignature)
+            );
+            assert!(verify_control(&c, &sig, 1000).is_err());
+            assert!(verify_control(&c, &sig, 819).is_err());
+            let mut replay = c.clone();
+            replay.nonce = "b".repeat(43);
+            assert!(verify_control(&replay, &sig, 850).is_err());
+        }
+        let (c, key) = bitcoin_fixture("bip122:000000000933ea01ad0ee984209779ba");
+        let sig = bitcoin_sign(&c, &key);
+        let mainnet = NativeChallenge {
+            chain_id: "bip122:000000000019d6689c085ae165831e93".into(),
+            ..c.clone()
+        };
+        assert!(verify_control(&mainnet, &sig, 850).is_err());
+        let signet = NativeChallenge {
+            chain_id: "bip122:00000008819873e925422c1ff0f99f7c".into(),
+            ..c.clone()
+        };
+        assert!(verify_control(&signet, &sig, 850).is_err());
+        assert!(canonical_address(&c.chain_id, "tb1qinvalidaddress000000000000000000").is_err());
+        assert!(verify_control(&c, b"smpAAAA", 850).is_err());
+        let evm = NativeChallenge {
+            address: "0x52908400098527886e0f7030069857d2e4169ee7".into(),
+            ..c
+        };
+        assert!(evm.message().is_err());
     }
 }

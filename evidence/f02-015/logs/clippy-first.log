@@ -1,0 +1,20 @@
+    Checking arrayvec v0.7.9
+    Checking bitcoin-io v0.1.101
+   Compiling secp256k1-sys v0.10.1
+    Checking bitcoin-internals v0.3.0
+    Checking hex_lit v0.1.1
+    Checking bech32 v0.11.1
+    Checking bitcoin-units v0.1.102
+    Checking curve25519-dalek v5.1.0
+    Checking snafu v0.9.2
+    Checking hex-conservative v0.2.3
+    Checking hex-conservative v1.3.0
+    Checking bitcoin_hashes v0.14.101
+    Checking ed25519-dalek v3.0.0
+    Checking base58ck v0.1.101
+    Checking secp256k1 v0.29.100
+    Checking bitcoin v0.32.8
+    Checking miniscript v13.2.0
+    Checking bip322 v0.0.13
+    Checking digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.79s

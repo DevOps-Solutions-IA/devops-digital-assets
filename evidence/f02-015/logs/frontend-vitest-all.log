@@ -1,0 +1,184 @@
+
+ RUN  v5.0.3 /home/wundah/devops-digital-assets/apps/enterprise-web
+
+ ❯ tests/failure.spec.ts (0 test)
+ ❯ tests/identity.spec.ts (0 test)
+ ❯ tests/portal-wallets.spec.ts (0 test)
+ ❯ tests/portal-registration.spec.ts (0 test)
+ ❯ tests/portal-u03e.spec.ts (0 test)
+ ❯ tests/portal-wallet-outage.spec.ts (0 test)
+ ❯ tests/portal-native-wallets.spec.ts (0 test)
+ ❯ tests/portal-documents.spec.ts (0 test)
+ ❯ tests/portal-quotes.spec.ts (0 test)
+ ❯ tests/portal-order-wallet.spec.ts (0 test)
+ ❯ tests/portal.spec.ts (0 test)
+ ❯ tests/visual.spec.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 12 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/failure.spec.ts [ tests/failure.spec.ts ]
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+ ❯ _TestTypeImpl._currentSuite node_modules/playwright/lib/common/index.js:2257:13
+ ❯ _TestTypeImpl._createTest node_modules/playwright/lib/common/index.js:2271:24
+ ❯ node_modules/playwright/lib/common/index.js:1220:12
+ ❯ tests/failure.spec.ts:2:1
+      1| import {test,expect} from '@playwright/test'
+      2| test('actual database outage speaks fail closed',async({page})=>{
+       | ^
+      3|  await page.goto('/es/design-system')
+      4|  await expect(page.getByText('Servicio no disponible',{exact:true})).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/identity.spec.ts [ tests/identity.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/identity.spec.ts:7:29
+      5| const password=process.env.DDA_PASSWORD
+      6| const second=process.env.DDA_SECOND
+      7| if(!password||!second)throw new Error('isolated synthetic identity fix…
+       |                             ^
+      8| const root='http://127.0.0.1:55502'
+      9| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/portal-documents.spec.ts [ tests/portal-documents.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-documents.spec.ts:8:53
+      6| const apPassword=process.env.DDA_U03B_APPROVER_PASSWORD
+      7| const apSecond=process.env.DDA_U03B_APPROVER_SECOND
+      8| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+      9| const root='http://127.0.0.1:55502'
+     10| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/portal-native-wallets.spec.ts [ tests/portal-native-wallets.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-native-wallets.spec.ts:12:53
+     10| const apPassword=process.env.DDA_U03C_REVIEWER_PASSWORD
+     11| const apSecond=process.env.DDA_U03C_REVIEWER_SECOND
+     12| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+     13| const root='http://127.0.0.1:55502'
+     14| const cast='/home/wundah/.foundry/bin/cast'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/portal-order-wallet.spec.ts [ tests/portal-order-wallet.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-order-wallet.spec.ts:9:53
+      7| const apPassword=process.env.DDA_U03B_APPROVER_PASSWORD
+      8| const apSecond=process.env.DDA_U03B_APPROVER_SECOND
+      9| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+     10| const root='http://127.0.0.1:55502'
+     11| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/portal-quotes.spec.ts [ tests/portal-quotes.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-quotes.spec.ts:9:53
+      7| const apPassword=process.env.DDA_U03B_APPROVER_PASSWORD
+      8| const apSecond=process.env.DDA_U03B_APPROVER_SECOND
+      9| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+     10| const root='http://127.0.0.1:55502'
+     11| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/portal-registration.spec.ts [ tests/portal-registration.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-registration.spec.ts:8:53
+      6| const apPassword=process.env.DDA_U03C_REVIEWER_PASSWORD
+      7| const apSecond=process.env.DDA_U03C_REVIEWER_SECOND
+      8| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+      9| const root='http://127.0.0.1:55502'
+     10| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/portal-u03e.spec.ts [ tests/portal-u03e.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-u03e.spec.ts:9:53
+      7| const apPassword=process.env.DDA_U03B_APPROVER_PASSWORD
+      8| const apSecond=process.env.DDA_U03B_APPROVER_SECOND
+      9| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+     10| const root='http://127.0.0.1:55502'
+     11| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/portal-wallet-outage.spec.ts [ tests/portal-wallet-outage.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-wallet-outage.spec.ts:9:53
+      7| const apPassword=process.env.DDA_U03B_APPROVER_PASSWORD
+      8| const apSecond=process.env.DDA_U03B_APPROVER_SECOND
+      9| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+     10| const root='http://127.0.0.1:55502'
+     11| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/portal-wallets.spec.ts [ tests/portal-wallets.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal-wallets.spec.ts:9:53
+      7| const apPassword=process.env.DDA_U03B_APPROVER_PASSWORD
+      8| const apSecond=process.env.DDA_U03B_APPROVER_SECOND
+      9| if(!password||!second||!apPassword||!apSecond)throw new Error('isolate…
+       |                                                     ^
+     10| const root='http://127.0.0.1:55502'
+     11| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/portal.spec.ts [ tests/portal.spec.ts ]
+Error: isolated synthetic identity fixture required
+ ❯ tests/portal.spec.ts:7:29
+      5| const password=process.env.DDA_PASSWORD
+      6| const second=process.env.DDA_SECOND
+      7| if(!password||!second)throw new Error('isolated synthetic identity fix…
+       |                             ^
+      8| const root='http://127.0.0.1:55502'
+      9| async function login(page:Page,tenant:string,elevated=false,locale:'es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/visual.spec.ts [ tests/visual.spec.ts ]
+Error: Playwright Test did not expect test() to be called here.
+Most common reasons include:
+- You are calling test() in a configuration file.
+- You are calling test() in a file that is imported by the configuration file.
+- You have two different versions of @playwright/test. This usually happens
+  when one of the dependencies in your package.json depends on @playwright/test.
+- You are calling test() from an async test.describe() block. Only sync ones are supported.
+ ❯ _TestTypeImpl._currentSuite node_modules/playwright/lib/common/index.js:2257:13
+ ❯ _TestTypeImpl._createTest node_modules/playwright/lib/common/index.js:2271:24
+ ❯ node_modules/playwright/lib/common/index.js:1220:12
+ ❯ tests/visual.spec.ts:2:1
+      1| import {test,expect} from '@playwright/test'
+      2| test('real backend and ES EN themes, accessible controls',async({page}…
+       | ^
+      3|  await page.goto('/es/design-system')
+      4|  await expect(page.getByRole('heading',{name:'Sistema de diseño',exact…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  12 failed | 7 passed (19)
+      Tests  43 passed (43)
+   Start at  23:59:36
+   Duration  868ms (transform 50%, import 23%, worker 14%, tests 13%)
+

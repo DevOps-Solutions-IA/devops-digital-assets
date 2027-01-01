@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/wundah/devops-digital-assets/apps/enterprise-web
+
+
+ Test Files  7 passed (7)
+      Tests  43 passed (43)
+   Start at  23:57:24
+   Duration  194ms (transform 78%, import 13%, tests 6%, worker 4%)
+

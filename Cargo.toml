@@ -19,3 +19,7 @@ bs58 = {version="=0.5.1",features=["check"]}
 ed25519-dalek = {version="=3.0.0", default-features=false, features=[]}
 
 curve25519-dalek = {version="=5.1.0", default-features=false}
+
+# Laboratory BIP-322 verifier only. No wallet keys, funds or chain writes.
+bip322 = {version="=0.0.13", default-features=false}
+bitcoin = {version="=0.32.8", default-features=false, features=["std"]}

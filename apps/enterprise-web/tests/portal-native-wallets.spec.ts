@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test'
 import type {Page} from '@playwright/test'
 import {createPrivateKey,sign} from 'node:crypto'
-import {execFileSync} from 'node:child_process'
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs'
+import {execFileSync,spawn} from 'node:child_process'
+import {mkdtempSync,writeFileSync,rmSync,statSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 const password=process.env.DDA_PASSWORD
@@ -65,7 +65,7 @@ test('actual OIDC operator and reviewer admit independently signed native EVM co
   expect(msg.startsWith('DevOps Digital Assets - native wallet control v1\n')).toBe(true)
   expect(msg).toContain(address)
   const signature=foundry(dir,['wallet','sign','--keystore',key,'--password-file',pw,msg],secret)
-  await row.getByLabel('Native signature (128 or 130 hex; optional 0x prefix)').fill(signature)
+  await row.getByLabel('Native signature (128/130 hex, or BIP-322 signature)').fill(signature)
   await row.getByRole('button',{name:'Verify native proof'}).click()
   await expect(row.getByText('Pending review',{exact:true})).toBeVisible()
   await page.getByRole('button',{name:'Sign out',exact:true}).click()
@@ -83,4 +83,54 @@ test('actual OIDC operator and reviewer admit independently signed native EVM co
   await page.setViewportSize({width:360,height:900})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
  }finally{rmSync(dir,{recursive:true,force:true})}
+})
+
+test('actual OIDC operator submits independently signed Bitcoin testnet BIP-322 control',async({page})=>{
+ const helper=['/home/wundah/devops-digital-assets/target/release/examples/bip322_lab','/home/wundah/devops-digital-assets/target/debug/examples/bip322_lab'].find(p=>{try{return statSync(p).isFile()}catch{return false}})
+ if(!helper)throw new Error('bip322 laboratory signer missing')
+ const signer=spawn(helper,['testnet'],{stdio:['pipe','pipe','pipe']})
+ const lines:string[]=[]
+ let buf=''
+ signer.stdout.setEncoding('utf8')
+ signer.stdout.on('data',chunk=>{buf+=chunk;let i;while((i=buf.indexOf('\n'))>=0){lines.push(buf.slice(0,i));buf=buf.slice(i+1)}})
+ const nextLine=async()=>{for(let i=0;i<80;i++){if(lines.length)return lines.shift() as string;await new Promise(r=>setTimeout(r,50))}throw new Error('bip322 laboratory signer timeout')}
+ try{
+  const address=await nextLine()
+  expect(address.startsWith('tb1q')).toBe(true)
+  await login(page,'a',true,'en')
+  await page.getByRole('link',{name:'Client portal'}).click()
+  const panel=page.getByRole('region',{name:'Native wallets',exact:true})
+  await panel.getByLabel('Wallet reference',{exact:true}).fill('browser-btc')
+  await panel.getByLabel('Compliance case',{exact:true}).fill('order-case')
+  await panel.getByLabel('Network',{exact:true}).selectOption('bip122:000000000933ea01ad0ee984209779ba')
+  await panel.getByLabel('Account address',{exact:true}).fill(address)
+  await panel.getByRole('button',{name:'Request native control',exact:true}).click()
+  const row=panel.getByRole('article',{name:'Native browser-btc',exact:true})
+  await expect(row.getByText('Pending proof',{exact:true})).toBeVisible()
+  await row.getByRole('button',{name:'Get native challenge'}).click()
+  const msg=await row.getByTestId('native-message').evaluate(el=>el.textContent??'')
+  expect(msg.startsWith('DevOps Digital Assets - native wallet control v1\n')).toBe(true)
+  expect(msg).toContain(address)
+  signer.stdin.write(msg)
+  signer.stdin.end()
+  const signature=await nextLine()
+  expect(signature.startsWith('smp')).toBe(true)
+  await row.getByLabel('Native signature (128/130 hex, or BIP-322 signature)').fill(signature)
+  await row.getByRole('button',{name:'Verify native proof'}).click()
+  await expect(row.getByText('Pending review',{exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'Sign out',exact:true}).click()
+  await expect(page).toHaveURL(root+'/en/login')
+  await login(page,'a',true,'en',true)
+  await page.getByRole('link',{name:'Operations center'}).click()
+  const review=page.getByRole('region',{name:'Native wallet review',exact:true})
+  const proposal=review.getByRole('article',{name:'Native browser-btc',exact:true})
+  await expect(proposal.getByText('Pending review',{exact:true})).toBeVisible()
+  await proposal.getByRole('button',{name:'Admit native control'}).click()
+  await page.getByRole('dialog').getByRole('button',{name:'Admit native control'}).click()
+  await expect(proposal.getByText('Admitted in laboratory',{exact:true})).toBeVisible()
+  await page.setViewportSize({width:360,height:900})
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
+ }finally{
+  signer.kill()
+ }
 })

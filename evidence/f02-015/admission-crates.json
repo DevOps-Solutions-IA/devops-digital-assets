@@ -1,0 +1,29 @@
+{
+  "crates": [
+    {
+      "checksum": "19e91927063d502c4f69bd8e6c2326c5202f021109ffa3537650de2472b101ed",
+      "crate_size": 179691,
+      "created_at": "2026-12-30T13:57:22.794942Z",
+      "homepage": "https://bip322.rs",
+      "license": "CC0-1.0",
+      "max_version": "0.0.13",
+      "name": "bip322",
+      "pinned": "0.0.13",
+      "repository": "https://github.com/rust-bitcoin/bip322",
+      "yanked": false
+    },
+    {
+      "checksum": "1e499f9fc0407f50fe98af744ab44fa67d409f76b6772e1689ec8485eb0c0f66",
+      "crate_size": 370810,
+      "created_at": "2025-12-06T16:12:37.211431Z",
+      "homepage": null,
+      "license": "CC0-1.0",
+      "max_version": "0.33.0-beta",
+      "name": "bitcoin",
+      "pinned": "0.32.8",
+      "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+      "yanked": false
+    }
+  ],
+  "observed_utc": "2027-01-01T05:00:19.523428+00:00"
+}

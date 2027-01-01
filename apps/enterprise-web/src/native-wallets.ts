@@ -1,7 +1,7 @@
 import {IdentityError} from './identity'
 export const nativeStatuses=['PENDING_PROOF','PENDING_REVIEW','ADMITTED_NATIVE','REJECTED','REVOKED'] as const
 export type NativeStatus=typeof nativeStatuses[number]
-export const nativeNetworks=['eip155:1','eip155:137','eip155:56','eip155:42161','eip155:10','eip155:8453','eip155:43114','eip155:11155111','tron:0x2b6653dc','tron:0x94a9059e','tron:0xcd8690dc','solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp','solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1','solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z'] as const
+export const nativeNetworks=['eip155:1','eip155:137','eip155:56','eip155:42161','eip155:10','eip155:8453','eip155:43114','eip155:11155111','tron:0x2b6653dc','tron:0x94a9059e','tron:0xcd8690dc','solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp','solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1','solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z','bip122:000000000019d6689c085ae165831e93','bip122:000000000933ea01ad0ee984209779ba','bip122:00000008819873e925422c1ff0f99f7c'] as const
 export type NativeNetwork=typeof nativeNetworks[number]
 export type NativeWallet={wallet_ref:string;chain_id:NativeNetwork;address:string;case_ref:string;status:NativeStatus;can_prove:boolean;can_renew:boolean;can_reattest:boolean;can_review:boolean;can_revoke:boolean}
 export type NativePage={items:NativeWallet[];next_after:string|null}
@@ -49,7 +49,7 @@ export function parseNativeAudit(v:unknown):NativeAudit{
  })
  return {items,reattestation:x.reattestation}
 }
-export function normalizeNativeSignature(v:string){const hex=v.startsWith('0x')||v.startsWith('0X')?v.slice(2):v;return /^[0-9a-fA-F]{128}$|^[0-9a-fA-F]{130}$/.test(hex)?hex.toLowerCase():''}
+export function normalizeNativeSignature(v:string){const hex=v.startsWith('0x')||v.startsWith('0X')?v.slice(2):v;if(/^[0-9a-fA-F]{128}$|^[0-9a-fA-F]{130}$/.test(hex))return hex.toLowerCase();if(/^[A-Za-z0-9+/=]{8,4096}$/.test(v))return Array.from(new TextEncoder().encode(v),b=>b.toString(16).padStart(2,'0')).join('');return ''}
 export function validNative(v:NativeInput){return nativeRef(v.wallet_ref)&&nativeRef(v.case_ref)&&nativeNetworks.includes(v.chain_id)&&v.address.length>=26&&v.address.length<=64}
 async function request(review:boolean,path:string,signal:AbortSignal,data?:Record<string,string>):Promise<unknown>{
  const r=await fetch('/portal-api/'+(review?'admin':'client')+'/native-wallets'+path,{credentials:'same-origin',cache:'no-store',signal,...(data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})})

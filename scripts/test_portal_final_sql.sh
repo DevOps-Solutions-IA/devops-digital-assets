@@ -31,6 +31,7 @@ for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0028_portal_native_revalidation.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0029_portal_effective_history.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0030_portal_native_bip322.sql
 python3 scripts/check_portal_contracts.py
 "$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_final_r01_r04.sql
 "$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_final_r03.sql
@@ -62,13 +63,40 @@ count = sql("SELECT count(*) FROM portal.native_attestation WHERE wallet_ref='r0
 latest = sql("SELECT verdict FROM compliance.assessment WHERE tenant_id='a' AND case_ref='order-case' ORDER BY assessment_id DESC LIMIT 1")
 if count not in ("0", "1"):
     raise SystemExit("race produced unexpected attestation count")
-# Race may persist only if attestation linearized while KYB was still CLEAR. After the adverse commit, new work must fail closed.
+attest_at = sql("SELECT verified_at FROM portal.native_attestation WHERE wallet_ref='r01-race'")
+adverse_at = sql("SELECT observed_at FROM compliance.assessment WHERE tenant_id='a' AND case_ref='order-case' ORDER BY assessment_id DESC LIMIT 1")
+linearization = "none"
+if count == "1":
+    attest_xmin = int(sql("SELECT xmin::text::bigint FROM portal.native_attestation WHERE wallet_ref='r01-race'"))
+    adverse_xmin = int(sql("SELECT xmin::text::bigint FROM compliance.assessment WHERE tenant_id='a' AND case_ref='order-case' ORDER BY assessment_id DESC LIMIT 1"))
+    if attest_xmin >= adverse_xmin:
+        raise SystemExit("TOCTOU persist after adverse assessment commit")
+    linearization = "persist-first"
+elif count == "0":
+    if not errors:
+        raise SystemExit("fail-closed race persisted nothing without an attest error")
+    linearization = "kyb-first"
+# After the adverse commit, new work must fail closed regardless of linearization.
 try:
     sql("SET SESSION AUTHORIZATION lab_portal_wallet_verifier; SELECT portal.native_submit(repeat('Y',43),'r01-race-after','eip155:11155111','0x0000000000000000000000000000000000000032','order-case');")
     raise SystemExit("submit succeeded after adverse assessment")
 except subprocess.CalledProcessError:
     pass
-print("PASS r01 concurrency", {"attestations": count, "latest": latest, "attest_errors": errors})
+print("PASS r01 concurrency", {"attestations": count, "latest": latest, "attest_errors": errors, "linearization": linearization, "attest_at": attest_at, "adverse_at": adverse_at})
+# Forced KYB-first: adverse committed before persist must yield zero attestations.
+sql("SET SESSION AUTHORIZATION lab_source_a; SELECT compliance.record_synthetic('order-case','{\"organization\":\"CLEAR\",\"beneficiaries\":\"CLEAR\",\"sanctions\":\"CLEAR\",\"source_of_funds\":\"CLEAR\"}','USD','100000000',clock_timestamp()-interval '1 second',clock_timestamp()+interval '1 hour');")
+aid = sql("SELECT max(assessment_id) FROM compliance.assessment WHERE tenant_id='a' AND case_ref='order-case'")
+sql(f"SET SESSION AUTHORIZATION lab_review_a; SELECT compliance.review_assessment('00000000-0000-0000-0000-000000000008',{aid},'APPROVE');")
+sql("SET SESSION AUTHORIZATION lab_portal_wallet_verifier; SELECT portal.native_submit(repeat('Y',43),'r01-kyb-first','eip155:11155111','0x0000000000000000000000000000000000000033','order-case'); SELECT portal.native_issue(repeat('Y',43),'r01-kyb-first',repeat('S',43),'PROOF');")
+sql("SET SESSION AUTHORIZATION lab_source_a; SELECT compliance.record_synthetic('order-case','{\"organization\":\"ADVERSE\",\"beneficiaries\":\"CLEAR\",\"sanctions\":\"CLEAR\",\"source_of_funds\":\"CLEAR\"}','USD','100000000',clock_timestamp()-interval '1 second',clock_timestamp()+interval '1 hour');")
+try:
+    sql("SET SESSION AUTHORIZATION lab_portal_wallet_verifier; SELECT portal.native_attest(repeat('Y',43),'r01-kyb-first',repeat('S',43),decode(repeat('33',65),'hex'));")
+    raise SystemExit("persist succeeded after committed adverse assessment")
+except subprocess.CalledProcessError:
+    pass
+if sql("SELECT count(*) FROM portal.native_attestation WHERE wallet_ref='r01-kyb-first'") != "0":
+    raise SystemExit("KYB-first persist leaked an attestation")
+print("PASS r01 kyb-first fail-closed")
 before = sql("SELECT count(*) FROM portal.native_historical_audit")
 def record():
     sql("SET SESSION AUTHORIZATION lab_portal_wallet_registration_reviewer; SELECT portal.native_historical_audit_record(repeat('j',43));")
@@ -81,5 +109,6 @@ if after != distinct:
     raise SystemExit("concurrent historical audit duplicated rows")
 print("PASS r04 concurrent record", {"before": before, "after": after})
 PY
+"$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_bip322_registry.sql
 echo "PASS F02 final SQL gates R01-R04"
 echo "Isolated laboratory retained: $LAB"

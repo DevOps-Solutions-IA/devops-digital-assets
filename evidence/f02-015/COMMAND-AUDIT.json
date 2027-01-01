@@ -1,0 +1,117 @@
+{
+  "baseline": "a39d909c73bae2ae76c275c1f159e2f8bbacd387",
+  "commands": [
+    {
+      "name": "fmt-first",
+      "argv": "cargo fmt --check",
+      "log": "evidence/f02-015/logs/fmt-first.log",
+      "exit": 1,
+      "log_sha256": "1c2d288c49f15967adf7c596d34c649a73faa97116de8f14861183c6a862b100",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "fmt",
+      "argv": "cargo fmt --check",
+      "log": "evidence/f02-015/logs/fmt.log",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "rust-unit",
+      "argv": "cargo test --offline --lib",
+      "log": "evidence/f02-015/logs/rust-unit.log",
+      "exit": 0,
+      "log_sha256": "caefcdd437d649b8052f520ea5be004eec6d2f885878a4f0ed559930f991f4f8",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "clippy",
+      "argv": "cargo clippy --offline --all-targets -- -D warnings",
+      "log": "evidence/f02-015/logs/clippy.log",
+      "exit": 0,
+      "log_sha256": "a5f4c585ee974ca44916ac30a98bbc189e067a7e0a6bc6d2e8d6bc525be724af",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "release",
+      "argv": "cargo build --offline --release --bins --examples",
+      "log": "evidence/f02-015/logs/release-build.log",
+      "exit": 0,
+      "log_sha256": "85c8dbac64ed6a362d668bf3988686e26e947620bb15cfdbe2e999a0ff8261b2",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "sql-first",
+      "argv": "scripts/test_portal_final_sql.sh",
+      "log": "evidence/f02-015/logs/sql-gates-first.log",
+      "exit": 3,
+      "log_sha256": "483914f00477c93694811dfa58666d0709b92b4b553454b8d470320098f6552b",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "sql-second",
+      "argv": "scripts/test_portal_final_sql.sh",
+      "log": "evidence/f02-015/logs/sql-gates-second.log",
+      "exit": 0,
+      "log_sha256": "fe2249cbbb1651936be8e604ded3c677532ecf110d26c29ca825254024366ed3",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "native-http",
+      "argv": "scripts/test_portal_native_wallets.sh",
+      "log": "evidence/f02-015/logs/native-http.log",
+      "exit": 0,
+      "log_sha256": "7f876d0ad03f0123f013edf0672578d1e3420ea06b88ac72d74712f4080608ab",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "native-browser",
+      "argv": "scripts/test_portal_native_wallets.sh --browser",
+      "log": "evidence/f02-015/logs/native-browser.log",
+      "exit": 0,
+      "log_sha256": "7280d6789da6ae5439e60ea9b171b281240c3f6315da76df63a6cd390b7346cc",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "native-browser-bip322",
+      "argv": "scripts/test_portal_native_wallets.sh --browser",
+      "log": "evidence/f02-015/logs/native-browser-bip322.log",
+      "exit": 0,
+      "log_sha256": "acda2d1c21976c7dbe59a6d1c80a07e30e16705157d4506b6dd8aa296b8d1726",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "chain-state",
+      "argv": "python3 evidence/f02-015/chain-state.py",
+      "log": "evidence/f02-015/logs/chain-state.log",
+      "exit": 0,
+      "log_sha256": "68db142fc6509bfdb0885dcf1f491fc62deb1a933dbfd32088999cec86728820",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "dependency-audit",
+      "argv": "python3 evidence/f02-015/dependency-audit.py",
+      "log": "evidence/f02-015/logs/dependency-audit.log",
+      "exit": 0,
+      "log_sha256": "fdc3e4ee2af5cfebe7756e9a5cbe43cee3b73fc896dfb4053f98f9b88dfbd2af",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "frontend-unit-all",
+      "argv": "npx vitest run unit files",
+      "log": "evidence/f02-015/logs/frontend-unit-all.log",
+      "exit": 0,
+      "log_sha256": "77b0a6f3d73005ab7463a5b37bc071d49611bbfb83d63563aed52c39b61b9422",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    },
+    {
+      "name": "frontend-vitest-all-fail",
+      "argv": "npx vitest run",
+      "log": "evidence/f02-015/logs/frontend-vitest-all.log",
+      "exit": 1,
+      "log_sha256": "d9f0f74bf4810705be44b3a7f73dee472aa33eefd3389463b4519d951ed1c40a",
+      "HEAD": "a39d909c73bae2ae76c275c1f159e2f8bbacd387"
+    }
+  ]
+}

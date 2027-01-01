@@ -38,6 +38,7 @@ for f in database/migrations/0001_ledger.sql database/tests/ledger.sql database/
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0028_portal_native_revalidation.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0029_portal_effective_history.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0030_portal_native_bip322.sql
 echo "Isolated laboratory retained: $LAB"
 
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "CREATE ROLE lab_observer LOGIN IN ROLE dda_observer"
@@ -66,6 +67,7 @@ with os.fdopen(fd,'w') as f:json.dump({k:secrets.token_urlsafe(32) for k in ('rf
 PYKEY
 test -f "$PWD/target/release/institutional_api"
 test -f "$PWD/target/release/portal_wallet"
+test -x "$PWD/target/release/examples/bip322_lab" || test -f "$PWD/target/debug/examples/bip322_lab"
 test -x /home/wundah/.foundry/bin/cast
 env -i PATH="$PATH" DDA_API_SOCKET="$DDA_API_SOCKET" DDA_API_PGPORT="$DDA_API_PGPORT" DDA_API_PORT="$DDA_API_PORT" python3 scripts/institutional_http.py > "$LAB/api.log" 2>&1 & API_PID=$!
 (cd apps/enterprise-web && exec node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 55502 --strictPort) > "$LAB/frontend.log" 2>&1 & WEB_PID=$!
@@ -83,13 +85,14 @@ python3 scripts/test_portal_native_wallets_http.py
 echo "PASS D011 native wallet registry laboratory HTTP"
 "$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_final_r01_r04.sql
 "$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_final_r03.sql
+"$PG/psql" -X -v ON_ERROR_STOP=1 -f database/tests/portal_bip322_registry.sql
 echo "PASS F02 final SQL gates after native HTTP"
 if [ "${1:-}" = "--browser" ]; then
  cd apps/enterprise-web
  npx --no-install playwright test tests/portal-native-wallets.spec.ts --trace off
  npx --no-install playwright test tests/portal.spec.ts --grep-invert 'actual database outage' --trace off
  cd ../..
- echo "PASS D011 native wallet registry laboratory browser; wallet app, BIP-322 and chain state remain OPEN"
+ echo "PASS D011 native wallet registry laboratory browser; wallet app and physical key remain OPEN"
 else
- echo "PASS D011 native wallet registry laboratory HTTP; UI browser not requested; wallet app, BIP-322 and chain state remain OPEN"
+ echo "PASS D011 native wallet registry laboratory HTTP; UI browser not requested; wallet app and physical key remain OPEN"
 fi

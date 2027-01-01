@@ -143,6 +143,37 @@ with tempfile.TemporaryDirectory(prefix="dda-native-registry-", dir=root / "targ
     assert sql("SELECT count(*) FROM portal.native_reattestation") != "0"
     assert sql("SELECT bool_and(octet_length(handle_hash)=32) FROM portal.native_challenge") == "t"
 
+    helper = root / "target/release/examples/bip322_lab"
+    if not helper.is_file():
+        helper = root / "target/debug/examples/bip322_lab"
+    assert helper.is_file(), "bip322 laboratory signer missing"
+    call("client/native-wallets", "o", {"wallet_ref": "native-btc-evm", "chain_id": "bip122:000000000933ea01ad0ee984209779ba", "address": address, "case_ref": "order-case"}, expected=400)
+    call("client/native-wallets", "o", {"wallet_ref": "native-btc-unknown", "chain_id": "bip122:ffffffffffffffffffffffffffffffff", "address": "tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx", "case_ref": "order-case"}, expected=400)
+    signer = subprocess.Popen([str(helper), "testnet"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    assert signer.stdout is not None and signer.stdin is not None
+    btc_addr = signer.stdout.readline().strip()
+    assert btc_addr.startswith("tb1q") and 26 <= len(btc_addr) <= 64
+    submitted_btc = call("client/native-wallets", "o", {"wallet_ref": "native-btc", "chain_id": "bip122:000000000933ea01ad0ee984209779ba", "address": btc_addr, "case_ref": "order-case"})
+    assert submitted_btc["status"] == "PENDING_PROOF" and submitted_btc["address"] == btc_addr
+    btc_ch = call("client/native-wallets/native-btc/challenge", "o", {})
+    assert btc_ch["message"].startswith("DevOps Digital Assets - native wallet control v1\n")
+    signer.stdin.write(btc_ch["message"])
+    signer.stdin.close()
+    btc_sig = signer.stdout.readline().strip()
+    assert signer.wait(timeout=20) == 0 and btc_sig.startswith("smp")
+    btc_proof = call("client/native-wallets/native-btc/proof", "o", {"nonce": btc_ch["nonce"], "signature": btc_sig})
+    assert btc_proof["status"] == "PENDING_REVIEW"
+    call("client/native-wallets/native-btc/proof", "o", {"nonce": btc_ch["nonce"], "signature": btc_sig}, expected=409)
+    decided_btc = call("admin/native-wallets/native-btc/decision", "j", {"decision": "APPROVE"})
+    assert decided_btc["status"] == "ADMITTED_NATIVE"
+    wrong = subprocess.Popen([str(helper), "testnet"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    assert wrong.stdout is not None and wrong.stdin is not None
+    wrong_addr = wrong.stdout.readline().strip()
+    call("client/native-wallets", "o", {"wallet_ref": "native-btc-wrong", "chain_id": "bip122:000000000019d6689c085ae165831e93", "address": wrong_addr, "case_ref": "order-case"}, expected=400)
+    wrong.stdin.write("unused")
+    wrong.stdin.close()
+    wrong.wait(timeout=20)
+
 print("PASS native durable registry HTTP responses:", count)
-print("Server nonce, one-time consumption, renewal, re-attestation, distinct review, revocation and historical audit recorded.")
-print("Bitcoin/BIP-322, wallet app, chain state and physical keys remain OPEN. No funds.")
+print("Server nonce, one-time consumption, renewal, re-attestation, distinct review, revocation, historical audit and BIP-322 testnet proof recorded.")
+print("Wallet app and physical keys remain OPEN. No funds.")

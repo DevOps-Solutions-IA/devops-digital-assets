@@ -1,0 +1,134 @@
+{
+  "balance_query": false,
+  "custody": false,
+  "native_wallet_state_check": false,
+  "production": false,
+  "real_funds": false,
+  "results": [
+    {
+      "endpoint": "https://ethereum-sepolia-rpc.publicnode.com",
+      "expected": "0xaa36a7",
+      "http_status": 200,
+      "method": "eth_chainId",
+      "network": "Sepolia public RPC",
+      "observed_utc": "2027-01-01T05:00:03.599093+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "0xaa36a7"
+      },
+      "status": "PASS_CHAIN_ID",
+      "wallet_account_data": false
+    },
+    {
+      "endpoint": "https://api.shasta.trongrid.io/jsonrpc",
+      "expected": "0x94a9059e",
+      "http_status": 200,
+      "method": "eth_chainId",
+      "network": "TRON Shasta",
+      "observed_utc": "2027-01-01T05:00:03.599759+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "0x94a9059e"
+      },
+      "status": "PASS_CHAIN_ID",
+      "wallet_account_data": false
+    },
+    {
+      "endpoint": "https://nile.trongrid.io/jsonrpc",
+      "expected": "0xcd8690dc",
+      "http_status": 200,
+      "method": "eth_chainId",
+      "network": "TRON Nile",
+      "observed_utc": "2027-01-01T05:00:03.600341+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "0xcd8690dc"
+      },
+      "status": "PASS_CHAIN_ID",
+      "wallet_account_data": false
+    },
+    {
+      "endpoint": "https://api.devnet.solana.com",
+      "expected": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "http_status": 200,
+      "method": "getGenesisHash",
+      "network": "Solana Devnet",
+      "observed_utc": "2027-01-01T05:00:03.601270+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+      },
+      "status": "PASS_CHAIN_ID",
+      "wallet_account_data": false
+    },
+    {
+      "endpoint": "https://api.testnet.solana.com",
+      "expected": "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z",
+      "http_status": 200,
+      "method": "getGenesisHash",
+      "network": "Solana Testnet",
+      "observed_utc": "2027-01-01T05:00:03.601632+00:00",
+      "result": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY"
+      },
+      "status": "PASS_CHAIN_ID",
+      "wallet_account_data": false
+    },
+    {
+      "caip2": "bip122:000000000933ea01ad0ee984209779ba",
+      "endpoint": "https://blockstream.info/testnet/api/block-height/0",
+      "expected": "000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943",
+      "http_status": 200,
+      "method": "GET genesis hash at height 0",
+      "network": "Bitcoin testnet3 genesis",
+      "observed_utc": "2027-01-01T05:00:04.214086+00:00",
+      "result": "000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943",
+      "status": "PASS_CHAIN_ID",
+      "wallet_account_data": false
+    },
+    {
+      "caip2": "bip122:00000008819873e925422c1ff0f99f7c",
+      "endpoint": "https://blockstream.info/signet/api/block-height/0",
+      "expected": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+      "http_status": 200,
+      "method": "GET genesis hash at height 0",
+      "network": "Bitcoin signet genesis",
+      "observed_utc": "2027-01-01T05:00:04.214470+00:00",
+      "result": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+      "status": "PASS_CHAIN_ID",
+      "wallet_account_data": false
+    },
+    {
+      "endpoint": "https://blockstream.info/testnet/api/blocks/tip/height",
+      "http_status": 200,
+      "method": "GET tip height",
+      "network": "Bitcoin testnet3 tip",
+      "observed_utc": "2027-01-01T05:00:04.742888+00:00",
+      "result": 5438033,
+      "scope": "PUBLIC_TESTNET_TIP_HEIGHT_ONLY",
+      "status": "PASS_TIP_HEIGHT",
+      "wallet_account_data": false
+    },
+    {
+      "endpoint": "https://blockstream.info/signet/api/blocks/tip/height",
+      "http_status": 200,
+      "method": "GET tip height",
+      "network": "Bitcoin signet tip",
+      "observed_utc": "2027-01-01T05:00:05.210551+00:00",
+      "result": 337649,
+      "scope": "PUBLIC_TESTNET_TIP_HEIGHT_ONLY",
+      "status": "PASS_TIP_HEIGHT",
+      "wallet_account_data": false
+    }
+  ],
+  "scope": "PUBLIC_TESTNET_READ_ONLY_NETWORK_IDENTITY_AND_TIP",
+  "settlement": false,
+  "transaction_broadcast": false,
+  "wallet_account_data": false
+}

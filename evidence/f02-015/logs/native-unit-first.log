@@ -1,0 +1,15 @@
+   Compiling digital-assets-lab v0.1.0 (/home/wundah/devops-digital-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.02s
+     Running unittests src/lib.rs (target/debug/deps/digital_assets_lab-8aeb8bf6067ce3e2)
+
+running 7 tests
+test adapters::native_wallet::tests::small_order_solana_key_signature_denied ... ok
+test adapters::native_wallet::tests::official_bip322_p2wpkh_and_p2tr_vectors ... ok
+test adapters::native_wallet::tests::reject_bad_address_and_signature ... ok
+test adapters::native_wallet::tests::bind_chain_and_tenant_and_nonce_and_expiry ... ok
+test adapters::native_wallet::tests::bitcoin_disposable_p2wpkh_and_negatives ... ok
+test adapters::native_wallet::tests::all_explicit_evm_and_tron_capabilities ... ok
+test adapters::native_wallet::tests::solana_real_ed25519_and_wrong_cluster ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.07s
+

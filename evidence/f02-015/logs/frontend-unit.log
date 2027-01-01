@@ -1,0 +1,13 @@
+
+> @dda/enterprise-frontend@0.1.0 test
+> vitest run tests/unit.test.ts
+
+
+ RUN  v5.0.3 /home/wundah/devops-digital-assets/apps/enterprise-web
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  23:59:21
+   Duration  114ms (transform 68%, import 19%, tests 9%, worker 4%)
+

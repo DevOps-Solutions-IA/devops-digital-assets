@@ -1,0 +1,11 @@
+Sepolia public RPC PASS_CHAIN_ID 200 0xaa36a7
+TRON Shasta PASS_CHAIN_ID 200 0x94a9059e
+TRON Nile PASS_CHAIN_ID 200 0xcd8690dc
+Solana Devnet PASS_CHAIN_ID 200 EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG
+Solana Testnet PASS_CHAIN_ID 200 4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY
+Bitcoin testnet3 genesis PASS_CHAIN_ID 200 000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943
+Bitcoin signet genesis PASS_CHAIN_ID 200 00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6
+Bitcoin testnet3 tip PASS_TIP_HEIGHT 200 5438033
+Bitcoin signet tip PASS_TIP_HEIGHT 200 337649
+IDENTITY_PASS 7 TIP_PASS 2
+native_wallet_state_check remains false: no address, UTXO, balance or contract query

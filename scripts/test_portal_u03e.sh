@@ -42,6 +42,7 @@ for f in database/migrations/0018_institutional_api.sql database/tests/portal_u0
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0027_portal_documents.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0028_portal_native_revalidation.sql
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0029_portal_effective_history.sql
+"$PG/psql" -X -At -v ON_ERROR_STOP=1 -f database/migrations/0030_portal_native_bip322.sql
 # settlement_flow revokes lab-wallet as authentic lifecycle evidence; quoting needs a later unrevoked laboratory wallet.
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "INSERT INTO settlement.wallet VALUES('a','u03e-wallet','USDT_TRON',decode('3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c','hex'))"
 "$PG/psql" -X -At -v ON_ERROR_STOP=1 -c "UPDATE identity.auth_session SET mfa_verified_at=clock_timestamp() WHERE session_id IN ('00000000-0000-0000-0000-000000000011','00000000-0000-0000-0000-000000000012','00000000-0000-0000-0000-000000000013');"
@@ -95,4 +96,4 @@ export DDA_U03E_DATA="$LAB/data"
 cd apps/enterprise-web
 npx --no-install playwright test tests/portal-u03e.spec.ts --trace off > "$LAB/browser-private.log" 2>&1 || { grep -E 'tests/portal-u03e.spec.ts:[0-9]+:[0-9]+|failed|passed|Timeout|Error:' "$LAB/browser-private.log" | sed -E 's/[A-Za-z0-9_-]{43,}/[REDACTED]/g' | head -80; exit 1; }
 grep -E 'Running [0-9]+ tests|tests/portal-u03e.spec.ts:[0-9]+:[0-9]+|[0-9]+ passed' "$LAB/browser-private.log"
-echo "PASS U03E Chromium integrated portal; wallet app, BIP-322, chain state and physical key remain OPEN"
+echo "PASS U03E Chromium integrated portal; wallet app, account chain-state and physical key remain OPEN"

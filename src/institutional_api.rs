@@ -850,6 +850,37 @@ fn decode_native_signature(hex: &str) -> Result<Vec<u8>> {
         .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).map_err(|_| INVALID))
         .collect()
 }
+fn decode_bitcoin_signature(raw: &str) -> Result<Vec<u8>> {
+    let text = if raw.len().is_multiple_of(2)
+        && raw.len() >= 16
+        && raw.bytes().all(|b| b.is_ascii_hexdigit())
+        && !raw.starts_with("smp")
+        && !raw.starts_with("ful")
+    {
+        let bytes = (0..raw.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&raw[i..i + 2], 16).map_err(|_| INVALID))
+            .collect::<Result<Vec<u8>>>()?;
+        String::from_utf8(bytes).map_err(|_| INVALID)?
+    } else {
+        raw.to_string()
+    };
+    if !(8..=4096).contains(&text.len())
+        || !text
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'+' | b'/' | b'='))
+    {
+        return Err(INVALID);
+    }
+    Ok(text.into_bytes())
+}
+fn decode_native_signature_for(chain: &str, raw: &str) -> Result<Vec<u8>> {
+    if chain.starts_with("bip122:") {
+        decode_bitcoin_signature(raw)
+    } else {
+        decode_native_signature(raw)
+    }
+}
 fn native_challenge(
     ctx: &NativeChallengeContext,
 ) -> crate::adapters::native_wallet::NativeChallenge {
@@ -1229,7 +1260,6 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
             if p.nonce.len() != 43 || !id(&p.nonce) {
                 return Err(INVALID);
             }
-            let signature = decode_native_signature(&p.signature)?;
             let mut tx = c.transaction().map_err(db)?;
             let ctx: NativeChallengeContext = serde_json::from_value(
                 tx.query_one(
@@ -1244,6 +1274,7 @@ fn handle_portal_wallet(r: PortalQuoteRequest) -> Result<Response> {
             if ctx.nonce != p.nonce || ctx.wallet_ref != w {
                 return Err(UNAVAILABLE);
             }
+            let signature = decode_native_signature_for(&ctx.chain_id, &p.signature)?;
             verify_control(&native_challenge(&ctx), &signature, now()?).map_err(|_| POLICY)?;
             let value = tx
                 .query_one(

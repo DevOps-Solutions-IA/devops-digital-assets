@@ -1,0 +1,19 @@
+{
+  "reviewer": "independent-readonly",
+  "reviewer_agent": "82e6d90e-2c82-4041-bc06-5c456f8c38db",
+  "baseline": "a39d909c73bae2ae76c275c1f159e2f8bbacd387",
+  "scope": "Uncommitted working-tree candidate on HEAD a39d909: BIP-322 laboratory protocol, R01 xmin concurrency oracle, public testnet identity/tip queries. Excludes wallet-app, physical key, account chain-state, U04-U07, and F02 close.",
+  "verdict": "PASS",
+  "findings": [
+    {"id": "M1", "severity": "minor", "summary": "R01 second-run log records persist-first and forced KYB-first PASS, but xmin values are not archived; printed attest_at/adverse_at cannot independently prove linearization because adverse observed_at is backdated by one second."},
+    {"id": "M2", "severity": "minor", "summary": "SQL registry test persists a dummy smp payload and states cryptography is verified in Rust/BFF; that dummy row is registry-only evidence, not a BIP-322 proof."},
+    {"id": "M3", "severity": "minor", "summary": "HTTP and Chromium BIP-322 proofs exercise testnet3 P2WPKH only; mainnet official vectors and signet disposable-key binding are covered in Rust unit tests."},
+    {"id": "M4", "severity": "minor", "summary": "Unrestricted vitest run failed because Playwright specs were collected; first-failure log retained. Focused unit suites passed."},
+    {"id": "M5", "severity": "minor", "summary": "examples/native_wallet_probe.rs still hex-decodes 128/130 signatures only; portal proof path uses decode_native_signature_for and is the laboratory authority."},
+    {"id": "R01-RACE-ORACLE", "severity": "minor", "summary": "Retained from review-1 of R01-R05: original oracle could not distinguish persist-first from TOCTOU. This candidate adds xmin comparison and a forced KYB-first path; M1 remains because xmin values are not archived."}
+  ],
+  "u03_close": false,
+  "u04_start": false,
+  "f02_close": false,
+  "notes": "Independent read-only review PASS with minors retained. Writer did not self-approve. U03 remains PARTIAL_LOCAL_PASS. U04 must not start. F02 remains IN_PROGRESS. Historical migrations unchanged."
+}

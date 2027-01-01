@@ -1,0 +1,1218 @@
+[
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "arrayvec",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/bluss/arrayvec",
+    "version": "0.7.9"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "async-trait",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/async-trait",
+    "version": "0.1.92"
+  },
+  {
+    "license": "ISC AND (Apache-2.0 OR ISC)",
+    "name": "aws-lc-rs",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/aws/aws-lc-rs",
+    "version": "1.20.0"
+  },
+  {
+    "license": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+    "name": "aws-lc-sys",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/aws/aws-lc-rs",
+    "version": "0.48.0"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "base58ck",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+    "version": "0.1.101"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "base64",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/marshallpierce/rust-base64",
+    "version": "0.22.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "base64",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/marshallpierce/rust-base64",
+    "version": "0.23.1"
+  },
+  {
+    "license": "MIT",
+    "name": "bech32",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bech32",
+    "version": "0.11.1"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bip322",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/bip322",
+    "version": "0.0.13"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bitcoin",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+    "version": "0.32.8"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bitcoin-consensus-encoding",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+    "version": "1.3.0"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bitcoin-internals",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+    "version": "0.3.0"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bitcoin-internals",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+    "version": "0.7.0"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bitcoin-io",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin",
+    "version": "0.1.101"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bitcoin-units",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin/",
+    "version": "0.1.102"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "bitcoin_hashes",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-bitcoin",
+    "version": "0.14.101"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "bitflags",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/bitflags/bitflags",
+    "version": "2.13.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "block-buffer",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/utils",
+    "version": "0.10.4"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "block-buffer",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/utils",
+    "version": "0.12.2"
+  },
+  {
+    "license": "MIT/Apache-2.0",
+    "name": "bs58",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/Nullus157/bs58-rs",
+    "version": "0.5.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "bumpalo",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/fitzgen/bumpalo",
+    "version": "3.20.4"
+  },
+  {
+    "license": "Unlicense OR MIT",
+    "name": "byteorder",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "version": "1.5.1"
+  },
+  {
+    "license": "MIT",
+    "name": "bytes",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/tokio-rs/bytes",
+    "version": "1.12.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "cc",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "version": "1.14.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "cfg-if",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "version": "1.0.5"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "chacha20",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/stream-ciphers",
+    "version": "0.10.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "cmake",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/cmake-rs",
+    "version": "0.1.58"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "cmov",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/utils",
+    "version": "0.5.4"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "const-oid",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/formats",
+    "version": "0.10.3"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "cpufeatures",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/utils",
+    "version": "0.2.17"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "cpufeatures",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/utils",
+    "version": "0.3.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "crypto-common",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/traits",
+    "version": "0.1.7"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "crypto-common",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/traits",
+    "version": "0.2.2"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "ctutils",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/utils",
+    "version": "0.4.9"
+  },
+  {
+    "license": "BSD-3-Clause",
+    "name": "curve25519-dalek",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
+    "version": "5.1.0"
+  },
+  {
+    "license": "MIT/Apache-2.0",
+    "name": "curve25519-dalek-derive",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek",
+    "version": "0.1.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "digest",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/traits",
+    "version": "0.10.7"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "digest",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/traits",
+    "version": "0.11.3"
+  },
+  {
+    "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "name": "dunce",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://gitlab.com/kornelski/dunce",
+    "version": "1.0.5"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "ed25519",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/signatures",
+    "version": "3.0.0"
+  },
+  {
+    "license": "BSD-3-Clause",
+    "name": "ed25519-dalek",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek",
+    "version": "3.0.0"
+  },
+  {
+    "license": "MIT/Apache-2.0",
+    "name": "fallible-iterator",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/sfackler/rust-fallible-iterator",
+    "version": "0.2.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0 OR BSD-1-Clause",
+    "name": "fiat-crypto",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/mit-plv/fiat-crypto",
+    "version": "0.3.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "find-msvc-tools",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "version": "0.1.18"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "futures-channel",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "version": "0.3.34"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "futures-core",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "version": "0.3.34"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "futures-sink",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "version": "0.3.34"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "futures-task",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "version": "0.3.34"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "futures-util",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "version": "0.3.34"
+  },
+  {
+    "license": "MIT",
+    "name": "generic-array",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/fizyk20/generic-array.git",
+    "version": "0.14.7"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "getrandom",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/getrandom",
+    "version": "0.2.17"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "getrandom",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/getrandom",
+    "version": "0.3.4"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "getrandom",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/getrandom",
+    "version": "0.4.4"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "heck",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/withoutboats/heck",
+    "version": "0.5.0"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "hex-conservative",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/hex-conservative",
+    "version": "0.2.3"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "hex-conservative",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/hex-conservative",
+    "version": "1.3.0"
+  },
+  {
+    "license": "MITNFA",
+    "name": "hex_lit",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/Kixunil/hex_lit",
+    "version": "0.1.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "hmac",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/MACs",
+    "version": "0.13.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "hybrid-array",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/hybrid-array",
+    "version": "0.4.16"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "itoa",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/itoa",
+    "version": "1.0.19"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "jobserver",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/jobserver-rs",
+    "version": "0.1.36"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "js-sys",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+    "version": "0.3.107"
+  },
+  {
+    "license": "MIT",
+    "name": "jsonwebtoken",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/Keats/jsonwebtoken",
+    "version": "10.3.0"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "keccak",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/sponges/tree/master/keccak",
+    "version": "0.1.6"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "libc",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/libc",
+    "version": "0.2.191"
+  },
+  {
+    "license": "MIT",
+    "name": "libredox",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://gitlab.redox-os.org/redox-os/libredox.git",
+    "version": "0.1.25"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "lock_api",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "version": "0.4.14"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "log",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/log",
+    "version": "0.4.35"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "md-5",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/hashes",
+    "version": "0.11.0"
+  },
+  {
+    "license": "Unlicense OR MIT",
+    "name": "memchr",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/BurntSushi/memchr",
+    "version": "2.8.4"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "miniscript",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-miniscript/",
+    "version": "13.2.0"
+  },
+  {
+    "license": "MIT",
+    "name": "mio",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/tokio-rs/mio",
+    "version": "1.2.6"
+  },
+  {
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "name": "objc2-core-foundation",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/madsmtm/objc2",
+    "version": "0.3.2"
+  },
+  {
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "name": "objc2-system-configuration",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/madsmtm/objc2",
+    "version": "0.3.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "parking_lot",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "version": "0.12.5"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "parking_lot_core",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "version": "0.9.12"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "percent-encoding",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/servo/rust-url/",
+    "version": "2.3.2"
+  },
+  {
+    "license": "MIT",
+    "name": "phf",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-phf/rust-phf",
+    "version": "0.13.1"
+  },
+  {
+    "license": "MIT",
+    "name": "phf_shared",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-phf/rust-phf",
+    "version": "0.13.1"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "pin-project-lite",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/taiki-e/pin-project-lite",
+    "version": "0.2.19"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "pkg-config",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/pkg-config-rs",
+    "version": "0.3.34"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "postgres",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-postgres/rust-postgres",
+    "version": "0.19.15"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "postgres-protocol",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-postgres/rust-postgres",
+    "version": "0.6.13"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "postgres-types",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-postgres/rust-postgres",
+    "version": "0.2.15"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "ppv-lite86",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/cryptocorrosion/cryptocorrosion",
+    "version": "0.2.21"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "proc-macro2",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "version": "1.0.107"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "quote",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/quote",
+    "version": "1.0.47"
+  },
+  {
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "name": "r-efi",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/r-efi/r-efi",
+    "version": "5.3.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "name": "r-efi",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/r-efi/r-efi",
+    "version": "7.2.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rand",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/rand",
+    "version": "0.9.5"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rand",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/rand",
+    "version": "0.10.5"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rand_chacha",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/rand",
+    "version": "0.9.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rand_core",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/rand",
+    "version": "0.6.4"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rand_core",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/rand",
+    "version": "0.9.5"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rand_core",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-random/rand_core",
+    "version": "0.10.1"
+  },
+  {
+    "license": "MIT",
+    "name": "redox_syscall",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://gitlab.redox-os.org/redox-os/syscall",
+    "version": "0.5.18"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rustc_version",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/djc/rustc-version-rs",
+    "version": "0.4.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "rustversion",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/rustversion",
+    "version": "1.0.23"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "scopeguard",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/bluss/scopeguard",
+    "version": "1.2.0"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "secp256k1",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-secp256k1/",
+    "version": "0.29.100"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "secp256k1",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-secp256k1/",
+    "version": "0.31.1"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "secp256k1-sys",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-secp256k1/",
+    "version": "0.10.1"
+  },
+  {
+    "license": "CC0-1.0",
+    "name": "secp256k1-sys",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-bitcoin/rust-secp256k1/",
+    "version": "0.11.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "semver",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/semver",
+    "version": "1.0.28"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "serde",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/serde-rs/serde",
+    "version": "1.0.230"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "serde_core",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/serde-rs/serde",
+    "version": "1.0.230"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "serde_derive",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/serde-rs/serde",
+    "version": "1.0.230"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "serde_json",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/serde-rs/json",
+    "version": "1.0.157"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "sha2",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/hashes",
+    "version": "0.10.9"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "sha2",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/hashes",
+    "version": "0.11.3"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "sha3",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/hashes",
+    "version": "0.10.9"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "shlex",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/comex/rust-shlex",
+    "version": "2.0.1"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "signature",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/traits/tree/master/signature",
+    "version": "2.2.0"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "signature",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/traits",
+    "version": "3.0.0"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "siphasher",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/jedisct1/rust-siphash",
+    "version": "1.0.5"
+  },
+  {
+    "license": "MIT",
+    "name": "slab",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/tokio-rs/slab",
+    "version": "0.4.12"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "smallvec",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/smallvec/smallvec",
+    "version": "1.16.6"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "snafu",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/shepmaster/snafu",
+    "version": "0.9.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "snafu-derive",
+    "new": true,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/shepmaster/snafu",
+    "version": "0.9.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "socket2",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-lang/socket2",
+    "version": "0.6.7"
+  },
+  {
+    "license": "MIT/Apache-2.0",
+    "name": "stringprep",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/sfackler/rust-stringprep",
+    "version": "0.1.5"
+  },
+  {
+    "license": "BSD-3-Clause",
+    "name": "subtle",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dalek-cryptography/subtle",
+    "version": "2.6.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "syn",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/syn",
+    "version": "2.0.119"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "syn",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/syn",
+    "version": "3.0.10"
+  },
+  {
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "name": "tinyvec",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/Lokathor/tinyvec",
+    "version": "1.13.3"
+  },
+  {
+    "license": "MIT",
+    "name": "tokio",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/tokio-rs/tokio",
+    "version": "1.54.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "tokio-postgres",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/rust-postgres/rust-postgres",
+    "version": "0.7.19"
+  },
+  {
+    "license": "MIT",
+    "name": "tokio-util",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/tokio-rs/tokio",
+    "version": "0.7.20"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "typenum",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/paholg/typenum",
+    "version": "1.20.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "unicode-bidi",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/servo/unicode-bidi",
+    "version": "0.3.18"
+  },
+  {
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "name": "unicode-ident",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "version": "1.0.27"
+  },
+  {
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "name": "unicode-normalization",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/unicode-rs/unicode-normalization",
+    "version": "0.1.26"
+  },
+  {
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "name": "unicode-properties",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/unicode-rs/unicode-properties",
+    "version": "0.1.5"
+  },
+  {
+    "license": "ISC",
+    "name": "untrusted",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/briansmith/untrusted",
+    "version": "0.7.1"
+  },
+  {
+    "license": "MIT/Apache-2.0",
+    "name": "version_check",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/SergioBenitez/version_check",
+    "version": "0.9.5"
+  },
+  {
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "name": "wasi",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/bytecodealliance/wasi",
+    "version": "0.11.1+wasi-snapshot-preview1"
+  },
+  {
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "name": "wasi",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/bytecodealliance/wasi-rs",
+    "version": "0.14.7+wasi-0.2.4"
+  },
+  {
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "name": "wasip2",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/bytecodealliance/wasi-rs",
+    "version": "1.0.4+wasi-0.2.12"
+  },
+  {
+    "license": "Apache-2.0 OR BSL-1.0 OR MIT",
+    "name": "wasite",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/ardaku/wasite",
+    "version": "1.0.2"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "wasm-bindgen",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+    "version": "0.2.130"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "wasm-bindgen-macro",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+    "version": "0.2.130"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "wasm-bindgen-macro-support",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+    "version": "0.2.130"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "wasm-bindgen-shared",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+    "version": "0.2.130"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "web-sys",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys",
+    "version": "0.3.107"
+  },
+  {
+    "license": "Apache-2.0 OR BSL-1.0 OR MIT",
+    "name": "whoami",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/ardaku/whoami",
+    "version": "2.1.3"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "windows-link",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/microsoft/windows-rs",
+    "version": "0.2.1"
+  },
+  {
+    "license": "MIT OR Apache-2.0",
+    "name": "windows-sys",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/microsoft/windows-rs",
+    "version": "0.61.2"
+  },
+  {
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "name": "wit-bindgen",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/bytecodealliance/wit-bindgen",
+    "version": "0.57.1"
+  },
+  {
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "name": "zerocopy",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/google/zerocopy",
+    "version": "0.8.66"
+  },
+  {
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "name": "zerocopy-derive",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/google/zerocopy",
+    "version": "0.8.66"
+  },
+  {
+    "license": "Apache-2.0 OR MIT",
+    "name": "zeroize",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/RustCrypto/utils",
+    "version": "1.9.2"
+  },
+  {
+    "license": "MIT",
+    "name": "zmij",
+    "new": false,
+    "registry_checksum_verified": true,
+    "repository": "https://github.com/dtolnay/zmij",
+    "version": "1.0.23"
+  }
+]
