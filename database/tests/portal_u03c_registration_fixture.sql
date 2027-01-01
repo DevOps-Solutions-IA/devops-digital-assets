@@ -4,8 +4,17 @@ INSERT INTO identity.oidc_binding(issuer,external_subject,tenant_id,subject,allo
 INSERT INTO identity.auth_session(session_id,tenant_id,subject,issued_at,expires_at,mfa_verified_at) VALUES
  ('00000000-0000-0000-0000-000000000201','b','portal-review',now()-interval '1 minute',now()+interval '1 hour',now()-interval '30 seconds'),
  ('00000000-0000-0000-0000-000000000202','a','ra',now()-interval '1 minute',now()+interval '1 hour',null);
+-- Bind the current MFA reviewer session. Historical labs keep 008; lifecycle
+-- revocation leaves a later valid reviewer session that must be used instead.
+SELECT s.session_id AS reviewer_session FROM identity.auth_session s
+ JOIN identity.membership m USING(tenant_id,subject)
+ WHERE s.tenant_id='a' AND s.subject='ra' AND s.revoked_at IS NULL
+  AND s.issued_at<=clock_timestamp() AND s.expires_at>clock_timestamp()
+  AND s.mfa_verified_at IS NOT NULL AND m.active
+ ORDER BY s.issued_at DESC, s.session_id DESC LIMIT 1
+\gset
 SET SESSION AUTHORIZATION lab_oidc_broker;
-SELECT identity.bind_web_session(repeat('j',43),'00000000-0000-0000-0000-000000000008');
+SELECT identity.bind_web_session(repeat('j',43),:'reviewer_session');
 SELECT identity.bind_web_session(repeat('k',43),'00000000-0000-0000-0000-000000000201');
 SELECT identity.bind_web_session(repeat('m',43),'00000000-0000-0000-0000-000000000202');
 RESET SESSION AUTHORIZATION;

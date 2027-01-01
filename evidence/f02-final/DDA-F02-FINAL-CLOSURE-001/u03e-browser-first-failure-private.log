@@ -1,0 +1,86 @@
+
+Running 3 tests using 1 worker
+
+
+(node:537159) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/3] [chromium] › tests/portal-u03e.spec.ts:38:1 › operator dashboard, quotes, wallets and native control on one laboratory
+  1) [chromium] › tests/portal-u03e.spec.ts:38:1 › operator dashboard, quotes, wallets and native control on one laboratory 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.selectOption: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('combobox', { name: 'Wallet de destino', exact: true })
+        - locator resolved to <select required="">…</select>
+      - attempting select option action
+        2 × waiting for element to be visible and enabled
+          - did not find some options
+        - retrying select option action
+        - waiting 20ms
+        2 × waiting for element to be visible and enabled
+          - did not find some options
+        - retrying select option action
+          - waiting 100ms
+        59 × waiting for element to be visible and enabled
+           - did not find some options
+         - retrying select option action
+           - waiting 500ms
+
+
+      45 |  await expect(page.getByText('Los documentos requieren rol aprobador y MFA vigente.')).toBeVisible()
+      46 |  await page.getByRole('combobox',{name:'Referencia de cumplimiento',exact:true}).selectOption('order-case')
+    > 47 |  await page.getByRole('combobox',{name:'Wallet de destino',exact:true}).selectOption('lab-wallet')
+         |                                                                         ^
+      48 |  await page.getByLabel('Importe principal (sin separadores de miles)',{exact:true}).fill('10000,00')
+      49 |  const created=page.waitForResponse(r=>r.url().endsWith('/portal-api/client/quotes')&&r.request().method()==='POST')
+      50 |  await page.getByRole('button',{name:'Solicitar cotización',exact:true}).click()
+        at /home/wundah/devops-digital-assets/apps/enterprise-web/tests/portal-u03e.spec.ts:47:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/[REDACTED]/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/[REDACTED]/error-context.md
+
+
+
+(node:540402) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/3] [chromium] › tests/portal-u03e.spec.ts:79:1 › document history pagination, tenant isolation and MFA denial
+  2) [chromium] › tests/portal-u03e.spec.ts:79:1 › document history pagination, tenant isolation and MFA denial 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: 'Client portal' })
+
+
+       95 |  await page.getByRole('button',{name:'Sign out'}).click()
+       96 |  await login(page,'b',true,'en')
+    >  97 |  await page.getByRole('link',{name:'Client portal'}).click()
+          |                                                      ^
+       98 |  expect((await (await page.request.get('/portal-api/client/documents?before=&limit=5')).json()).items).toEqual([])
+       99 |  expect((await page.request.get('/portal-api/client/documents/'+order+'/INVOICE_LAB')).status()).toBe(404)
+      100 | })
+        at /home/wundah/devops-digital-assets/apps/enterprise-web/tests/portal-u03e.spec.ts:97:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/[REDACTED]/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/[REDACTED]/error-context.md
+
+
+
+(node:543754) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/3] [chromium] › tests/portal-u03e.spec.ts:102:1 › actual database outage hides previous portal values
+  2 failed
+    [chromium] › tests/portal-u03e.spec.ts:38:1 › operator dashboard, quotes, wallets and native control on one laboratory 
+    [chromium] › tests/portal-u03e.spec.ts:79:1 › document history pagination, tenant isolation and MFA denial 
+  1 passed (1.0m)

@@ -1,0 +1,16 @@
+{
+  "reviewer": "independent-readonly",
+  "reviewer_agent": "ddcb1236-8621-4268-989a-aa1942749d83",
+  "baseline": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+  "scope": "U03E integrated acceptance candidate after F02-013",
+  "verdict": "PASS",
+  "findings": [
+    {"id": "U03E-HTTP-COOKIE", "severity": "minor", "summary": "HTTP U03E uses pre-bound lab cookies; live OIDC is exercised in Chromium."},
+    {"id": "U03E-ORDER-PAGE", "severity": "minor", "summary": "Initial HTTP path used limit=5 and did not always walk next_before; later corrected and re-reviewed."},
+    {"id": "U03E-NATIVE-HEADING", "severity": "minor", "summary": "U03E Chromium asserted native wallet heading; Foundry/OIDC native admission was later executed as a separate Chromium regression."},
+    {"id": "U03E-TENANT-B-OIDC", "severity": "minor", "summary": "Chromium tenant b OIDC subject is finance operator; client-to-client isolation is HTTP/SQL cookie b."}
+  ],
+  "u03_close": false,
+  "u04_start": false,
+  "notes": "review-3 PASS retained after later pagination/native Chromium correction. U03 remains PARTIAL_LOCAL_PASS. Wallet app, BIP-322, chain-state and physical key OPEN."
+}
