@@ -1,0 +1,71 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "1637bb0a70684ba082c7e7f36391b18e8dcc6f91",
+  "completed_slices": [
+    "U03A",
+    "U03B",
+    "U03C"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-014",
+  "manifest": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/U03E-SHA256SUMS",
+  "next": "U03 remains PARTIAL_LOCAL_PASS. No close-u03 gate exists. Wallet app, BIP-322, chain state and physical key OPEN. Do not start U04-U07. F02 remains IN_PROGRESS. F00 local 0826cce remains unpushed. No real funds, production or main.",
+  "owner_decision": "D011/I12 REAL VALIDATION FIRST; DDA-F02-FINAL-CLOSURE-001",
+  "partial_slices": [
+    "U03C-NATIVE-CRYPTO",
+    "U03C-NATIVE-TESTNET-READONLY",
+    "U03C-NATIVE-REGISTRY-CANDIDATE",
+    "U03C-NATIVE-UI-CANDIDATE",
+    "U03D-DOCUMENTS-CANDIDATE",
+    "U03-R01-R05-CANDIDATE",
+    "U03E-INTEGRATED-CANDIDATE"
+  ],
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-013",
+  "remaining": [
+    "U03 formal closure gate absent; mandatory D011 residuals remain OPEN",
+    "Actual wallet app acceptance, Bitcoin/BIP-322, contract wallets and supported additional families; chain-state validation",
+    "U04-U07",
+    "Physical key acceptance",
+    "phase/f00-foundation local 0826cce ahead of origin; publication.ref authorizes only F02"
+  ],
+  "review": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/review-4.json",
+  "review_first": "evidence/f02-final/DDA-F02-FINAL-CLOSURE-001/review-3.json",
+  "status": "F02_U03E_REVIEWED_U03_PARTIAL",
+  "technical_candidate": "5abdd24ceb9889b0a7a6911b3510f14faae53b7e"
+}
