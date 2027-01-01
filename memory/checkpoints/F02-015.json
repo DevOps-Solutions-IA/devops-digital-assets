@@ -1,0 +1,72 @@
+{
+  "backend_contracts": {
+    "B01": "DOMAIN_LOCAL_PASS",
+    "B02": "DOMAIN_LOCAL_PASS",
+    "B03": "DOMAIN_LOCAL_PASS",
+    "B04": "DOMAIN_LOCAL_PASS",
+    "B05": "DOMAIN_LOCAL_PASS",
+    "B06": "DOMAIN_LOCAL_PASS",
+    "B07": "DOMAIN_LOCAL_PASS",
+    "B08": "DOMAIN_LOCAL_PASS",
+    "B09": "DOMAIN_LOCAL_PASS",
+    "B10": "DOMAIN_LOCAL_PASS",
+    "B11": "DOMAIN_LOCAL_PASS",
+    "B12": "DOMAIN_LOCAL_PASS",
+    "B13": "DOMAIN_LOCAL_PASS",
+    "B14": "DOMAIN_LOCAL_PASS",
+    "B15": "DOMAIN_LOCAL_PASS",
+    "B16": "DOMAIN_LOCAL_PASS",
+    "B17": "DOMAIN_LOCAL_PASS",
+    "B18": "DOMAIN_LOCAL_PASS",
+    "B19": "DOMAIN_LOCAL_PASS"
+  },
+  "baseline": "a39d909c73bae2ae76c275c1f159e2f8bbacd387",
+  "completed_slices": [
+    "U03A",
+    "U03B",
+    "U03C"
+  ],
+  "decision": "NO_GO_REAL_FUNDS",
+  "frontend_contracts": {
+    "U01": "DOMAIN_LOCAL_PASS",
+    "U02": "DOMAIN_LOCAL_PASS",
+    "U03": "PARTIAL_LOCAL_PASS",
+    "U04": "NOT_STARTED",
+    "U05": "NOT_STARTED",
+    "U06": "NOT_STARTED",
+    "U07": "NOT_STARTED"
+  },
+  "id": "F02-015",
+  "manifest": "evidence/f02-015/SHA256SUMS",
+  "next": "U03 remains PARTIAL_LOCAL_PASS. No close-u03 gate. BIP-322 laboratory protocol candidate d10395f reviewed PASS with minors. Wallet app, account chain-state and physical key OPEN. Do not start U04-U07. F02 remains IN_PROGRESS. F00 local 0826cce remains unpushed. No real funds, production or main.",
+  "owner_decision": "D011/I12 REAL VALIDATION FIRST; DDA-F02-FINAL-CLOSURE-001",
+  "partial_slices": [
+    "U03C-NATIVE-CRYPTO",
+    "U03C-NATIVE-TESTNET-READONLY",
+    "U03C-NATIVE-REGISTRY-CANDIDATE",
+    "U03C-NATIVE-UI-CANDIDATE",
+    "U03D-DOCUMENTS-CANDIDATE",
+    "U03-R01-R05-CANDIDATE",
+    "U03E-INTEGRATED-CANDIDATE",
+    "U03-BIP322-LAB-CANDIDATE"
+  ],
+  "phase_states": {
+    "F00": "LOCAL_CLOSED",
+    "F01": "LOCAL_CLOSED",
+    "F02": "IN_PROGRESS",
+    "F03": "BLOCKED",
+    "F04": "BLOCKED"
+  },
+  "previous": "F02-014",
+  "remaining": [
+    "U03 formal closure gate absent; mandatory D011 residuals remain OPEN",
+    "Actual wallet app acceptance and physical key acceptance",
+    "Account chain-state validation; public identity/tip only recorded",
+    "Contract wallets and supported additional families",
+    "U04-U07",
+    "phase/f00-foundation local 0826cce ahead of origin; publication.ref authorizes only F02"
+  ],
+  "review": "evidence/f02-015/review-1.json",
+  "status": "F02_U03_BIP322_LAB_REVIEWED_U03_PARTIAL",
+  "technical_candidate": "d10395f2912627239d69279ba2af47a6c6ed7d85"
+}
